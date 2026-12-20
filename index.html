@@ -39,7 +39,10 @@ button{font-family:inherit;cursor:pointer}
 #missionTitle{font-size:11px;letter-spacing:1.6px;color:#ffb347;font-weight:800}
 #missionText{font-size:15px;font-weight:700;margin-top:2px;line-height:1.25}
 #missionDist{font-size:12.5px;color:#9fd8ff;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-#minimapWrap{position:absolute;left:12px;top:12px;width:134px;height:134px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,210,63,.85);box-shadow:0 8px 26px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.35);background:#123a52;z-index:3}
+#minimapWrap{position:absolute;left:12px;top:12px;width:134px;height:134px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,210,63,.85);box-shadow:0 8px 26px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.35);background:#123a52;z-index:3;pointer-events:auto;cursor:pointer;touch-action:none}
+#minimapWrap:active{border-color:#fff;transform:scale(.97)}
+#minimap{pointer-events:none}
+#minimapLbl{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);background:rgba(6,12,20,.72);color:#ffd23f;font-size:9.5px;font-weight:900;letter-spacing:1.6px;padding:2px 8px;border-radius:999px;pointer-events:none}
 #minimap{width:100%;height:100%}
 #compass{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-weight:800;letter-spacing:3px;font-size:13px;padding:5px 14px}
 #speedo{position:absolute;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;min-width:96px}
@@ -310,7 +313,7 @@ body.compact #locName{font-size:13.5px}
   </div>
   <div id="mission" class="plate"><div id="missionTitle">MISSION</div><div id="missionText">Explore India</div><div id="missionDist"></div></div>
   <div id="weapon" class="plate"><div id="weaponName">PISTOL</div><div id="ammo">12 / ∞</div></div>
-  <div id="minimapWrap"><canvas id="minimap" width="296" height="296"></canvas></div>
+  <div id="minimapWrap" role="button" aria-label="Open full map" title="Tap for full map"><canvas id="minimap" width="296" height="296"></canvas><span id="minimapLbl">MAP</span></div>
   <div id="radioPlate" class="plate hidden">♪ RETRO RADIO</div>
   <div id="speedo" class="plate hidden"><div id="speedVal">0</div><small>KM/H</small><div id="vehName">Car</div></div>
   <div id="crosshair" class="hidden"></div>
@@ -425,6 +428,7 @@ body.compact #locName{font-size:13.5px}
     <div class="row">
       <button class="chip" id="menuMap">🗺 Map / Fast Travel</button>
       <button class="chip" id="menuResume">▶ Resume Game</button>
+      <button class="chip" id="menuRestart">↻ Restart Game (Fresh Start)</button>
     </div>
     <div class="sub" style="font-weight:800;color:#ffd27a;letter-spacing:1px;margin-top:14px">CUSTOMISE CONTROLS</div>
     <div class="row">
@@ -442,7 +446,7 @@ body.compact #locName{font-size:13.5px}
     <div class="tricolor"></div>
     <h1 id="endTitle">WASTED</h1>
     <p class="sub" id="endText">You woke up in hospital.</p>
-    <button class="bigbtn" id="respawnBtn">▶ &nbsp;PLAY AGAIN</button>
+    <button class="bigbtn" id="respawnBtn">▶ &nbsp;PLAY AGAIN — FRESH START</button>
   </div>
 </div>
 
@@ -643,7 +647,7 @@ function nearestCity(x,z){var best=null,bd=1e18;for(var i=0;i<CITIES.length;i++)
    (and FPS monitoring keeps adjusting) so gameplay stays smooth. */
 var __isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<820);
 var __cores=navigator.hardwareConcurrency||4,__mem=navigator.deviceMemory||4;
-var QUALITY={mode:"Auto",tier:2,cap:2,fogFar:1180};
+var QUALITY={mode:"Auto",tier:2,cap:2,fogFar:1250};
 if(__isMobile)QUALITY.tier=1; /* phones start balanced/smooth, Auto raises if FPS is high */
 if(__isMobile&&(__cores<=4||__mem<=3))QUALITY.tier=1;
 if(__isMobile&&__cores<=2)QUALITY.tier=0;
@@ -657,24 +661,24 @@ try{
 }catch(e){}
 if(__softwareGL)QUALITY.tier=0;
 QUALITY.cap=__softwareGL?0:2;
-var renderer=new THREE.WebGLRenderer({antialias:QUALITY.tier===2,powerPreference:"high-performance"});
+var renderer=new THREE.WebGLRenderer({antialias:!__softwareGL,powerPreference:"high-performance"}); /* AA on phones too: no jagged edges */
 function pixelRatioFor(tier){
   var dpr=window.devicePixelRatio||1;
   if(__softwareGL)return 0.45;
-  return tier===2?Math.min(dpr,1.65):tier===1?Math.min(dpr,1.28):Math.min(dpr,0.95);
+  return tier===2?Math.min(dpr,2):tier===1?Math.min(dpr,1.5):Math.min(dpr,1.1);
 }
 renderer.setPixelRatio(pixelRatioFor(QUALITY.tier));
 var __stageSize=window.__fitStage()||{w:innerWidth,h:innerHeight};
 renderer.setSize(__stageSize.w,__stageSize.h);
 renderer.shadowMap.enabled=QUALITY.tier>0&&!__softwareGL;
-renderer.shadowMap.type=THREE.PCFShadowMap; /* cheaper, smoother */
+renderer.shadowMap.type=THREE.PCFSoftShadowMap; /* soft, realistic shadows */
 if("outputColorSpace" in renderer&&THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
 $("game").appendChild(renderer.domElement);
-var MAX_ANISO=Math.min(4,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);
+var MAX_ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87bfe8);
-scene.fog=new THREE.Fog(0xa8cdea,270,QUALITY.fogFar);
+scene.fog=new THREE.Fog(0xa8cdea,320,QUALITY.fogFar);
 var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.4,4600);
 /* soft sky reflections on paint / glass / water (cheap gradient cubemap) */
 (function(){
@@ -690,15 +694,15 @@ var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.4,4600);
     var cube=new THREE.CubeTexture(faces);cube.needsUpdate=true;
     if(THREE.SRGBColorSpace)cube.colorSpace=THREE.SRGBColorSpace;
     scene.environment=cube;
-    if("environmentIntensity" in scene)scene.environmentIntensity=0.32;
+    if("environmentIntensity" in scene)scene.environmentIntensity=0.55;
   }catch(e){}
 })();
 var sun=new THREE.DirectionalLight(0xfff2d8,2.6);
-sun.castShadow=true;sun.shadow.mapSize.set(QUALITY.tier===2?2048:1024,QUALITY.tier===2?2048:1024);
-sun.shadow.camera.left=-64;sun.shadow.camera.right=64;sun.shadow.camera.top=64;sun.shadow.camera.bottom=-64;
-sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.00025;sun.shadow.normalBias=0.55;sun.shadow.radius=3;
+sun.castShadow=true;sun.shadow.mapSize.set(QUALITY.tier===2?2048:1536,QUALITY.tier===2?2048:1536);
+sun.shadow.camera.left=-58;sun.shadow.camera.right=58;sun.shadow.camera.top=58;sun.shadow.camera.bottom=-58;
+sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.0002;sun.shadow.normalBias=0.35;sun.shadow.radius=4;
 scene.add(sun);scene.add(sun.target);
-var hemi=new THREE.HemisphereLight(0xcfe6ff,0x5f7a4a,0.95);scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xcfe6ff,0x5f7a4a,1.05);scene.add(hemi);
 var amb=new THREE.AmbientLight(0xffffff,0.16);scene.add(amb);
 /* player night light + vehicle headlight beam */
 var playerLight=new THREE.PointLight(0xffd9a0,0,17,1.7);scene.add(playerLight);
@@ -740,7 +744,7 @@ var clouds=[];
     g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   var tex=new THREE.CanvasTexture(cv);if(THREE.SRGBColorSpace)tex.colorSpace=THREE.SRGBColorSpace;
   var patna0=W(85.14,25.59);
-  var cloudCount=QUALITY.tier===2?30:QUALITY.tier===1?16:8;
+  var cloudCount=QUALITY.tier===2?34:QUALITY.tier===1?22:8;
   for(var c=0;c<cloudCount;c++){
     var m=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0.5+Math.random()*0.35,depthWrite:false,fog:false});
     var sp=new THREE.Sprite(m);
@@ -758,11 +762,11 @@ function applyQuality(tier,quiet){
   var shadows=QUALITY.tier>0&&!__softwareGL;
   if(renderer.shadowMap.enabled!==shadows){renderer.shadowMap.enabled=shadows;
     scene.traverse(function(o){if(o.material)o.material.needsUpdate=true})}
-  var mapSize=QUALITY.tier===2?2048:1024;
+  var mapSize=QUALITY.tier===2?2048:QUALITY.tier===1?1536:1024;
   if(sun.shadow.mapSize.x!==mapSize){sun.shadow.mapSize.set(mapSize,mapSize);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-  QUALITY.fogFar=QUALITY.tier===2?1080:QUALITY.tier===1?860:640;
-  if(typeof G!=="undefined"&&G.weather===0){scene.fog.near=QUALITY.tier===0?180:270;scene.fog.far=QUALITY.fogFar}
+  QUALITY.fogFar=QUALITY.tier===2?1250:QUALITY.tier===1?980:720;
+  if(typeof G!=="undefined"&&G.weather===0){scene.fog.near=QUALITY.tier===0?200:320;scene.fog.far=QUALITY.fogFar}
   clouds.forEach(function(c,i){c.visible=QUALITY.tier===2?true:QUALITY.tier===1?i%2===0:i%4===0});
   var lbl="✨ Graphics: "+QUALITY.mode+(QUALITY.mode==="Auto"?" ("+["Smooth","Balanced","High"][QUALITY.tier]+")":"");
   ["menuGfx","setGfx"].forEach(function(id){var el=$(id);if(el)el.textContent=lbl});
@@ -775,7 +779,7 @@ function fitRenderer(){
 }
 addEventListener("resize",fitRenderer);
 addEventListener("orientationchange",function(){setTimeout(fitRenderer,80);setTimeout(fitRenderer,360)});
-function mat(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?0.75:r,metalness:m||0})}
+function mat(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?0.72:r,metalness:m||0,envMapIntensity:0.55})}
 function box(w,h,d,c,r,m){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==="object"?c:mat(c,r,m));o.castShadow=true;o.receiveShadow=true;return o}
 function cyl(rt,rb,h,c,seg){var o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||14),typeof c==="object"?c:mat(c,0.7));o.castShadow=true;o.receiveShadow=true;return o}
 function sph(r,c,w,h){var o=new THREE.Mesh(new THREE.SphereGeometry(r,w||16,h||12),typeof c==="object"?c:mat(c,0.65));o.castShadow=true;return o}
@@ -2095,8 +2099,8 @@ function wheel(r,w){
 }
 function buildVehicle(type,color){
   var spec=VEH_TYPES[type],root=new THREE.Group();
-  var paint=QUALITY.tier===2?
-    new THREE.MeshPhysicalMaterial({color:color,roughness:0.3,metalness:0.18,clearcoat:0.75,clearcoatRoughness:0.28,envMapIntensity:1.15}):
+  var paint=QUALITY.tier>=1?
+    new THREE.MeshPhysicalMaterial({color:color,roughness:0.26,metalness:0.2,clearcoat:0.9,clearcoatRoughness:0.22,envMapIntensity:1.3}):
     new THREE.MeshStandardMaterial({color:color,roughness:0.34,metalness:0.25});
   var dark=mat(0x22262c,0.7);
   var wheels=[],steerWheels=[];
@@ -2260,7 +2264,7 @@ var G={
   pos:new THREE.Vector3(),velY:0,onGround:true,heading:0,camYaw:0,camPitch:0.52,camMode:0,
   inVehicle:null,aiming:false,firing:false,weapon:0,reloadT:0,fireT:0,
   outfitIdx:0,skinIdx:0,timeOfDay:0.36,weather:0,sound:true,dead:false,
-  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,shake:0,nearShop:null,gyro:true,radio:true,lastCamDrag:-9
+  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,escapeT:0,shake:0,nearShop:null,gyro:true,radio:true,lastCamDrag:-9
 };
 var WEAPONS=[
  {name:"PISTOL",dmg:26,rate:0.32,mag:12,ammo:12,spread:0.012,auto:false,sound:520},
@@ -2297,9 +2301,38 @@ for(var pi=0;pi<4;pi++){
 }
 function resetPolice(){
   policeCars.forEach(function(v){
-    v.root.visible=false;v.speed=0;v.health=100;v.burnt=false;v.officerOut=false;
-    if(v.officer){v.officer.state="in";v.officer.hp=90;v.officer.h.root.visible=false;v.officer.h.root.rotation.x=0}
+    v.root.visible=false;v.speed=0;v.steer=0;v.health=100;v.burnt=false;v.respawnT=0;v.officerOut=false;
+    if(v.root.userData.redL){v.root.userData.redL.material.emissiveIntensity=0.15;
+      v.root.userData.blueL.material.emissiveIntensity=0.15}
+    if(v.officer){v.officer.state="in";v.officer.hp=90;v.officer.t=0;v.officer.stun=0;
+      v.officer.pos.set(0,-50,0);v.officer.h.root.visible=false;
+      v.officer.h.root.rotation.x=0;v.officer.h.root.position.set(0,-50,0)}
   });
+}
+/* Wipe EVERY trace of the police: stars, arrest meter, escape timer,
+   cars and officers. Used on fast travel, escape and restart. */
+function clearPoliceState(msg){
+  var had=G.wanted>0||G.bust>0;
+  G.wanted=0;G.wantedT=0;G.bust=0;G.escapeT=0;
+  resetPolice();
+  var bw=$("bustWrap");if(bw)bw.classList.add("hidden");
+  var bf=$("bustFill");if(bf){bf.style.width="0%";bf.style.background=""}
+  if(typeof updateHUD==="function")updateHUD();
+  if(msg&&had)toast(msg,2600);
+  return had;
+}
+/* Wipe leftovers from the previous place/run: gang, tracers, particles,
+   aim/run/fire toggles and stuck inputs. */
+function clearTransientState(){
+  gangs.forEach(function(g){g.active=false;g.hp=100;g.h.root.visible=false;g.h.root.rotation.x=0;g.home=null});
+  for(var i=tracers.length-1;i>=0;i--){scene.remove(tracers[i].line);tracers.splice(i,1)}
+  for(var j=particles.length-1;j>=0;j--){scene.remove(particles[j].m);particles.splice(j,1)}
+  G.aiming=false;G.firing=false;G.reloadT=0;G.fireT=0;G.shake=0;
+  if(typeof touchAim!=="undefined"){touchAim=false;touchRun=false;touchFire=false;
+    if(typeof syncAimButton==="function")syncAimButton();
+    if(typeof syncRunButton==="function")syncRunButton()}
+  if(typeof driveInput!=="undefined")driveInput.accel=driveInput.brake=driveInput.left=driveInput.right=driveInput.handbrake=false;
+  if(typeof joy!=="undefined"){joy.x=joy.y=0;joy.active=false}
 }
 function placeOnRoad(v,c,parked){
   var horiz=Math.random()<0.5;
@@ -2694,7 +2727,7 @@ function toast(msg,ms){
 }
 function addMoney(n){G.money=Math.max(0,G.money+n);updateHUD()}
 function addWanted(n){
-  G.wanted=clamp(G.wanted+n,0,5);G.wantedT=0;
+  G.wanted=clamp(G.wanted+n,0,5);G.wantedT=0;if(n>0)G.escapeT=0;
   if(n>0&&G.wanted>=1)toast("★ Wanted — police coming, run!",2000);
   updateHUD();
 }
@@ -2708,7 +2741,7 @@ function damagePlayer(n){
   updateHUD();
 }
 function die(title,text){
-  G.dead=true;G.playing=false;G.wanted=0;G.bust=0;resetPolice();
+  G.dead=true;G.playing=false;clearPoliceState();
   var bw2=$("bustWrap");if(bw2)bw2.classList.add("hidden");
   if(G.inVehicle)exitVehicle(true);
   $("endTitle").textContent=title;$("endText").textContent=text;
@@ -2819,7 +2852,8 @@ function startActivity(kind){
 }
 function teleportTo(city,announce){
   if(G.inVehicle)exitVehicle(true);
-  resetPolice();
+  clearPoliceState();      /* new location = police matter fully cleared */
+  clearTransientState();   /* gang / effects / toggles from the old place gone */
   /* spawn ON the main road, facing east down the road: character, car,
      lane markings, footpaths and houses all visible at once */
   G.pos.set(city.x-9,0,city.z+2.7);G.velY=0;G.heading=Math.PI/2;G.camYaw=Math.PI/2;G.camPitch=0.34;G.camMode=0;
@@ -3154,6 +3188,9 @@ bindTap("btnReload",function(){startReload()});
 bindTap("btnWeapon",function(){switchWeapon((G.weapon+1)%3)});
 bindTap("btnCam",function(){cycleCam()});
 bindTap("btnMap",function(){openMap()});
+$("btnMap").addEventListener("click",function(){openMap()});
+bindTap("minimapWrap",function(){openMap()});   /* tap the corner map = full map */
+$("minimapWrap").addEventListener("click",function(){openMap()});
 bindTap("btnMenu",function(){openMenu()});
 /* driving controls */
 bindHold("btnSteerL",function(){driveInput.left=true},function(){driveInput.left=false});
@@ -3457,9 +3494,11 @@ function toggleGyro(){
 }
 /* ============ SCREENS ============ */
 function openMap(){
-  drawIndiaMap($("bigMap"),true);
-  buildCityList(($("citySearch").value||"").toLowerCase());
-  $("mapScreen").classList.remove("hidden");
+  unlockAudio(false);
+  $("mapScreen").classList.remove("hidden"); /* show first, draw after */
+  if(G.playing)G.paused=true; /* police wait while you look at the map */
+  try{drawIndiaMap($("bigMap"),true)}catch(e){}
+  try{buildCityList(($("citySearch").value||"").toLowerCase())}catch(e){}
 }
 function openMenu(){$("menuScreen").classList.remove("hidden");G.paused=true}
 /* fade to black, run the change, fade back in */
@@ -3516,7 +3555,7 @@ $("setSkin").onclick=function(){G.skinIdx=(G.skinIdx+1)%SKIN_TONES.length;applyO
 $("setWeather").onclick=function(){
   G.weather=(G.weather+1)%3;
   rain.visible=G.weather===1;
-  scene.fog.near=G.weather===2?60:(QUALITY.tier===0?180:270);
+  scene.fog.near=G.weather===2?60:(QUALITY.tier===0?200:320);
   scene.fog.far=G.weather===2?460:G.weather===1?Math.min(780,QUALITY.fogFar):QUALITY.fogFar;
   this.textContent="🌦 Weather: "+["Clear","Rain","Fog"][G.weather];
   toast("Weather: "+["Clear skies","It is raining!","Fog has rolled in"][G.weather],2000);
@@ -3532,7 +3571,7 @@ G.lightMode=0;
 function applyLightingMode(i){
   G.lightMode=i;var m=LIGHT_MODES[i];
   G.timeOfDay=m.t;G.weather=m.w;rain.visible=m.w===1;
-  scene.fog.near=QUALITY.tier===0?180:270;
+  scene.fog.near=QUALITY.tier===0?200:320;
   scene.fog.far=m.w===1?Math.min(780,QUALITY.fogFar):QUALITY.fogFar;
   $("setTime").textContent="🕐 Lighting: "+m.label;
   $("setWeather").textContent="🌦 Weather: "+["Clear","Rain","Fog"][m.w];
@@ -3604,20 +3643,49 @@ applyControlSettings();
 $("setHeal").onclick=function(){if(G.money>=200){addMoney(-200);G.hp=100;updateHUD();toast("❤ Health full!",1800)}else toast("Not enough money!",1600)};
 $("setArmor").onclick=function(){if(G.money>=300){addMoney(-300);G.armor=100;updateHUD();toast("🛡 Armor full!",1800)}else toast("Not enough money!",1600)};
 $("setAmmo").onclick=function(){if(G.money>=150){addMoney(-150);WEAPONS.forEach(function(w){w.ammo=w.mag});updateHUD();toast("🔫 Ammo full!",1800)}else toast("Not enough money!",1600)};
-$("respawnBtn").onclick=function(){
+/* COMPLETE fresh restart: money, health, armor, stars, police, gang,
+   missions, weapons, outfit, weather, vehicles, NPCs, pickups and
+   targets all reset. Only your settings (sound/gyro/controls/graphics)
+   stay. Play again and again, endless fun. */
+function freshRestart(){
+  unlockAudio(false);goFullscreenLandscape(true);
   fadeTransition(function(){
-  $("endScreen").classList.add("hidden");
-  G.hp=100;G.armor=40;G.dead=false;G.playing=true;G.wanted=0;G.bust=0;
-  var near=nearestCity(G.pos.x,G.pos.z).city;
-  teleportTo(near,false);
-  toast("📍 Discharged from hospital in "+near.name,2600);
-  syncControlMode();updateHUD();
+    $("endScreen").classList.add("hidden");
+    $("startScreen").classList.add("hidden");
+    $("mapScreen").classList.add("hidden");
+    $("menuScreen").classList.add("hidden");
+    $("hud").classList.remove("hidden");
+    $("touch").classList.remove("hidden");
+    if(G.inVehicle)exitVehicle(true);
+    G.money=5000;G.hp=100;G.armor=60;G.dead=false;G.playing=true;G.paused=false;
+    G.missionIdx=0;G.activity=null;G.kills=0;G.coins=0;G.velY=0;G.onGround=true;
+    G.outfitIdx=0;G.skinIdx=0;G.camMode=0;G.weapon=0;
+    WEAPONS.forEach(function(w){w.ammo=w.mag});
+    player.gunModels.forEach(function(m,mi){m.visible=mi===0});
+    player.muzzle.position.z=0.24;
+    applyOutfit();
+    G.timeOfDay=0.36;G.weather=0;G.lightMode=0;rain.visible=false;
+    scene.fog.near=QUALITY.tier===0?200:320;scene.fog.far=QUALITY.fogFar;
+    $("setTime").textContent="🕐 Lighting: ☀ Daytime";
+    $("setWeather").textContent="🌦 Weather: Clear";
+    vehicles.forEach(function(v){v.occupied=false;v.speed=0;v.health=100;v.burnt=false;v.smokeT=0});
+    npcs.forEach(function(n){n.hp=60;n.state="walk";n.fallT=0;n.h.root.rotation.x=0;n.h.root.visible=true});
+    targets.forEach(function(t){t.down=false;t.hp=2;t.respawnT=0;t.grp.rotation.x=0});
+    clearPoliceState();clearTransientState();
+    teleportTo(cityByName["Patna"],false); /* reseeds cars/NPCs/pickups fresh */
+    setMission(MISSIONS[0]);
+    if(typeof ambushT!=="undefined")ambushT=55;
+    syncControlMode();updateHUD();drawMinimap();
+    toast("↻ Fresh start — Patna, Bihar. Red Scorpio ahead 🚗",3000);
+    sndMission();
   });
-};
+}
+$("respawnBtn").onclick=function(){freshRestart()};
+$("menuRestart").onclick=function(){freshRestart()};
 /* ============ MAIN LOOP ============ */
 var clock=new THREE.Clock(),elapsed=0,hudT=0,mapT=0,ambushT=55,crimeT=0,cullT=0;
 function cullStatic(){
-  var cullD=QUALITY.tier===2?540:QUALITY.tier===1?440:340,cullD2=cullD*cullD;
+  var cullD=QUALITY.tier===2?620:QUALITY.tier===1?500:360,cullD2=cullD*cullD;
   for(var i=0;i<staticGroups.length;i++){var sg=staticGroups[i];
     sg.grp.visible=dist2(sg.x,sg.z,G.pos.x,G.pos.z)<cullD2}
   var labelD=G.playing?520:220,cityShown=0,lmShown=0;
@@ -3865,7 +3933,7 @@ function updateOfficer(v,dt){
   return o.state==="chase"?distP:1e9;
 }
 function updatePolice(dt){
-  var nearestOfficer=1e9,nearestCar=1e9;
+  var nearestOfficer=1e9,nearestCar=1e9,nearestThreat=1e9;
   var near=nearestCity(G.pos.x,G.pos.z);
   var patrol=!G.wanted&&near.city.state==="Bihar"&&near.dist<near.city.radius+14;
   /* 1 star = 1 car, 2-3 stars = 2 cars; a crowd only for big trouble */
@@ -3892,6 +3960,10 @@ function updatePolice(dt){
       v.root.userData.blueL.material.emissiveIntensity=flash?0.15:2.4}
     var dist=Math.hypot(G.pos.x-v.root.position.x,G.pos.z-v.root.position.z);
     if(G.wanted>0&&dist<nearestCar)nearestCar=dist;
+    if(dist<nearestThreat)nearestThreat=dist;
+    if(v.officer&&v.officer.state!=="in"&&v.officer.state!=="down"){
+      var odist=Math.hypot(G.pos.x-v.officer.pos.x,G.pos.z-v.officer.pos.z);
+      if(odist<nearestThreat)nearestThreat=odist}
     /* officer on foot does the catching, never from inside the car */
     var od=updateOfficer(v,dt);
     if(od<nearestOfficer)nearestOfficer=od;
@@ -3917,8 +3989,8 @@ function updatePolice(dt){
     var tx,tz,targetSpeed;
     if(G.wanted>0){
       tx=G.pos.x;tz=G.pos.z;
-      if(G.inVehicle)targetSpeed=Math.min(v.spec.top,Math.abs(G.inVehicle.speed)+8);
-      else if(dist>34)targetSpeed=17;
+      if(G.inVehicle)targetSpeed=Math.min(44+G.wanted*3.4,Math.abs(G.inVehicle.speed)+7);
+      else if(dist>34)targetSpeed=15.5;
       else if(dist>18)targetSpeed=11;
       else targetSpeed=0; /* pull up near you, then the officer gets out */
     }else{
@@ -3966,8 +4038,31 @@ function updatePolice(dt){
     $("bustFill").style.width=(G.bust/BUST_TIME*100)+"%";
     $("bustLbl").textContent=G.bust>BUST_TIME*0.65?"⚠ ALMOST ARRESTED — RUN!":"🚔 POLICE — RUN!";
   }else bw.classList.add("hidden");
-  if(G.wanted>0){G.wantedT+=dt;if(G.wantedT>42){G.wantedT=0;G.wanted--;updateHUD();
-    toast(G.wanted===0?"✓ You lost the police!":"★ Wanted: "+G.wanted,2000)}}
+  /* ---- ESCAPE: stay far from every police car/officer and they give up.
+     145m+ for a few seconds (more stars = longer) clears ALL wanted. ---- */
+  if(G.wanted>0&&G.playing&&!G.dead){
+    var escapeNeed=3+G.wanted*0.7;
+    if(nearestThreat>145){
+      if(G.escapeT===0)toast("🏃 You are losing the police — keep going!",2200);
+      G.escapeT+=dt;
+      if(G.escapeT>=escapeNeed){
+        clearPoliceState("✓ You escaped — the police gave up the chase!");
+        return;
+      }
+      bw.classList.remove("hidden");
+      $("bustLbl").textContent="🏃 LOSING THE POLICE — KEEP GOING!";
+      var bf2=$("bustFill");bf2.style.background="linear-gradient(90deg,#3ddc68,#7ee787)";
+      bf2.style.width=clamp(G.escapeT/escapeNeed*100,0,100)+"%";
+    }else if(nearestThreat>110){
+      G.escapeT=Math.max(0,G.escapeT-dt*0.5); /* nearly away: progress holds */
+    }else{
+      G.escapeT=0;
+      var bf3=$("bustFill");if(bf3)bf3.style.background="";
+    }
+    G.wantedT+=dt;if(G.wantedT>42){G.wantedT=0;G.wanted--;updateHUD();
+      if(G.wanted===0)clearPoliceState("✓ You lost the police!");
+      else toast("★ Wanted: "+G.wanted,2000)}
+  }else G.escapeT=0;
 }
 function updateNPCs(dt){
   npcs.forEach(function(n){
@@ -4073,7 +4168,7 @@ function updatePickups(dt){
     p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;p.vy-=9*dt;
     if(p.t<=0){scene.remove(p.m);particles.splice(j,1)}}
 }
-var __skyDay={top:new THREE.Color(0x2f7fd0),mid:new THREE.Color(0x8ec8f2),bot:new THREE.Color(0xeaf4fc)};
+var __skyDay={top:new THREE.Color(0x1e6cd2),mid:new THREE.Color(0x7ec0f0),bot:new THREE.Color(0xe8f4fc)};
 var __skyDusk={top:new THREE.Color(0x2c3e70),mid:new THREE.Color(0xd97a4a),bot:new THREE.Color(0xffc98a)};
 var __skyNight={top:new THREE.Color(0x050d1e),mid:new THREE.Color(0x0d1e38),bot:new THREE.Color(0x1c2f4a)};
 var __tmpCol=new THREE.Color(),__tmpCol2=new THREE.Color();
@@ -4086,12 +4181,12 @@ function updateEnvironment(dt){
   var focus=G.playing?G.pos:patnaC;
   sun.position.set(focus.x+Math.cos(sunA)*280,Math.max(24,elev*320+36),focus.z+140);
   sun.target.position.set(focus.x,0,focus.z);
-  sun.intensity=0.22+dayness*2.65;
+  sun.intensity=0.22+dayness*2.95;
   sun.color.setHSL(0.09+dusk*0.015,0.62-dusk*0.1,0.6+dayness*0.26);
-  hemi.intensity=0.26+dayness*0.72;
+  hemi.intensity=0.3+dayness*0.82;
   hemi.color.setHSL(0.58,0.55,0.32+dayness*0.42);
   amb.intensity=0.09+dayness*0.13;
-  renderer.toneMappingExposure=1.02+dayness*0.17;
+  renderer.toneMappingExposure=1.06+dayness*0.24;
   /* gradient sky: night -> dusk -> day */
   ["top","mid","bot"].forEach(function(k){
     __tmpCol.copy(__skyNight[k]).lerp(__skyDay[k],dayness);
