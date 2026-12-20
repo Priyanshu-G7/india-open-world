@@ -1,6 +1,6 @@
 # India Open World
 
-By **Priyanshu Kumar** — B.Tech Information Technology '27, SVSU Meerut
+By **Priyanshu Singh** — B.Tech Information Technology '27, SVSU Meerut
 
 A GTA-style open-world 3D browser game set across India.
 

@@ -156,6 +156,11 @@ body.compact #bootTitle{font-size:44px}body.narrow #bootTitle{font-size:38px}
 #tapStart.ready{display:block}
 #tapStart:active{transform:scale(.97)}
 @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(255,110,40,.45)}50%{box-shadow:0 10px 46px rgba(255,150,50,.9)}}
+#bootCredit{color:#ffe2b0;font-size:15px;font-weight:700;letter-spacing:.6px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#bootCredit b{color:#ffb347}
+.creditLine{color:#cfe3f5;font-size:13.5px;font-weight:700;margin-top:8px;letter-spacing:.4px}
+.creditLine b{color:#ffb347}
+body.compact #bootCredit{font-size:12.5px}
 #bootHints{position:absolute;left:0;right:0;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#cfe3f5;font-size:13px;font-weight:700;padding:0 14px}
 body.compact #bootScreen{gap:6px;padding:10px 14px}
 body.compact #bootTitle{font-size:40px}
@@ -213,12 +218,14 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
     <div>
     <h1><span class="saff">INDIA</span> OPEN <span class="grn">WORLD</span></h1>
     <p class="sub">Poora Bharat ek hi game mein — har state ki <b>capital</b>, Bihar ke Patna se lekar Kashmir se Kanyakumari tak <b>100+ sheher</b>. Gaadi chalao, bike bhagao, mission karo, shooting range par nishana lagao, police se bacho — jo chaaho, karo!</p>
+    <div class="creditLine">Made by <b>Priyanshu Singh</b></div>
     <button class="bigbtn" id="playPatna">▶ &nbsp;PLAY — START IN PATNA, BIHAR</button>
     <div class="menuTools">
       <button class="chip" id="menuSound">🔊 Sound: On</button>
       <button class="chip" id="menuSoundTest">🎵 Sound Test</button>
       <button class="chip" id="menuFull">⛶ Fullscreen Landscape</button>
       <button class="chip" id="menuGfx">✨ Graphics: Auto</button>
+      <button class="chip" id="menuGyro">🧭 Gyro Aim: On</button>
     </div>
     </div>
     <div>
@@ -275,6 +282,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
       <button class="chip" id="setSound">🔊 Sound: On</button>
       <button class="chip" id="setFull">⛶ Fullscreen</button>
       <button class="chip" id="setGfx">✨ Graphics: Auto</button>
+      <button class="chip" id="setGyro">🧭 Gyro Aim: On</button>
       <button class="chip" id="setHeal">❤ Heal (₹200)</button>
       <button class="chip" id="setArmor">🛡 Armor (₹300)</button>
       <button class="chip" id="setAmmo">🔫 Ammo (₹150)</button>
@@ -304,6 +312,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
   <div id="bootBar"><div id="bootFill"></div></div>
   <div id="bootStatus">Game load ho raha hai…</div>
   <button id="tapStart">▶ &nbsp;TAP TO START</button>
+  <div id="bootCredit">Made by <b>Priyanshu Singh</b></div>
   <div id="bootHints"><span>📱 Phone ko landscape (aada) ghumao</span><span>🔊 Sound ke liye volume badha lo</span><span>🎮 Joystick + buttons screen par milenge</span></div>
 </div>
 <div id="errBox"></div>
@@ -356,7 +365,7 @@ function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function dist2(ax,az,bx,bz){var dx=ax-bx,dz=az-bz;return dx*dx+dz*dz}
 function fmt(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
 /* lon/lat -> world. North = -Z */
-var SCALE=36, LON0=82.5, LAT0=21.5;
+var SCALE=48, LON0=82.5, LAT0=21.5;
 function W(lon,lat){return {x:(lon-LON0)*SCALE, z:-(lat-LAT0)*SCALE}}
 /* India outline [lon,lat] */
 var OUTLINE=[[74.0,37.1],[75.8,36.2],[77.6,35.5],[78.9,34.6],[79.7,32.6],[80.3,30.8],[81.9,29.6],[84.9,27.4],[88.0,27.9],[89.6,27.9],[92.0,27.2],[94.6,29.3],[97.4,28.3],[96.2,27.2],[95.0,26.0],[94.6,23.9],[92.3,23.7],[92.3,21.9],[91.4,23.9],[90.0,25.9],[88.3,26.6],[88.4,24.6],[88.9,22.2],[89.0,21.7],[87.0,21.6],[86.4,20.2],[84.9,18.3],[82.3,16.6],[80.3,15.9],[80.3,13.4],[79.9,10.3],[78.2,9.2],[77.5,8.1],[76.3,9.9],[75.0,11.3],[74.8,13.3],[73.6,15.9],[72.9,18.9],[72.6,20.7],[70.2,20.7],[69.0,22.3],[68.2,23.7],[68.9,24.7],[69.6,27.0],[70.1,29.6],[72.7,30.9],[74.0,32.5],[73.9,34.0],[74.6,34.6],[74.0,37.1]];
@@ -445,6 +454,29 @@ var CITIES=[
 ];
 var cityByName={};
 CITIES.forEach(function(c){var p=W(c[2],c[3]);c.x=p.x;c.z=p.z;c.name=c[0];c.state=c[1];c.tier=c[4];c.cap=c[5];cityByName[c[0]]=c});
+/* Cartogram spread: push city centres apart until their built-up areas
+   no longer overlap — bigger, cleaner, playable map (Bihar cluster too).
+   Capitals/mega cities move least; coastal cities stay on land. */
+CITIES.forEach(function(c){c.radius=c.tier===3?46:c.tier===2?34:22});
+(function spreadCities(){
+  for(var iter=0;iter<300;iter++){
+    var moved=0;
+    for(var i=0;i<CITIES.length;i++)for(var j=i+1;j<CITIES.length;j++){
+      var a=CITIES[i],b=CITIES[j];
+      var dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
+      var min=(a.radius+b.radius)*0.84;
+      if(d>=min)continue;
+      if(d<0.01){dx=Math.cos(i*2.4+j);dz=Math.sin(i*2.4+j);d=1}
+      var push=(min-d)*0.32,ux=dx/d,uz=dz/d;
+      var wa=a.tier===3?0.22:a.tier===2?0.45:1,wb=b.tier===3?0.22:b.tier===2?0.45:1;
+      var ax=a.x-ux*push*wa/(wa+wb)*2,az=a.z-uz*push*wa/(wa+wb)*2;
+      var bx=b.x+ux*push*wb/(wa+wb)*2,bz=b.z+uz*push*wb/(wa+wb)*2;
+      if(inIndia(ax,az)){a.x=ax;a.z=az;moved++}
+      if(inIndia(bx,bz)){b.x=bx;b.z=bz;moved++}
+    }
+    if(!moved)break;
+  }
+})();
 function nearestCity(x,z){var best=null,bd=1e18;for(var i=0;i<CITIES.length;i++){var d=dist2(x,z,CITIES[i].x,CITIES[i].z);if(d<bd){bd=d;best=CITIES[i]}}return {city:best,dist:Math.sqrt(bd)}}
 /* ============ SCENE + ADAPTIVE QUALITY ============
    Graphics auto-scale: strong phones get sharp shadows, high pixel ratio,
@@ -477,13 +509,13 @@ renderer.setSize(__stageSize.w,__stageSize.h);
 renderer.shadowMap.enabled=QUALITY.tier>0&&!__softwareGL;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 if("outputColorSpace" in renderer&&THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
 $("game").appendChild(renderer.domElement);
 var MAX_ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87bfe8);
 scene.fog=new THREE.Fog(0xa8cdea,210,QUALITY.fogFar);
-var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.1,5200);
+var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.4,3200);
 /* soft sky reflections on paint / glass / water (cheap gradient cubemap) */
 (function(){
   if(QUALITY.tier===0)return; /* reflections off on low tier: big saving */
@@ -504,9 +536,9 @@ var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.1,5200);
 var sun=new THREE.DirectionalLight(0xfff2d8,2.6);
 sun.castShadow=true;sun.shadow.mapSize.set(QUALITY.tier===2?2048:1024,QUALITY.tier===2?2048:1024);
 sun.shadow.camera.left=-82;sun.shadow.camera.right=82;sun.shadow.camera.top=82;sun.shadow.camera.bottom=-82;
-sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.00025;sun.shadow.normalBias=0.55;
+sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.00025;sun.shadow.normalBias=0.55;sun.shadow.radius=3;
 scene.add(sun);scene.add(sun.target);
-var hemi=new THREE.HemisphereLight(0xbfe0ff,0x6a7a52,0.9);scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xcfe6ff,0x5f7a4a,0.95);scene.add(hemi);
 var amb=new THREE.AmbientLight(0xffffff,0.16);scene.add(amb);
 /* player night light + vehicle headlight beam */
 var playerLight=new THREE.PointLight(0xffd9a0,0,17,1.7);scene.add(playerLight);
@@ -646,8 +678,8 @@ function collide(pos,rad){
   /* painted terrain texture */
   var cv=document.createElement("canvas");cv.width=cv.height=2048;var g=cv.getContext("2d");
   function px(lon,lat){return [(lon-66)/34*2048,(39-lat)/34*2048]}
-  g.fillStyle="#7fa653";g.fillRect(0,0,2048,2048);
-  var blobs=[[72,27,600,"#d9b96a"],[70,26,220,"#e6cb85"],[78,21,480,"#93a854"],[85,25,380,"#6f9c4c"],[76,11,260,"#4e8f47"],[88,22,260,"#5d9a50"],[93,25,300,"#4c8a4a"],[77,30,340,"#a9a06b"],[80,15,340,"#8aa055"],[74,19,240,"#7d9a52"]];
+  g.fillStyle="#5f9c3e";g.fillRect(0,0,2048,2048);
+  var blobs=[[72,27,600,"#c9a95e"],[70,26,220,"#dcbf7a"],[78,21,480,"#7aa64c"],[85,25,380,"#57963f"],[76,11,260,"#3f8540"],[88,22,260,"#4c9247"],[93,25,300,"#3f8142"],[77,30,340,"#96995f"],[80,15,340,"#74984c"],[74,19,240,"#67924a"]];
   blobs.forEach(function(b){var p=px(b[0],b[1]);var gr=g.createRadialGradient(p[0],p[1],10,p[0],p[1],b[2]);gr.addColorStop(0,b[3]);gr.addColorStop(1,"rgba(127,166,83,0)");g.fillStyle=gr;g.beginPath();g.arc(p[0],p[1],b[2],0,7);g.fill()});
   /* Himalaya snow */
   g.fillStyle="rgba(245,248,252,0.95)";
@@ -698,7 +730,7 @@ function river(points,width,color){
   var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:color||0x2e86c8,roughness:0.12,metalness:0.08}));
   m.scale.y=0.06;m.position.y=0.1;scene.add(m);return curve;
 }
-river([[78.2,30.9],[79.6,29.4],[80.9,27.6],[81.85,25.44],[82.99,25.32],[83.98,25.56],[84.73,25.78],[85.14,25.66],[85.9,25.45],[86.98,25.32],[87.9,25.05],[88.4,24.2],[88.36,22.6],[89.0,21.8]],2.6); /* Ganga */
+river([[78.2,30.9],[79.6,29.4],[80.9,27.6],[81.85,25.44],[82.99,25.32],[83.98,25.56],[84.73,25.85],[85.14,25.84],[85.9,25.6],[86.98,25.32],[87.9,25.05],[88.4,24.2],[88.36,22.6],[89.0,21.8]],2.6); /* Ganga */
 river([[84.4,24.2],[84.67,25.56],[85.0,25.62]],1.5); /* Son joining at Patna */
 river([[75.8,20.9],[77.4,19.9],[79.1,18.9],[80.5,16.6],[81.9,16.0]],1.7); /* Godavari */
 river([[75.9,15.9],[77.6,15.4],[79.4,14.6],[80.3,13.9]],1.4); /* Krishna/Pennar-ish */
@@ -736,21 +768,30 @@ function windowTexture(){
         g.fillStyle="rgba(0,0,0,0.3)";g.fillRect(x+32,y+25,9,2);g.fillRect(x+32,y+29,9,2)}
     }
   }
-  /* ground-floor shops with colourful boards */
+  /* parapet band on top + ground-floor shops with boards, doors, shutters */
+  g.fillStyle="rgba(90,60,40,0.55)";g.fillRect(0,0,256,14);
+  g.fillStyle="rgba(255,255,255,0.35)";g.fillRect(0,14,256,4);
+  g.fillStyle="rgba(70,55,42,0.5)";g.fillRect(0,448,256,64);
   var shopCols=["#c0392b","#1e7a46","#2456a8","#e8762c","#7a2e6e","#0e7a7a"];
-  for(var sx=8;sx<240;sx+=60){
-    g.fillStyle=pick(shopCols);g.fillRect(sx,458,52,20);
-    g.fillStyle="rgba(255,255,255,0.85)";g.fillRect(sx+6,465,40,6);
-    g.fillStyle="#24313f";g.fillRect(sx+3,480,46,30);
-    g.fillStyle="rgba(255,217,143,0.85)";g.fillRect(sx+7,484,38,12);
-    e.fillStyle="#ffbe62";e.fillRect(sx+7,484,38,12);
+  for(var sx=6;sx<240;sx+=62){
+    g.fillStyle=pick(shopCols);g.fillRect(sx,452,56,24);
+    g.fillStyle="rgba(255,255,255,0.92)";g.fillRect(sx+7,460,42,8);
+    g.fillStyle="#1d2836";g.fillRect(sx+2,478,52,34);
+    g.fillStyle="rgba(255,217,143,0.9)";g.fillRect(sx+6,482,26,18);
+    e.fillStyle="#ffbe62";e.fillRect(sx+6,482,26,18);
+    g.fillStyle="#4a3421";g.fillRect(sx+38,480,14,32);            /* door */
+    g.fillStyle="#ffd23f";g.fillRect(sx+48,494,3,3);
+    g.strokeStyle="rgba(255,255,255,0.35)";g.lineWidth=2;g.strokeRect(sx+2,478,52,34);
   }
   var t=new THREE.CanvasTexture(cv);if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAX_ANISO;
   var et=new THREE.CanvasTexture(ev);if(THREE.SRGBColorSpace)et.colorSpace=THREE.SRGBColorSpace;
   return {map:t,emissive:et};
 }
 (function buildCities(){
-  var counts={3:64,2:34,1:16};
+  /* Spacious cities: wide roads, houses far apart in proper blocks.
+     NOTE: every flat quad is wound so its normal points UP (+Y) —
+     downward-wound road triangles are invisible from above. */
+  var counts={3:30,2:18,1:9};
   var total=0;CITIES.forEach(function(c){total+=counts[c.tier]});
   var bGeo=new THREE.BoxGeometry(1,1,1);
   var facade=windowTexture();
@@ -760,55 +801,148 @@ function windowTexture(){
   inst.receiveShadow=true;inst.castShadow=true;
   var roofInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xffffff,0.95),total);
   roofInst.castShadow=true;roofInst.receiveShadow=true;
-  /* rooftop water tanks (black sintex) + AC boxes, like real Indian roofs */
+  var pyrInst=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,4),mat(0xffffff,0.9),total);
+  pyrInst.castShadow=true;pyrInst.receiveShadow=true;
   var tankInst=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.62,0.62,1.05,10),mat(0x1c1f24,0.6),total);
   var acInst=new THREE.InstancedMesh(new THREE.BoxGeometry(0.9,0.62,0.42),mat(0xd4dae0,0.55,0.25),total);
-  var tankN=0,acN=0;
+  var awnInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xffffff,0.8),total);
+  awnInst.castShadow=true;
+  var signInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xffffff,0.55),total);
+  var plinthInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0x5c5348,0.95),total);
+  plinthInst.receiveShadow=true;
+  var tankN=0,acN=0,pyrN=0;
   var dummy=new THREE.Object3D(),col=new THREE.Color(),idx=0;
-  var palette=[0xe8dcc8,0xd9c4a5,0xc9d4dd,0xe6b8a2,0xf2e3c9,0xb8c9b8,0xdba8a8,0xaFC3D9,0xf5f0e6,0xe8c98a];
-  var discVerts=[],roadGridVerts=[];
-  CITIES.forEach(function(c){
-    var n=counts[c.tier],radius=c.tier===3?30:c.tier===2?21:14;
-    c.radius=radius;
-    /* city ground disc + grid roads: collected into merged meshes below */
-    var discR=radius+7;
-    for(var di=0;di<22;di++){var da1=di/22*Math.PI*2,da2=(di+1)/22*Math.PI*2;
-      discVerts.push(c.x,0.06,c.z, c.x+Math.cos(da1)*discR,0.06,c.z+Math.sin(da1)*discR, c.x+Math.cos(da2)*discR,0.06,c.z+Math.sin(da2)*discR)}
-    for(var rI=-2;rI<=2;rI++){
-      var off=rI*(radius/2.4),ext=radius+4;
-      roadGridVerts.push(c.x-ext,0.11,c.z+off-2.3, c.x+ext,0.11,c.z+off-2.3, c.x-ext,0.11,c.z+off+2.3,
-                         c.x+ext,0.11,c.z+off-2.3, c.x+ext,0.11,c.z+off+2.3, c.x-ext,0.11,c.z+off+2.3);
-      roadGridVerts.push(c.x+off-2.3,0.11,c.z-ext, c.x+off+2.3,0.11,c.z-ext, c.x+off-2.3,0.11,c.z+ext,
-                         c.x+off+2.3,0.11,c.z-ext, c.x+off+2.3,0.11,c.z+ext, c.x+off-2.3,0.11,c.z+ext);
+  var palette=[0xf5eedd,0xf2d492,0xe8a2a2,0xa8c8e0,0xf2b879,0xb5d3a8,0xe8dcc8,0xd9b8d9,0x9fd0c9,0xf7f0e0,0xecc9a3,0xc4d6e8];
+  var shopCols=[0xc0392b,0x1e7a46,0x2456a8,0xe8762c,0x7a2e6e,0x0e7a7a,0xd9a441];
+  var roofCols=[0x9c4a32,0x7a3b2e,0x5c6068,0x8a5a44,0x6e4a3a,0x74584a];
+  var discVerts=[],walkVerts=[],asphaltVerts=[],edgeVerts=[],dashVerts=[];
+  function quad(arr,x1,z1,x2,z2,y){ /* axis-aligned, normal UP */
+    arr.push(x1,y,z1, x1,y,z2, x2,y,z1,  x1,y,z2, x2,y,z2, x2,y,z1);
+  }
+  function roadClear(c,dx,dz,pad){
+    for(var i=0;i<c.roadOffs.length;i++){
+      var off=c.roadOffs[i],hw=(off===0?c.mainW:c.secW)/2+pad;
+      if(Math.abs(dx-off)<hw||Math.abs(dz-off)<hw)return false;
     }
-    var placed=0,guard=0;
-    while(placed<n&&guard++<n*14){
-      var a=rand(0,Math.PI*2),rr=Math.sqrt(Math.random())*radius;
+    return true;
+  }
+  window.__roadClear=roadClear;
+  CITIES.forEach(function(c){
+    var n=counts[c.tier];
+    var radius=c.tier===3?46:c.tier===2?34:22;
+    c.radius=radius;
+    c.roadOffs=c.tier===3?[-30,0,30]:c.tier===2?[-22,0,22]:[-15,0,15];
+    c.mainW=c.tier===3?11:c.tier===2?10:8.5;
+    c.secW=c.tier===3?8:c.tier===2?7:6;
+    c.roadExt=radius+9;
+    var ext=c.roadExt;
+    /* city ground: warm dusty pavement, clearly different from green grass */
+    var discR=radius+11;
+    for(var di=0;di<26;di++){var da1=di/26*Math.PI*2,da2=(di+1)/26*Math.PI*2;
+      discVerts.push(c.x,0.05,c.z, c.x+Math.cos(da2)*discR,0.05,c.z+Math.sin(da2)*discR, c.x+Math.cos(da1)*discR,0.05,c.z+Math.sin(da1)*discR)}
+    /* ---- road grid: footpath, dark asphalt, white edges, yellow centre dashes ---- */
+    c.roadOffs.forEach(function(off){
+      var w=off===0?c.mainW:c.secW;
+      /* horizontal road (along X at z=off) */
+      quad(walkVerts,c.x-ext,c.z+off-w/2-1.9,c.x+ext,c.z+off+w/2+1.9,0.1);
+      quad(asphaltVerts,c.x-ext,c.z+off-w/2,c.x+ext,c.z+off+w/2,0.16);
+      quad(edgeVerts,c.x-ext,c.z+off-w/2+0.28,c.x+ext,c.z+off-w/2+0.62,0.2);
+      quad(edgeVerts,c.x-ext,c.z+off+w/2-0.62,c.x+ext,c.z+off+w/2-0.28,0.2);
+      /* vertical road (along Z at x=off), a hair higher to avoid z-fighting */
+      quad(walkVerts,c.x+off-w/2-1.9,c.z-ext,c.x+off+w/2+1.9,c.z+ext,0.115);
+      quad(asphaltVerts,c.x+off-w/2,c.z-ext,c.x+off+w/2,c.z+ext,0.175);
+      quad(edgeVerts,c.x+off-w/2+0.28,c.z-ext,c.x+off-w/2+0.62,c.z+ext,0.215);
+      quad(edgeVerts,c.x+off+w/2-0.62,c.z-ext,c.x+off+w/2-0.28,c.z+ext,0.215);
+      /* centre dashes, skipping intersections */
+      for(var s=-ext+2;s<ext-3;s+=4.6){
+        var nearCross=false;
+        for(var ci=0;ci<c.roadOffs.length;ci++){
+          var co=c.roadOffs[ci],chw=(co===0?c.mainW:c.secW)/2+1.4;
+          if(s+2.3>co-chw&&s<co+chw)nearCross=true;
+        }
+        if(nearCross)continue;
+        quad(dashVerts,c.x+s,c.z+off-0.21,c.x+s+2.3,c.z+off+0.21,0.21);
+        quad(dashVerts,c.x+off-0.21,c.z+s,c.x+off+0.21,c.z+s+2.3,0.225);
+      }
+    });
+    /* zebra crossings at the main chowk */
+    [-1,1].forEach(function(sgn){
+      for(var zi=0;zi<5;zi++){
+        var zp=-c.mainW/2+0.9+zi*(c.mainW-1.8)/4;
+        quad(edgeVerts,c.x+sgn*(c.mainW/2+1.1),c.z+zp-0.55,c.x+sgn*(c.mainW/2+3.4),c.z+zp+0.55,0.22);
+        quad(edgeVerts,c.x+zp-0.55,c.z+sgn*(c.mainW/2+1.1),c.x+zp+0.55,c.z+sgn*(c.mainW/2+3.4),0.235);
+      }
+    });
+    /* ---- houses/buildings: full size, spaced far apart, facing a road ---- */
+    var placedPts=[],placed=0,guard=0;
+    while(placed<n&&guard++<n*60){
+      var a=rand(0,Math.PI*2),rr=9+Math.sqrt(Math.random())*(radius-11);
       var bx=c.x+Math.cos(a)*rr,bz=c.z+Math.sin(a)*rr;
-      if(nearestCity(bx,bz).dist<13)continue; /* plaza: keep every centre clear */
-      var bw=rand(3.6,c.tier===3?7:5.6),bd=rand(3.6,6.4);
-      var bh=c.tier===3?rand(8,27)*(1-rr/(radius*1.7)):c.tier===2?rand(5,15):rand(4,9);
-      if(c.state==="Bihar")bh*=0.82;
-      dummy.position.set(bx,bh/2,bz);dummy.scale.set(bw,bh,bd);dummy.rotation.set(0,Math.round(rand(0,3))*Math.PI/2+rand(-0.06,0.06),0);
+      var bw=c.tier===1?rand(5.6,8.2):rand(5.4,8.6),bd=rand(5.4,8.4);
+      if(!roadClear(c,bx-c.x,bz-c.z,Math.max(bw,bd)/2+2.4))continue;
+      var tooClose=false;
+      for(var pi=0;pi<placedPts.length;pi++){
+        var pp=placedPts[pi];
+        if(dist2(bx,bz,pp[0],pp[1])<Math.pow((Math.max(bw,bd)+pp[2])/2+5.5,2)){tooClose=true;break}
+      }
+      if(tooClose)continue;
+      var bh=c.tier===3?rand(9,25)*(1.12-rr/(radius*1.9)):c.tier===2?rand(5.5,13):rand(4.2,7.6);
+      if(c.state==="Bihar")bh*=0.85;
+      bh=Math.max(3.8,bh);
+      /* face the nearest road */
+      var nearH=1e9,nearV=1e9,dzRoad=0,dxRoad=0;
+      c.roadOffs.forEach(function(off){
+        var dh=Math.abs((bz-c.z)-off),dv=Math.abs((bx-c.x)-off);
+        if(dh<nearH){nearH=dh;dzRoad=(bz-c.z)-off}
+        if(dv<nearV){nearV=dv;dxRoad=(bx-c.x)-off}
+      });
+      var fx,fz;
+      if(nearH<nearV){fx=0;fz=dzRoad>0?-1:1}else{fx=dxRoad>0?-1:1;fz=0}
+      var rot=Math.atan2(fx,fz);
+      dummy.position.set(bx,bh/2+0.45,bz);dummy.scale.set(bw,bh,bd);dummy.rotation.set(0,rot,0);
       dummy.updateMatrix();inst.setMatrixAt(idx,dummy.matrix);
-      col.setHex(pick(palette)).offsetHSL(0,0,rand(-0.05,0.05));inst.setColorAt(idx,col);
-      dummy.position.y=bh+0.35;dummy.scale.set(bw+0.5,0.7,bd+0.5);dummy.updateMatrix();roofInst.setMatrixAt(idx,dummy.matrix);
-      col.setHex(pick([0x6e5a4e,0x7a6a5c,0x5c6068,0x8a7a68,0x74584a]));roofInst.setColorAt(idx,col);
-      if(Math.random()<0.55){dummy.position.set(bx+rand(-bw/4,bw/4),bh+1.2,bz+rand(-bd/4,bd/4));
+      col.setHex(pick(palette)).offsetHSL(0,0,rand(-0.04,0.04));inst.setColorAt(idx,col);
+      /* plinth */
+      dummy.position.y=0.24;dummy.scale.set(bw+0.7,0.48,bd+0.7);dummy.updateMatrix();
+      plinthInst.setMatrixAt(idx,dummy.matrix);
+      /* roof: flat slab for tall blocks, pitched pyramid for houses */
+      if(bh<8.6){
+        dummy.position.y=bh+0.45+1.05;dummy.scale.set(bw*0.82,2.1,bd*0.82);
+        dummy.rotation.set(0,rot+Math.PI/4,0);dummy.updateMatrix();
+        pyrInst.setMatrixAt(pyrN,dummy.matrix);
+        col.setHex(pick(roofCols));pyrInst.setColorAt(pyrN,col);pyrN++;
+        dummy.rotation.set(0,rot,0);
+      }
+      dummy.position.y=bh+0.72;dummy.scale.set(bw+0.8,0.55,bd+0.8);dummy.updateMatrix();
+      roofInst.setMatrixAt(idx,dummy.matrix);
+      col.setHex(pick(roofCols));roofInst.setColorAt(idx,col);
+      /* shop awning + sign board on the road-facing front */
+      var frontD=bd/2;
+      dummy.position.set(bx+fx*(frontD+0.85),2.85,bz+fz*(frontD+0.85));
+      dummy.scale.set(bw*0.86,0.16,1.8);dummy.rotation.set(fz*0.32,rot,fx*-0.32);dummy.updateMatrix();
+      awnInst.setMatrixAt(idx,dummy.matrix);
+      col.setHex(pick(shopCols));awnInst.setColorAt(idx,col);
+      dummy.position.set(bx+fx*(frontD+0.22),3.75,bz+fz*(frontD+0.22));
+      dummy.scale.set(bw*0.9,0.85,0.22);dummy.rotation.set(0,rot,0);dummy.updateMatrix();
+      signInst.setMatrixAt(idx,dummy.matrix);
+      col.setHex(pick(shopCols));signInst.setColorAt(idx,col);
+      if(bh>=8.6&&Math.random()<0.6){dummy.position.set(bx+rand(-bw/4,bw/4),bh+1.5,bz+rand(-bd/4,bd/4));
         dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);dummy.updateMatrix();tankInst.setMatrixAt(tankN++,dummy.matrix)}
-      if(Math.random()<0.5){dummy.position.set(bx+rand(-bw/3,bw/3),bh+1.0,bz+rand(-bd/3,bd/3));
+      if(Math.random()<0.45){dummy.position.set(bx+rand(-bw/3,bw/3),bh+1.3,bz+rand(-bd/3,bd/3));
         dummy.scale.set(1,1,1);dummy.rotation.set(0,rand(0,3),0);dummy.updateMatrix();acInst.setMatrixAt(acN++,dummy.matrix)}
-      addCollider(bx,bz,Math.max(bw,bd)*0.62);
+      addCollider(bx,bz,Math.max(bw,bd)*0.6);
+      placedPts.push([bx,bz,Math.max(bw,bd)]);
       idx++;placed++;
     }
-    /* label */
     var isBihar=c.state==="Bihar";
-    var sp=textSprite((c.cap?"★ ":"")+c.name,c.state,isBihar?"#ff9933":(c.cap?"#ffd23f":"#9fd8ff"),c.tier===3?1.25:c.tier===2?0.95:0.72);
-    sp.position.set(c.x,(c.tier===3?34:25),c.z);sp.userData.city=c;sp.userData.wx=c.x;sp.userData.wz=c.z;scene.add(sp);cityLabels.push(sp);
+    var sp=textSprite((c.cap?"★ ":"")+c.name,c.state,isBihar?"#ff9933":(c.cap?"#ffd23f":"#9fd8ff"),c.tier===3?1.35:c.tier===2?1.05:0.8);
+    sp.position.set(c.x,(c.tier===3?40:30),c.z);sp.userData.city=c;sp.userData.wx=c.x;sp.userData.wz=c.z;scene.add(sp);cityLabels.push(sp);
   });
-  inst.count=idx;roofInst.count=idx;tankInst.count=tankN;acInst.count=acN;
-  scene.add(inst);scene.add(roofInst);scene.add(tankInst);scene.add(acInst);
-  /* textured ground: concrete city discs + asphalt roads (world-space UVs) */
+  inst.count=idx;roofInst.count=idx;awnInst.count=idx;signInst.count=idx;plinthInst.count=idx;
+  pyrInst.count=pyrN;tankInst.count=tankN;acInst.count=acN;
+  scene.add(inst);scene.add(roofInst);scene.add(pyrInst);scene.add(tankInst);scene.add(acInst);
+  scene.add(awnInst);scene.add(signInst);scene.add(plinthInst);
+  /* textured ground layers (world-space UVs), all double-sided for safety */
   function groundTexture(base,speck,lines){
     var cv=document.createElement("canvas");cv.width=cv.height=256;var g=cv.getContext("2d");
     g.fillStyle=base;g.fillRect(0,0,256,256);
@@ -817,42 +951,77 @@ function windowTexture(){
     for(var cI=0;cI<9;cI++){g.strokeStyle="rgba(0,0,0,0.22)";g.lineWidth=1.2;g.beginPath();
       var cx2=Math.random()*256,cy2=Math.random()*256;g.moveTo(cx2,cy2);
       g.lineTo(cx2+rand(-46,46),cy2+rand(-46,46));g.lineTo(cx2+rand(-70,70),cy2+rand(-70,70));g.stroke()}
-    if(lines){g.strokeStyle="rgba(0,0,0,0.28)";g.lineWidth=3;
+    if(lines){g.strokeStyle="rgba(0,0,0,0.3)";g.lineWidth=3;
       g.strokeRect(1,1,254,254);g.beginPath();g.moveTo(128,0);g.lineTo(128,256);g.moveTo(0,128);g.lineTo(256,128);g.stroke()}
     var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;
     if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAX_ANISO;return t;
   }
-  var concreteTex=groundTexture("#8f968a","235,238,230",true);
-  var asphaltTex=groundTexture("#33383f","200,208,218",false);
-  function mergedFlat(arr,tex,uvScale,tint){var geo=new THREE.BufferGeometry();
+  var discTex=groundTexture("#a38a63","232,218,188",false);
+  var walkTex=groundTexture("#cfc7b4","255,252,240",true);
+  var asphaltTex=groundTexture("#22252b","205,214,224",false);
+  /* extra realism painted into the asphalt: patches, tar seams, worn centre */
+  (function(){
+    var cv=asphaltTex.image,g=cv.getContext("2d");
+    for(var i=0;i<26;i++){g.fillStyle="rgba(0,0,0,"+(0.1+Math.random()*0.22)+")";
+      g.beginPath();g.ellipse(Math.random()*256,Math.random()*256,rand(14,52),rand(8,26),rand(0,3),0,7);g.fill()}
+    for(var j=0;j<14;j++){g.strokeStyle="rgba(8,9,11,0.75)";g.lineWidth=rand(2.5,5);
+      g.beginPath();var x=Math.random()*256;g.moveTo(x,0);
+      g.bezierCurveTo(x+rand(-24,24),85,x+rand(-24,24),170,x+rand(-18,18),256);g.stroke()}
+    for(var k=0;k<900;k++){g.fillStyle="rgba(225,232,240,"+(0.08+Math.random()*0.22)+")";
+      g.fillRect(Math.random()*256,Math.random()*256,1.8,1.8)}
+    asphaltTex.needsUpdate=true;
+    var wcv=walkTex.image,wg=wcv.getContext("2d");
+    wg.strokeStyle="rgba(90,80,64,0.55)";wg.lineWidth=4;
+    for(var t=0;t<=256;t+=64){wg.beginPath();wg.moveTo(t,0);wg.lineTo(t,256);wg.stroke();
+      wg.beginPath();wg.moveTo(0,t);wg.lineTo(256,t);wg.stroke()}
+    for(var m=0;m<20;m++){wg.fillStyle="rgba(120,105,80,"+(0.08+Math.random()*0.16)+")";
+      wg.beginPath();wg.ellipse(Math.random()*256,Math.random()*256,rand(10,36),rand(6,18),rand(0,3),0,7);wg.fill()}
+    walkTex.needsUpdate=true;
+  })();
+  function mergedFlat(arr,tex,uvScale,tint,polyOff){var geo=new THREE.BufferGeometry();
     geo.setAttribute("position",new THREE.Float32BufferAttribute(arr,3));
     var uv=new Float32Array(arr.length/3*2);
     for(var i=0;i<arr.length/3;i++){uv[i*2]=arr[i*3]/uvScale;uv[i*2+1]=arr[i*3+2]/uvScale}
     geo.setAttribute("uv",new THREE.BufferAttribute(uv,2));geo.computeVertexNormals();
-    var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,color:tint||0xffffff,roughness:0.96}));
+    var mtl=tex?new THREE.MeshStandardMaterial({map:tex,color:tint||0xffffff,roughness:0.96,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:polyOff||0,polygonOffsetUnits:polyOff||0})
+               :new THREE.MeshStandardMaterial({color:tint||0xffffff,roughness:0.85,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:polyOff||0,polygonOffsetUnits:polyOff||0});
+    var m=new THREE.Mesh(geo,mtl);
     m.receiveShadow=true;scene.add(m);return m}
-  mergedFlat(discVerts,concreteTex,9);
-  mergedFlat(roadGridVerts,asphaltTex,7);
-  /* highways: connect each city to 2 nearest neighbours */
-  var seen={},verts=[],dashVerts=[];
-  function roadQuad(a,b,w,y,arr){
-    var dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),nx=-dz/len*w/2,nz=dx/len*w/2;
-    arr.push(a.x-nx,y,a.z-nz, a.x+nx,y,a.z+nz, b.x-nx,y,b.z-nz, a.x+nx,y,a.z+nz, b.x+nx,y,b.z+nz, b.x-nx,y,b.z-nz);
+  mergedFlat(discVerts,discTex,11,0xffffff,0);
+  mergedFlat(walkVerts,walkTex,4.5,0xffffff,-1);
+  mergedFlat(asphaltVerts,asphaltTex,7,0xffffff,-2);
+  /* highways: wide dark asphalt + shoulders + edge lines + yellow dashes */
+  var seen={},hwShoulder=[],hwAsphalt=[],hwEdge=[],hwDash=[];
+  window.__highways=[];
+  function roadQuad(a,b,w,y,arr,off){
+    var dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),nx=-dz/len,nz=dx/len;
+    var cx1=a.x+nx*(off||0),cz1=a.z+nz*(off||0),cx2=b.x+nx*(off||0),cz2=b.z+nz*(off||0);
+    var hx=nx*w/2,hz=nz*w/2;
+    arr.push(cx1-hx,y,cz1-hz, cx1+hx,y,cz1+hz, cx2-hx,y,cz2-hz,
+             cx1+hx,y,cz1+hz, cx2+hx,y,cz2+hz, cx2-hx,y,cz2-hz);
   }
   CITIES.forEach(function(c){
     var sorted=CITIES.slice().sort(function(p,q){return dist2(c.x,c.z,p.x,p.z)-dist2(c.x,c.z,q.x,q.z)});
     for(var i=1;i<=2;i++){var o=sorted[i];if(!o)continue;var key=[c.name,o.name].sort().join("|");if(seen[key])continue;seen[key]=1;
-      var d=Math.hypot(c.x-o.x,c.z-o.z);if(d>430)continue;
-      roadQuad(c,o,(c.tier===3||o.tier===3)?7:5.2,0.09,verts);
-      var steps=Math.floor(d/16);
-      for(var s=0;s<steps;s++){var t0=s/steps,t1=t0+0.45/steps;
-        roadQuad({x:lerp(c.x,o.x,t0),z:lerp(c.z,o.z,t0)},{x:lerp(c.x,o.x,t1),z:lerp(c.z,o.z,t1)},0.55,0.13,dashVerts)}
+      var d=Math.hypot(c.x-o.x,c.z-o.z);if(d>620)continue;
+      window.__highways.push([c,o]);
+      var w=(c.tier===3||o.tier===3)?11:9;
+      roadQuad(c,o,w+4.4,0.07,hwShoulder);
+      roadQuad(c,o,w,0.13,hwAsphalt);
+      roadQuad(c,o,0.34,0.18,hwEdge,w/2-0.45);
+      roadQuad(c,o,0.34,0.18,hwEdge,-(w/2-0.45));
+      var steps=Math.floor(d/9);
+      for(var s=0;s<steps;s++){var t0=s/steps,t1=t0+0.42/steps;
+        roadQuad({x:lerp(c.x,o.x,t0),z:lerp(c.z,o.z,t0)},{x:lerp(c.x,o.x,t1),z:lerp(c.z,o.z,t1)},0.5,0.19,hwDash)}
     }
   });
-  mergedFlat(verts,asphaltTex,7,0xb9c0c9);
-  (function(){var geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(dashVerts,3));geo.computeVertexNormals();
-    var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xf5e9b8,roughness:0.85}));m.receiveShadow=true;scene.add(m)})();
-  /* trees everywhere (instanced) */
+  mergedFlat(hwShoulder,walkTex,5,0xffffff,-1);
+  mergedFlat(hwAsphalt,asphaltTex,7,0xffffff,-2);
+  mergedFlat(hwEdge,null,1,0xf4f6f8,-4);
+  mergedFlat(hwDash,null,1,0xffc81e,-4);
+  mergedFlat(edgeVerts,null,1,0xf4f6f8,-4);
+  mergedFlat(dashVerts,null,1,0xffc81e,-4);
+  /* trees in the countryside (instanced) */
   var treeN=950;
   var trunkI=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22,0.34,2.4,6),mat(0x6b4a2f,0.95),treeN);
   var leafDetail=QUALITY.tier>0?1:0;
@@ -863,7 +1032,7 @@ function windowTexture(){
   while(ti<treeN&&guard2++<treeN*8){
     var lon=rand(68.5,97),lat=rand(8.5,35),p=W(lon,lat);
     if(!inIndia(p.x,p.z))continue;
-    var nc=nearestCity(p.x,p.z);if(nc.dist<nc.city.radius+4)continue;
+    var nc=nearestCity(p.x,p.z);if(nc.dist<nc.city.radius+8)continue;
     var s=rand(0.8,1.9);
     d2.position.set(p.x,1.2*s,p.z);d2.scale.set(s,s,s);d2.rotation.set(0,rand(0,3),0);d2.updateMatrix();trunkI.setMatrixAt(ti,d2.matrix);
     d2.position.y=(2.4+1.5)*s;d2.updateMatrix();leafI.setMatrixAt(ti,d2.matrix);
@@ -874,28 +1043,43 @@ function windowTexture(){
     ti++;
   }
   trunkI.count=leafI.count=leaf2I.count=ti;scene.add(trunkI);scene.add(leafI);scene.add(leaf2I);
-  /* bushes / planters scattered through cities */
-  var bushN=QUALITY.tier>0?850:340,bushI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.72,leafDetail),mat(0x3c7a36,0.95),bushN);
+  /* bushes/planters in city blocks — never on a road */
+  var bushN=QUALITY.tier>0?520:240,bushI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.72,leafDetail),mat(0x3c7a36,0.95),bushN);
   bushI.castShadow=true;
-  for(var bi=0;bi<bushN;bi++){
-    var bc=pick(CITIES),ba=rand(0,Math.PI*2),br=rand(9,bc.radius+9);
-    var bs=rand(0.7,1.7);
-    d2.position.set(bc.x+Math.cos(ba)*br,0.5*bs,bc.z+Math.sin(ba)*br);
+  var bi=0,bGuard=0;
+  while(bi<bushN&&bGuard++<bushN*10){
+    var bc=pick(CITIES),ba=rand(0,Math.PI*2),br=rand(10,bc.radius+6);
+    var bx2=bc.x+Math.cos(ba)*br,bz2=bc.z+Math.sin(ba)*br;
+    if(!roadClear(bc,bx2-bc.x,bz2-bc.z,1.6))continue;
+    var bs=rand(0.8,1.9);
+    d2.position.set(bx2,0.5*bs,bz2);
     d2.scale.set(bs,bs*0.78,bs);d2.rotation.set(0,rand(0,3),0);d2.updateMatrix();
     bushI.setMatrixAt(bi,d2.matrix);
     c2.setHSL(0.3+rand(-0.05,0.05),0.52,rand(0.24,0.4));bushI.setColorAt(bi,c2);
+    bi++;
   }
-  scene.add(bushI);
-  /* street lamps in capitals + Bihar cities */
+  bushI.count=bi;scene.add(bushI);
+  /* street lamps along the main roads (pole + arm + glowing bulb) */
   var lampPts=[];
-  CITIES.forEach(function(c){if(!c.cap&&c.state!=="Bihar")return;
-    for(var i=0;i<10;i++){var a=i/10*Math.PI*2;lampPts.push([c.x+Math.cos(a)*c.radius*0.9,c.z+Math.sin(a)*c.radius*0.9])}});
-  var poleI=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09,0.12,6,5),mat(0x444c55,0.6,0.6),lampPts.length);
-  var bulbI=new THREE.InstancedMesh(new THREE.SphereGeometry(0.42,8,6),new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:0.25}),lampPts.length);
+  CITIES.forEach(function(c){
+    if(c.tier<2&&c.state!=="Bihar")return;
+    var ext2=c.roadExt-6,step=c.tier===3?17:15;
+    for(var s=-ext2;s<=ext2;s+=step){
+      if(Math.abs(s)<c.mainW/2+3)continue;
+      var side=(Math.round(s/step)%2===0)?1:-1;
+      lampPts.push([c.x+s,c.z+side*(c.mainW/2+1.15),0,-side]);
+      lampPts.push([c.x+side*(c.mainW/2+1.15),c.z+s,-side,0]);
+    }
+  });
+  var poleI=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09,0.13,6.6,5),mat(0x3c444e,0.55,0.6),lampPts.length);
+  var armI=new THREE.InstancedMesh(new THREE.BoxGeometry(0.13,0.13,1.7),mat(0x3c444e,0.55,0.6),lampPts.length);
+  var bulbI=new THREE.InstancedMesh(new THREE.SphereGeometry(0.4,8,6),new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:0.25}),lampPts.length);
   window.__bulbMat=bulbI.material;
-  lampPts.forEach(function(p,i){var d=new THREE.Object3D();d.position.set(p[0],3,p[1]);d.updateMatrix();poleI.setMatrixAt(i,d.matrix);
-    d.position.y=6.1;d.updateMatrix();bulbI.setMatrixAt(i,d.matrix)});
-  scene.add(poleI);scene.add(bulbI);
+  lampPts.forEach(function(p,i){var d=new THREE.Object3D();
+    d.position.set(p[0],3.3,p[1]);d.rotation.set(0,0,0);d.updateMatrix();poleI.setMatrixAt(i,d.matrix);
+    d.position.set(p[0]+p[2]*0.8,6.55,p[1]+p[3]*0.8);d.rotation.set(0,Math.atan2(p[2],p[3]),0);d.updateMatrix();armI.setMatrixAt(i,d.matrix);
+    d.position.set(p[0]+p[2]*1.55,6.45,p[1]+p[3]*1.55);d.rotation.set(0,0,0);d.updateMatrix();bulbI.setMatrixAt(i,d.matrix)});
+  scene.add(poleI);scene.add(armI);scene.add(bulbI);
 })();
 /* ============ LANDMARKS ============ */
 var flags=[];var staticGroups=[];
@@ -942,14 +1126,14 @@ function templeShikhara(parent,x,z,h,color){
 (function buildLandmarks(){
   var g,b,i;
   /* ---- PATNA, BIHAR: Golghar + Gandhi Maidan + Patna Junction + Mahavir Mandir ---- */
-  g=landmark("Patna",-16,-14,"Golghar, Patna","#ff9933");
+  g=landmark("Patna",-17,-17,"Golghar, Patna","#ff9933");g.scale.setScalar(0.78);
   var gol=new THREE.Mesh(new THREE.SphereGeometry(11,24,16,0,Math.PI*2,0,Math.PI*0.62),mat(0xcbb59a,0.9));
   gol.scale.y=1.25;gol.position.y=1.2;gol.castShadow=true;g.add(gol);
   var golBase=cyl(11.4,12,2.4,0xa98f70,24);golBase.position.y=1.2;g.add(golBase);
   for(i=0;i<26;i++){var a=i/26*Math.PI*4.4;var step=box(2.6,0.5,1.3,0x8f7a5e);var rr=11.6-i*0.24;
     step.position.set(Math.cos(a)*rr,1+i*0.5,Math.sin(a)*rr);step.rotation.y=-a;g.add(step)}
   flagPole(g,0,13.5,0,7);addCollider(g.position.x,g.position.z,12.5);
-  g=landmark("Patna",18,19,"Gandhi Maidan","#ff9933");
+  g=landmark("Patna",17,17,"Gandhi Maidan","#ff9933");g.scale.setScalar(0.8);
   var maidan=new THREE.Mesh(new THREE.CircleGeometry(13,28),mat(0x4e9a3e,1));maidan.rotation.x=-Math.PI/2;maidan.position.y=0.16;maidan.receiveShadow=true;g.add(maidan);
   var statueBase=box(3,2,3,0x9aa2ac);statueBase.position.y=1;g.add(statueBase);
   var statue=cyl(0.5,0.8,4.6,0x6e5636,10);statue.position.y=4.3;g.add(statue);
@@ -957,7 +1141,7 @@ function templeShikhara(parent,x,z,h,color){
   flagPole(g,9,0,0,20);
   for(i=0;i<12;i++){var ta=i/12*Math.PI*2;var tr=sph(rand(1.8,2.6),0x35702e,10,8);tr.position.set(Math.cos(ta)*15,3.4,Math.sin(ta)*15);g.add(tr);
     var tk=cyl(0.24,0.36,3,0x6b4a2f,6);tk.position.set(Math.cos(ta)*15,1.5,Math.sin(ta)*15);g.add(tk)}
-  g=landmark("Patna",18,-16,"Patna Junction","#ff9933");
+  g=landmark("Patna",16,-17,"Patna Junction","#ff9933");g.scale.setScalar(0.85);
   b=box(24,8,9,0xe8d9b8);b.position.y=4;g.add(b);b=box(25,1.2,10,0x9c3b2e);b.position.y=8.6;g.add(b);
   var sign=signBoard("PATNA JUNCTION • पटना",20,3,"#7a1f1f","#fff");sign.position.set(0,6.4,4.7);g.add(sign);
   for(i=-3;i<=3;i++){var archW=box(2,4.4,0.4,0x33475e);archW.position.set(i*3.2,2.2,4.6);g.add(archW)}
@@ -965,8 +1149,8 @@ function templeShikhara(parent,x,z,h,color){
   g=landmark("Patna",-20,14,"Mahavir Mandir","#ff9933");templeShikhara(g,0,0,17,0xe8762c);addCollider(g.position.x,g.position.z,7);
   /* Gandhi Setu bridge over Ganga at Patna */
   var patna=cityByName["Patna"];
-  var bridge=new THREE.Group();bridge.position.set(patna.x+4,0,patna.z-24);scene.add(bridge);
-  var deck=box(7,1,64,0x8a929c);deck.position.y=5;bridge.add(deck);
+  var bridge=new THREE.Group();bridge.position.set(patna.x,0,patna.z-46);scene.add(bridge);
+  var deck=box(9.5,1,76,0x8a929c);deck.position.y=5.2;bridge.add(deck);
   for(i=-3;i<=3;i++){var pier=box(2.4,5.4,2.4,0x767e88);pier.position.set(0,2.4,i*9);bridge.add(pier);
     var lamp=cyl(0.08,0.08,4,0x444c55,5);lamp.position.set(3.2,7.4,i*9);bridge.add(lamp)}
   var bSign=signBoard("GANDHI SETU • गंगा",16,2.6,"#14532d","#fff");bSign.position.set(0,8.6,20);bridge.add(bSign);
@@ -1161,7 +1345,7 @@ function templeShikhara(parent,x,z,h,color){
   var doneCap={"Patna":1,"New Delhi":1,"Mumbai":1,"Kolkata":1,"Hyderabad":1,"Bengaluru":1,"Chennai":1,"Jaipur":1,"Lucknow":1,"Bhubaneswar":1,"Thiruvananthapuram":1,"Panaji":1,"Srinagar":1,"Leh":1,"Shimla":1,"Chandigarh":1,"Sri Vijaya Puram (Port Blair)":1,"Dispur (Guwahati)":1,"Ranchi":1};
   CITIES.forEach(function(c){
     if(!c.cap||doneCap[c.name])return;
-    var gg=landmark(c.name,-12,-10,c.name+" • "+c.state+" Capital");
+    var gg=landmark(c.name,-16,-16,c.name+" • "+c.state+" Capital");gg.scale.setScalar(0.9);
     var bb=box(18,9,11,0xe8dcc0);bb.position.y=4.5;gg.add(bb);
     domeOn(gg,0,9,0,4.6,0xc9a06a);flagPole(gg,0,13.6,0,6);
     for(var ci=0;ci<6;ci++){var cm=cyl(0.55,0.65,8.6,0xf5edd8,8);cm.position.set(-7.5+ci*3,4.3,5.8);gg.add(cm)}
@@ -1200,6 +1384,20 @@ function jacketTexture(colorHex){if(__jacketCache[colorHex])return __jacketCache
   g.fillStyle="rgba(255,255,255,0.2)";g.fillRect(0,146,128,3);
   var t=new THREE.CanvasTexture(cv);if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAX_ANISO;__jacketCache[colorHex]=t;return t;
 }
+var __denimCache={};
+function denimTexture(colorHex){if(__denimCache[colorHex])return __denimCache[colorHex];
+  var cv=document.createElement("canvas");cv.width=96;cv.height=128;var g=cv.getContext("2d");
+  g.fillStyle="#"+colorHex.toString(16).padStart(6,"0");g.fillRect(0,0,96,128);
+  for(var i=0;i<2600;i++){g.fillStyle="rgba(255,255,255,"+(Math.random()*0.09)+")";
+    g.fillRect(Math.random()*96,Math.random()*128,1.4,1)}
+  for(var j=0;j<1600;j++){g.fillStyle="rgba(0,0,0,"+(Math.random()*0.14)+")";
+    g.fillRect(Math.random()*96,Math.random()*128,1.4,1)}
+  g.strokeStyle="rgba(255,180,90,0.55)";g.lineWidth=2;g.setLineDash([5,4]);
+  g.beginPath();g.moveTo(8,6);g.lineTo(8,122);g.moveTo(88,6);g.lineTo(88,122);g.stroke();g.setLineDash([]);
+  g.strokeStyle="rgba(0,0,0,0.4)";g.beginPath();g.arc(20,16,13,0,Math.PI);g.stroke();
+  g.beginPath();g.arc(76,16,13,0,Math.PI);g.stroke();
+  var t=new THREE.CanvasTexture(cv);if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
+  __denimCache[colorHex]=t;return t}
 function buildHuman(opts){
   opts=opts||{};
   var skin=opts.skin!=null?opts.skin:pick(SKIN_TONES);
@@ -1208,7 +1406,7 @@ function buildHuman(opts){
   var root=new THREE.Group();
   var skinMat=mat(skin,0.62),hairMat=mat(hairColor,0.85);
   var jacketMat=new THREE.MeshStandardMaterial({map:jacketTexture(outfit.jacket),roughness:0.8});
-  var jacketPlain=mat(outfit.jacket,0.8),pantsMat=mat(outfit.pants,0.85),shoeMat=mat(outfit.shoes,0.55);
+  var jacketPlain=mat(outfit.jacket,0.82),pantsMat=new THREE.MeshStandardMaterial({map:denimTexture(outfit.pants),roughness:0.88}),shoeMat=mat(outfit.shoes,0.5);
   /* hips + torso */
   var hips=new THREE.Group();hips.position.y=0.98;root.add(hips);
   var pelvis=box(0.42,0.26,0.27,pantsMat);pelvis.position.y=0.02;hips.add(pelvis);
@@ -1223,12 +1421,14 @@ function buildHuman(opts){
   var head=sph(0.155,skinMat,20,16);head.scale.set(0.92,1.12,0.98);head.position.y=0.24;headG.add(head);
   var jaw=box(0.19,0.12,0.19,skinMat);jaw.position.set(0,0.1,0.02);headG.add(jaw);
   var nose=box(0.045,0.09,0.07,skinMat);nose.position.set(0,0.22,0.155);headG.add(nose);
-  if(!opts.simple)[-0.058,0.058].forEach(function(ex){
-    var eye=sph(0.021,0x1a1210,8,6);eye.position.set(ex,0.29,0.138);headG.add(eye);
-    var brow=box(0.055,0.014,0.02,hairMat);brow.position.set(ex,0.335,0.145);headG.add(brow);
-    var ear=sph(0.04,skinMat,8,6);ear.scale.set(0.45,1,0.7);ear.position.set(ex*2.35,0.24,0);headG.add(ear);
+  [-0.058,0.058].forEach(function(ex){
+    var eyeball=sph(0.026,mat(0xf4efe8,0.35),10,8);eyeball.scale.set(1,0.82,0.55);eyeball.position.set(ex,0.29,0.132);headG.add(eyeball);
+    var iris=sph(0.0135,mat(0x2a1a10,0.3),8,6);iris.position.set(ex,0.29,0.152);headG.add(iris);
+    var brow=box(0.06,0.016,0.02,hairMat);brow.position.set(ex,0.338,0.142);brow.rotation.z=ex>0?-0.1:0.1;headG.add(brow);
+    var ear=sph(0.042,skinMat,8,6);ear.scale.set(0.42,1,0.68);ear.position.set(ex*2.4,0.24,0);headG.add(ear);
   });
-  if(!opts.simple){var mouth=box(0.07,0.016,0.02,mat(0x7a4038,0.7));mouth.position.set(0,0.135,0.14);headG.add(mouth)}
+  var mouth=box(0.072,0.017,0.02,mat(0x7a4038,0.65));mouth.position.set(0,0.132,0.14);headG.add(mouth);
+  var chin=box(0.11,0.045,0.06,skinMat);chin.position.set(0,0.062,0.075);headG.add(chin);
   if(opts.beard){var beard=box(0.2,0.15,0.1,hairMat);beard.position.set(0,0.08,0.09);headG.add(beard)}
   /* hair styles */
   var hairStyle=opts.hairStyle!=null?opts.hairStyle:randi(0,2);
@@ -1244,9 +1444,11 @@ function buildHuman(opts){
     var sh=new THREE.Group();sh.position.set(side*0.32,0.56,0);torso.add(sh);
     var upper=cyl(0.075,0.065,0.34,jacketPlain,10);upper.position.y=-0.17;sh.add(upper);
     var el=new THREE.Group();el.position.y=-0.34;sh.add(el);
-    var fore=cyl(0.058,0.05,0.3,skinMat,10);fore.position.y=-0.15;el.add(fore);
+    var fore=cyl(0.062,0.052,0.3,jacketPlain,10);fore.position.y=-0.15;el.add(fore);
     if(!opts.simple){var cuff=cyl(0.068,0.068,0.09,jacketPlain,10);cuff.position.y=-0.04;el.add(cuff)}
-    var hand=box(0.085,0.15,0.05,skinMat);hand.position.y=-0.36;el.add(hand);
+    var hand=box(0.085,0.15,0.055,opts.gloves?mat(0x2c2f26,0.85):skinMat);hand.position.y=-0.36;el.add(hand);
+    for(var fg=0;fg<4;fg++){var finger=box(0.017,0.07,0.04,opts.gloves?mat(0x2c2f26,0.85):skinMat);
+      finger.position.set(-0.03+fg*0.02,-0.465,0.004);el.add(finger)}
     sh.rotation.z=side*0.1;
     return {sh:sh,el:el,hand:hand};
   }
@@ -1257,7 +1459,9 @@ function buildHuman(opts){
     var thigh=cyl(0.095,0.075,0.44,pantsMat,10);thigh.position.y=-0.22;hp.add(thigh);
     var knee=new THREE.Group();knee.position.y=-0.44;hp.add(knee);
     var shin=cyl(0.068,0.052,0.42,pantsMat,10);shin.position.y=-0.21;knee.add(shin);
-    var shoe=box(0.115,0.09,0.29,shoeMat);shoe.position.set(0,-0.44,0.055);knee.add(shoe);
+    var shoe=box(0.12,0.11,0.3,shoeMat);shoe.position.set(0,-0.435,0.06);knee.add(shoe);
+    var toeCap=box(0.125,0.07,0.09,mat(0x22262c,0.6));toeCap.position.set(0,-0.455,0.19);knee.add(toeCap);
+    if(opts.kneePads){var kpad=box(0.15,0.19,0.07,mat(0x33382c,0.8));kpad.position.set(0,-0.02,0.085);knee.add(kpad)}
     if(!opts.simple){var sole=box(0.125,0.035,0.31,mat(0xeeeeee,0.6));sole.position.set(0,-0.485,0.055);knee.add(sole)}
     return {hp:hp,knee:knee};
   }
@@ -1272,26 +1476,86 @@ function buildHuman(opts){
     var packStripe=box(0.43,0.07,0.25,mat(0xff9933,0.7));packStripe.position.set(0,0.55,-0.29);torso.add(packStripe);
     [-0.16,0.16].forEach(function(sx){var strap=box(0.09,0.5,0.04,mat(0x4a2018,0.85));strap.position.set(sx,0.36,0.17);torso.add(strap)});
   }
+  if(opts.helmet){
+    var helmMat=mat(0x3a4034,0.45,0.35);
+    var helm=new THREE.Mesh(new THREE.SphereGeometry(0.205,22,16,0,Math.PI*2,0,Math.PI*0.62),helmMat);
+    helm.scale.set(0.98,1.05,1.06);helm.position.set(0,0.27,-0.012);helm.castShadow=true;headG.add(helm);
+    var helmBand=cyl(0.2,0.208,0.07,mat(0x2c3128,0.55,0.3),20);helmBand.position.set(0,0.3,-0.012);headG.add(helmBand);
+    var visor=box(0.27,0.085,0.035,mat(0x14181e,0.2,0.6));visor.position.set(0,0.335,0.165);visor.rotation.x=0.16;headG.add(visor);
+    var helmStripe=box(0.07,0.03,0.34,mat(0xff9933,0.6));helmStripe.position.set(0,0.478,-0.01);headG.add(helmStripe);
+    [-1,1].forEach(function(sd){var earGuard=box(0.035,0.15,0.19,helmMat);
+      earGuard.position.set(sd*0.185,0.24,-0.01);headG.add(earGuard)});
+  }
+  if(opts.vest){
+    var vestMat=mat(0x3d4436,0.85);
+    var vestF=box(0.47,0.52,0.09,vestMat);vestF.position.set(0,0.3,0.19);torso.add(vestF);
+    var vestB=box(0.47,0.52,0.09,vestMat);vestB.position.set(0,0.3,-0.19);torso.add(vestB);
+    for(var vp=0;vp<3;vp++){var pouch=box(0.12,0.17,0.07,mat(0x4a5240,0.9));
+      pouch.position.set(-0.15+vp*0.15,0.17,0.26);torso.add(pouch);
+      var pouchFlap=box(0.12,0.05,0.075,mat(0x333a2c,0.9));pouchFlap.position.set(-0.15+vp*0.15,0.27,0.26);torso.add(pouchFlap)}
+    var chestPlate=box(0.34,0.2,0.04,mat(0x2e342a,0.7));chestPlate.position.set(0,0.46,0.245);torso.add(chestPlate);
+    var triStripe=box(0.16,0.045,0.02,mat(0xff9933,0.6));triStripe.position.set(0,0.46,0.27);torso.add(triStripe);
+  }
   if(opts.shades){
     var shadeMat=mat(0x0c0e12,0.18,0.5);
     [-0.062,0.062].forEach(function(ex){var lens=box(0.095,0.07,0.03,shadeMat);lens.position.set(ex,0.295,0.148);headG.add(lens)});
     var bridge=box(0.05,0.018,0.02,shadeMat);bridge.position.set(0,0.31,0.148);headG.add(bridge);
     [-1,1].forEach(function(sd){var temple=box(0.02,0.018,0.17,shadeMat);temple.position.set(sd*0.135,0.31,0.06);headG.add(temple)});
   }
-  /* gun in right hand */
+  /* detailed gun models: pistol / rifle / shotgun (PUBG-style) */
+  var gunMetal=mat(0x1e2126,0.32,0.8),gunDark=mat(0x2b2f36,0.45,0.65),gunGrip=mat(0x3a2e22,0.8);
+  function makeGunModel(kind){
+    var g2=new THREE.Group(),mag=null,slide=null;
+    if(kind===0){ /* pistol */
+      var frame=box(0.045,0.07,0.24,gunDark);frame.position.set(0,-0.02,0.02);g2.add(frame);
+      slide=box(0.042,0.055,0.26,gunMetal);slide.position.set(0,0.045,0.03);g2.add(slide);
+      var muzzleB=cyl(0.02,0.02,0.05,gunMetal,8);muzzleB.rotation.x=Math.PI/2;muzzleB.position.set(0,0.045,0.18);g2.add(muzzleB);
+      var grip=box(0.045,0.17,0.075,gunGrip);grip.position.set(0,-0.13,-0.07);grip.rotation.x=0.28;g2.add(grip);
+      mag=box(0.04,0.1,0.06,gunDark);mag.position.set(0,-0.2,-0.1);mag.rotation.x=0.28;g2.add(mag);
+      var sightF=box(0.012,0.035,0.012,gunMetal);sightF.position.set(0,0.09,0.14);g2.add(sightF);
+      var sightR=box(0.04,0.03,0.02,gunMetal);sightR.position.set(0,0.088,-0.09);g2.add(sightR);
+      var trig=box(0.014,0.05,0.02,gunMetal);trig.position.set(0,-0.075,0.01);g2.add(trig);
+    }else if(kind===1){ /* assault rifle */
+      var recv=box(0.055,0.11,0.42,gunMetal);recv.position.set(0,0,0);g2.add(recv);
+      var handguard=box(0.06,0.085,0.34,gunDark);handguard.position.set(0,0.005,0.36);g2.add(handguard);
+      for(var rl=0;rl<5;rl++){var rail=box(0.07,0.02,0.035,gunMetal);rail.position.set(0,0.06,0.24+rl*0.07);g2.add(rail)}
+      var barrel=cyl(0.021,0.021,0.3,gunMetal,10);barrel.rotation.x=Math.PI/2;barrel.position.set(0,0.02,0.66);g2.add(barrel);
+      var brake=cyl(0.032,0.032,0.09,gunDark,10);brake.rotation.x=Math.PI/2;brake.position.set(0,0.02,0.83);g2.add(brake);
+      var stock=box(0.05,0.13,0.3,gunGrip);stock.position.set(0,-0.03,-0.34);stock.rotation.x=0.1;g2.add(stock);
+      var butt=box(0.055,0.17,0.04,gunDark);butt.position.set(0,-0.05,-0.49);g2.add(butt);
+      var grip2=box(0.045,0.16,0.07,gunGrip);grip2.position.set(0,-0.13,-0.1);grip2.rotation.x=0.32;g2.add(grip2);
+      mag=new THREE.Group();mag.position.set(0,-0.07,0.1);
+      var magTop=box(0.045,0.17,0.075,gunDark);magTop.position.set(0,-0.08,0);magTop.rotation.x=0.18;mag.add(magTop);
+      var magBot=box(0.045,0.15,0.07,gunDark);magBot.position.set(0,-0.22,0.045);magBot.rotation.x=0.42;mag.add(magBot);
+      g2.add(mag);
+      var scope=cyl(0.032,0.032,0.19,gunMetal,12);scope.rotation.x=Math.PI/2;scope.position.set(0,0.115,0.02);g2.add(scope);
+      var scopeLens=cyl(0.027,0.027,0.012,mat(0x3a9ad9,0.1,0.4),12);scopeLens.rotation.x=Math.PI/2;scopeLens.position.set(0,0.115,0.12);g2.add(scopeLens);
+      var carry=box(0.03,0.05,0.22,gunDark);carry.position.set(0,0.08,-0.05);g2.add(carry);
+      var foreGrip=box(0.04,0.13,0.055,gunGrip);foreGrip.position.set(0,-0.1,0.38);foreGrip.rotation.x=0.15;g2.add(foreGrip);
+      var charge=box(0.07,0.025,0.05,gunDark);charge.position.set(0,0.045,-0.23);g2.add(charge);
+    }else{ /* pump shotgun */
+      var recv2=box(0.06,0.12,0.36,gunMetal);g2.add(recv2);
+      var barrel2=cyl(0.03,0.03,0.52,gunMetal,12);barrel2.rotation.x=Math.PI/2;barrel2.position.set(0,0.035,0.42);g2.add(barrel2);
+      var tube=cyl(0.024,0.024,0.46,gunDark,10);tube.rotation.x=Math.PI/2;tube.position.set(0,-0.035,0.4);g2.add(tube);
+      mag=box(0.065,0.085,0.17,mat(0x6e4a2e,0.8));mag.position.set(0,-0.045,0.34);g2.add(mag); /* pump */
+      var stock2=box(0.055,0.14,0.32,mat(0x6e4a2e,0.8));stock2.position.set(0,-0.04,-0.32);stock2.rotation.x=0.12;g2.add(stock2);
+      var grip3=box(0.05,0.15,0.07,gunGrip);grip3.position.set(0,-0.13,-0.08);grip3.rotation.x=0.3;g2.add(grip3);
+      var bead=sph(0.016,mat(0xffd23f,0.3,0.7),8,6);bead.position.set(0,0.085,0.66);g2.add(bead);
+    }
+    g2.userData.mag=mag;g2.userData.slide=slide;
+    return g2;
+  }
   var gun=new THREE.Group();
-  var gBody=box(0.055,0.11,0.34,mat(0x1c1f24,0.35,0.75));gun.add(gBody);
-  var gBarrel=cyl(0.026,0.026,0.2,mat(0x2c3038,0.3,0.8),8);gBarrel.rotation.x=Math.PI/2;gBarrel.position.set(0,0.035,0.25);gun.add(gBarrel);
-  var gGrip=box(0.05,0.17,0.08,mat(0x3a2c1e,0.7));gGrip.position.set(0,-0.12,-0.08);gGrip.rotation.x=0.3;gun.add(gGrip);
-  var gMag=box(0.045,0.16,0.07,mat(0x24282e,0.4,0.6));gMag.position.set(0,-0.12,0.08);gun.add(gMag);
-  var muzzle=new THREE.Object3D();muzzle.position.set(0,0.035,0.38);gun.add(muzzle);
-  gun.position.set(0,-0.38,0.06);gun.rotation.x=Math.PI/2-0.12;
+  var gunModels=!opts.gun?[]:opts.allGuns?[makeGunModel(0),makeGunModel(1),makeGunModel(2)]:[makeGunModel(opts.gunKind||0)];
+  gunModels.forEach(function(m,i){m.visible=i===0;gun.add(m)});
+  var muzzle=new THREE.Object3D();muzzle.position.set(0,0.04,0.55);gun.add(muzzle);
+  gun.position.set(0,-0.4,0.07);gun.rotation.x=Math.PI/2-0.1;
   armR.el.add(gun);gun.visible=!!opts.gun;
   root.traverse(function(o){if(o.isMesh)o.castShadow=true});
-  return {root:root,hips:hips,torso:torso,headG:headG,armL:armL,armR:armR,legL:legL,legR:legR,gun:gun,muzzle:muzzle,
+  return {root:root,hips:hips,torso:torso,headG:headG,armL:armL,armR:armR,legL:legL,legR:legR,gun:gun,gunModels:gunModels,muzzle:muzzle,
           skinMat:skinMat,jacketMat:jacketMat,jacketPlain:jacketPlain,pantsMat:pantsMat,phase:rand(0,6)};
 }
-function animateHuman(h,speed,dt,aiming,driving){
+function animateHuman(h,speed,dt,aiming,driving,reloadP){
   h.phase+=dt*(2.2+speed*1.15);
   var sw=clamp(speed/6,0,1.25),s=Math.sin(h.phase);
   if(driving){
@@ -1304,11 +1568,30 @@ function animateHuman(h,speed,dt,aiming,driving){
   h.legL.knee.rotation.x=Math.max(0,-Math.cos(h.phase))*1.05*sw;
   h.legR.knee.rotation.x=Math.max(0,Math.cos(h.phase))*1.05*sw;
   h.torso.rotation.y=s*0.1*sw;h.torso.rotation.x=sw*0.14;
-  if(aiming){
+  if(reloadP!=null&&reloadP>=0){
+    /* reload animation: gun tilts, left hand pulls mag out and slams new one, slide racks */
+    var rp=reloadP,wave=Math.sin(rp*Math.PI);
+    h.armR.sh.rotation.x=-0.95+wave*0.3;h.armR.el.rotation.x=-0.45-wave*0.25;
+    h.armL.sh.rotation.x=-0.7-wave*0.45;h.armL.sh.rotation.z=0.55;h.armL.el.rotation.x=-0.9+wave*0.5;
+    h.torso.rotation.y=-0.22;h.headG.rotation.x=0.32*wave;
+    if(h.gun)h.gun.rotation.x=Math.PI/2-0.1+wave*0.5;
+    var cur=h.gunModels?h.gunModels.filter(function(m){return m.visible})[0]:null;
+    if(cur&&cur.userData.mag){
+      var drop=rp<0.42?Math.sin(rp/0.42*Math.PI/2):(rp<0.62?1:Math.cos((rp-0.62)/0.38*Math.PI/2));
+      cur.userData.mag.position.y=(cur===h.gunModels[1]?-0.07:cur===h.gunModels[0]?-0.2:-0.045)-drop*0.34;
+      cur.userData.mag.rotation.x=drop*0.5;
+    }
+    if(cur&&cur.userData.slide){
+      var rack=rp>0.78?Math.sin((rp-0.78)/0.22*Math.PI):0;
+      cur.userData.slide.position.z=0.03-rack*0.07;
+    }
+  }else if(aiming){
+    h.headG.rotation.x=0;if(h.gun)h.gun.rotation.x=Math.PI/2-0.1;
     h.armR.sh.rotation.x=-1.5;h.armR.el.rotation.x=-0.06;
     h.armL.sh.rotation.x=-1.32;h.armL.sh.rotation.z=0.5;h.armL.el.rotation.x=-0.5;
     h.torso.rotation.y=-0.32;
   }else{
+    h.headG.rotation.x=0;if(h.gun)h.gun.rotation.x=Math.PI/2-0.1;
     h.armL.sh.rotation.x=-s*0.75*sw;h.armR.sh.rotation.x=s*0.75*sw;
     h.armL.sh.rotation.z=-0.1;h.armR.sh.rotation.z=0.1;
     h.armL.el.rotation.x=-0.35-Math.max(0,s)*0.5*sw;
@@ -1385,6 +1668,9 @@ function buildVehicle(type,color){
     var busStripe=box(2.6,0.5,10.55,mat(0xffffff,0.5));busStripe.position.y=1.15;root.add(busStripe);
     var busSign=signBoard("BIHAR • STATE BUS",2.3,0.62,"#14532d","#fff");busSign.position.set(0,3.35,5.28);root.add(busSign);
     var door=box(0.06,1.9,1.1,dark);door.position.set(1.3,1.55,3.9);root.add(door);
+    var busPlate=signBoard("BR 01 • BUS",1.1,0.3,"#ffffff","#1a1a1a");busPlate.position.set(0,0.55,5.3);root.add(busPlate);
+    [-1,1].forEach(function(sd){var bMirror=box(0.08,0.42,0.24,dark);
+      bMirror.position.set(sd*1.45,2.7,5.1);root.add(bMirror)});
     headlights(0.95,5.28,0.85);
     addWheel(-1.15,0.55,3.5,0.55,0.4,true);addWheel(1.15,0.55,3.5,0.55,0.4,true);
     addWheel(-1.15,0.55,-3.4,0.55,0.4,false);addWheel(1.15,0.55,-3.4,0.55,0.4,false);
@@ -1404,6 +1690,16 @@ function buildVehicle(type,color){
     var bonnet=box(Wd*0.94,0.34,L*0.3,paint);bonnet.position.set(0,suv?1.28:0.98,L*0.34);bonnet.rotation.x=suv?0.03:0.1;root.add(bonnet);
     var cabin=box(Wd*0.88,suv?0.92:0.66,L*(suv?0.58:0.5),glassMat);
     cabin.position.set(0,suv?1.68:1.22,suv?-0.28:-0.32);root.add(cabin);
+    /* window pillars + chrome window line, like a real car */
+    [-1,1].forEach(function(sd){
+      var cabL=L*(suv?0.58:0.5),cabZ=suv?-0.28:-0.32,cabY=suv?1.68:1.22,cabH=suv?0.92:0.66;
+      [-cabL/2+0.06,-cabL*0.08,cabL/2-0.06].forEach(function(pz){
+        var pillar=box(0.05,cabH,0.11,paint);pillar.position.set(sd*(Wd*0.44+0.012),cabY,cabZ+pz);root.add(pillar)});
+      var chromeLine=box(0.035,0.05,cabL,chromeMat);
+      chromeLine.position.set(sd*(Wd*0.44+0.015),cabY-cabH/2+0.03,cabZ);root.add(chromeLine);
+      var indicator=box(0.04,0.07,0.22,new THREE.MeshStandardMaterial({color:0xffa02a,emissive:0xcc6a00,emissiveIntensity:0.5}));
+      indicator.position.set(sd*(Wd/2+0.02),suv?1.02:0.8,L*0.3);root.add(indicator);
+    });
     var roof=box(Wd*0.92,0.12,L*(suv?0.62:0.54),paint);roof.position.set(0,suv?2.18:1.58,suv?-0.28:-0.32);root.add(roof);
     if(suv){[-0.62,0.62].forEach(function(x){var rail=box(0.09,0.09,L*0.52,chromeMat);rail.position.set(x,2.3,-0.28);root.add(rail)});
       var bull=box(Wd*0.9,0.5,0.16,chromeMat);bull.position.set(0,0.72,L/2+0.1);root.add(bull)}
@@ -1433,7 +1729,21 @@ function buildVehicle(type,color){
     exhaust.position.set(Wd*0.32,0.3,-L/2-0.16);root.add(exhaust);
     var antenna=cyl(0.016,0.03,0.42,dark,6);antenna.position.set(Wd*0.3,suv?2.42:1.82,-L*0.34);root.add(antenna);
     }
-    var plate=box(0.72,0.2,0.05,mat(0xffffff,0.5));plate.position.set(0,0.52,L/2+0.06);root.add(plate);
+    var plate=signBoard("BR 01 • INDIA",0.86,0.24,"#ffffff","#1a1a1a");plate.position.set(0,0.52,L/2+0.14);root.add(plate);
+    var plateR=signBoard("BR 01 • INDIA",0.86,0.24,"#ffffff","#1a1a1a");plateR.position.set(0,0.62,-L/2-0.14);plateR.rotation.y=Math.PI;root.add(plateR);
+    /* LED daytime-running strip + full-width tail light bar + fog lamps */
+    var drl=box(Wd*0.8,0.055,0.05,new THREE.MeshStandardMaterial({color:0xeaf6ff,emissive:0xbfe4ff,emissiveIntensity:1.1}));
+    drl.position.set(0,(suv?1.24:1.0),L/2+0.06);root.add(drl);
+    var tailBar=box(Wd*0.82,0.09,0.05,new THREE.MeshStandardMaterial({color:0xd92a2a,emissive:0xa01010,emissiveIntensity:0.9}));
+    tailBar.position.set(0,(suv?1.22:0.98),-L/2-0.06);root.add(tailBar);
+    [-1,1].forEach(function(sd){
+      var fog=box(0.3,0.14,0.06,new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffdf8a,emissiveIntensity:0.7}));
+      fog.position.set(sd*Wd*0.36,0.42,L/2+0.13);root.add(fog);
+      var mirrorGlass=box(0.03,0.16,0.24,glassMat);
+      mirrorGlass.position.set(sd*(Wd/2+0.16),suv?1.62:1.2,L*0.16);root.add(mirrorGlass);
+    });
+    for(var gs=0;gs<3;gs++){var gSlat=box(Wd*0.58,0.045,0.04,chromeMat);
+      gSlat.position.set(0,(suv?0.88:0.68)+gs*0.11,L/2+0.09);root.add(gSlat)}
     headlights(suv?1.08:0.86,L/2+0.04,Wd*0.36);
     if(type==="police"){
       var pStripe=box(Wd+0.04,0.42,L*0.96,mat(0x2456a8,0.45));pStripe.position.y=0.95;root.add(pStripe);
@@ -1461,22 +1771,22 @@ var G={
   pos:new THREE.Vector3(),velY:0,onGround:true,heading:0,camYaw:0,camPitch:0.52,camMode:0,
   inVehicle:null,aiming:false,firing:false,weapon:0,reloadT:0,fireT:0,
   outfitIdx:0,skinIdx:0,timeOfDay:0.36,weather:0,sound:true,dead:false,
-  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,shake:0,nearShop:null
+  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,shake:0,nearShop:null,gyro:true,lastCamDrag:-9
 };
 var WEAPONS=[
  {name:"PISTOL",dmg:26,rate:0.32,mag:12,ammo:12,spread:0.012,auto:false,sound:520},
  {name:"RIFLE",dmg:20,rate:0.11,mag:30,ammo:30,spread:0.02,auto:true,sound:700},
  {name:"SHOTGUN",dmg:13,rate:0.85,mag:6,ammo:6,spread:0.07,auto:false,pellets:6,sound:300}
 ];
-var player=buildHuman({skin:SKIN_TONES[0],outfit:OUTFITS[0],hairStyle:0,beard:true,gun:true,backpack:true,shades:true,watch:true});
+var player=buildHuman({skin:SKIN_TONES[0],outfit:OUTFITS[0],hairStyle:0,beard:true,gun:true,backpack:true,helmet:true,vest:true,gloves:true,kneePads:true,watch:true,allGuns:true});
 scene.add(player.root);
 var patnaC=cityByName["Patna"];
-G.pos.set(patnaC.x+8,0,patnaC.z+24);G.heading=Math.PI;G.camYaw=Math.PI;
+G.pos.set(patnaC.x-9,0,patnaC.z+2.7);G.heading=Math.PI/2;G.camYaw=Math.PI/2;G.camPitch=0.34;
 /* pools */
 var vehicles=[],npcs=[],gangs=[],pickups=[],targets=[],tracers=[],particles=[];
 var PARK_TYPES=["scorpio","fortuner","hatch","sedan","auto","bike","scorpio","hatch","bus","truck","sedan","auto"];
 for(var vi=0;vi<20;vi++){
-  var v=buildVehicle(PARK_TYPES[vi%PARK_TYPES.length],pick(VEH_COLORS));
+  var v=buildVehicle(PARK_TYPES[vi%PARK_TYPES.length],vi===0?0xd92a2a:pick(VEH_COLORS));
   scene.add(v.root);vehicles.push(v);
 }
 for(var ti2=0;ti2<8;ti2++){
@@ -1485,28 +1795,45 @@ for(var ti2=0;ti2<8;ti2++){
 }
 var policeCars=[];
 for(var pi=0;pi<4;pi++){var pv=buildVehicle("police",0xf2f2f2);pv.police=true;pv.root.visible=false;scene.add(pv.root);policeCars.push(pv);vehicles.push(pv)}
-function placeVehicleNear(v,cx,cz,spread){
-  for(var tries=0;tries<12;tries++){
-    var a=rand(0,Math.PI*2),r=rand(9,spread||34);
-    var x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;
-    if(!inIndia(x,z))continue;
-    v.root.position.set(x,0,z);v.heading=rand(0,Math.PI*2);v.root.rotation.y=v.heading;v.speed=0;v.health=100;v.root.visible=true;
-    return;
+function placeOnRoad(v,c,parked){
+  var horiz=Math.random()<0.5;
+  var off=pick(c.roadOffs),w=off===0?c.mainW:c.secW;
+  var along=rand(-c.roadExt+10,c.roadExt-10);
+  /* keep clear of intersections */
+  for(var i=0;i<c.roadOffs.length;i++){if(Math.abs(along-c.roadOffs[i])<11)along+=along<c.roadOffs[i]?-13:13}
+  var dir=Math.random()<0.5?1:-1;
+  var lane=parked?(w/2-1.5)*(Math.random()<0.5?1:-1):-dir*w/4; /* India: drive on the left */
+  if(horiz){
+    v.root.position.set(c.x+along,0,c.z+off+(parked?lane:-dir*w/4));
+    v.heading=dir>0?Math.PI/2:-Math.PI/2;
+  }else{
+    v.root.position.set(c.x+off+(parked?lane:dir*w/4),0,c.z+along);
+    v.heading=dir>0?0:Math.PI;
   }
-  v.root.position.set(cx+12,0,cz+12);v.root.visible=true;
+  if(parked&&Math.random()<0.5)v.heading+=Math.PI;
+  v.root.rotation.y=v.heading;v.speed=0;v.health=100;v.burnt=false;v.root.visible=true;v.turnCd=0;
+}
+function placeVehicleNear(v,cx,cz,spread){
+  var c=nearestCity(cx,cz).city;
+  placeOnRoad(v,c,!v.traffic);
 }
 function seedVehicles(center){
   var near=CITIES.slice().sort(function(a,b){return dist2(center.x,center.z,a.x,a.z)-dist2(center.x,center.z,b.x,b.z)}).slice(0,7);
   var parked=vehicles.filter(function(v){return !v.traffic&&!v.police});
   parked.forEach(function(v,i){
-    if(v===G.inVehicle)return;
-    var c=near[i%near.length];
-    /* Bihar belt gets denser traffic/parked action */
-    placeVehicleNear(v,c.x,c.z,c.state==="Bihar"?24:30);
+    if(v===G.inVehicle||v===vehicles[0])return;
+    placeOnRoad(v,near[i%near.length],true);
   });
   vehicles.filter(function(v){return v.traffic}).forEach(function(v,i){
-    var c=near[i%near.length];placeVehicleNear(v,c.x,c.z,44);v.heading=rand(0,Math.PI*2);
+    placeOnRoad(v,near[i%near.length],false);
   });
+  /* hero car: red Scorpio right ahead of the spawn point, on the road */
+  var hero=vehicles[0],hc=near[0];
+  if(hero!==G.inVehicle){
+    hero.root.position.set(hc.x-3.2,0,hc.z-2.5);
+    hero.heading=Math.PI/2;hero.root.rotation.y=hero.heading;
+    hero.speed=0;hero.health=100;hero.burnt=false;hero.root.visible=true;
+  }
 }
 /* NPC pedestrians */
 for(var ni=0;ni<12;ni++){
@@ -1516,7 +1843,7 @@ for(var ni=0;ni<12;ni++){
 }
 /* gang / hostile bots — concentrated in Bihar action zones + activity spawns */
 for(var gi2=0;gi2<9;gi2++){
-  var gh=buildHuman({gun:true,simple:true,outfit:pick([OUTFITS[1],OUTFITS[4],OUTFITS[2]]),hairStyle:randi(0,2)});
+  var gh=buildHuman({gun:true,gunKind:1,simple:true,outfit:pick([OUTFITS[1],OUTFITS[4],OUTFITS[2]]),hairStyle:randi(0,2)});
   gh.root.visible=false;scene.add(gh.root);
   gangs.push({h:gh,pos:new THREE.Vector3(),heading:0,hp:100,active:false,fireT:rand(0.6,1.6),strafe:rand(-1,1),home:null});
 }
@@ -1550,8 +1877,10 @@ function seedPickups(center){
   pickups.forEach(function(p,i){
     var c=CITIES[randi(0,CITIES.length-1)];
     if(i<14){var near=CITIES.slice().sort(function(a,b){return dist2(center.x,center.z,a.x,a.z)-dist2(center.x,center.z,b.x,b.z)});c=near[i%5]}
-    var a=rand(0,Math.PI*2),r=rand(8,c.radius||30);
-    p.grp.position.set(c.x+Math.cos(a)*r,1.1,c.z+Math.sin(a)*r);p.taken=false;p.grp.visible=true;
+    var horiz2=Math.random()<0.5,side2=Math.random()<0.5?1:-1,along2=rand(-(c.roadExt||40)+8,(c.roadExt||40)-8);
+    if(horiz2)p.grp.position.set(c.x+along2,1.1,c.z+side2*((c.mainW||10)/2+1.0));
+    else p.grp.position.set(c.x+side2*((c.mainW||10)/2+1.0),1.1,c.z+along2);
+    p.taken=false;p.grp.visible=true;
   });
 }
 /* shooting-range targets (Patna + Delhi) */
@@ -1566,17 +1895,19 @@ function makeTarget(x,z,ry){
   board.position.y=2.1;grp.add(board);scene.add(grp);
   var t={grp:grp,board:board,hp:2,down:false,respawnT:0};targets.push(t);return t;
 }
-for(var tg=0;tg<6;tg++)makeTarget(patnaC.x-34+tg*5.4,patnaC.z+34,Math.PI);
+for(var tg=0;tg<6;tg++)makeTarget(patnaC.x-34+tg*5.4,patnaC.z+50,Math.PI);
 var delhiC=cityByName["New Delhi"];
-for(var tg2=0;tg2<6;tg2++)makeTarget(delhiC.x-30+tg2*5.4,delhiC.z+36,Math.PI);
+for(var tg2=0;tg2<6;tg2++)makeTarget(delhiC.x-30+tg2*5.4,delhiC.z+50,Math.PI);
 /* shops / petrol pumps / hospitals in capitals + Bihar cities */
 var shops=[];
 CITIES.forEach(function(c){
   if(!c.cap&&!(c.state==="Bihar"&&c.tier>=2))return;
   var kinds=["SHOP • दुकान","PETROL PUMP","HOSPITAL"];
   kinds.forEach(function(kind,ki){
-    var a=ki/3*Math.PI*2+0.7,x=c.x+Math.cos(a)*(c.radius*0.82),z=c.z+Math.sin(a)*(c.radius*0.82);
-    var grp=new THREE.Group();grp.position.set(x,0,z);grp.rotation.y=-a+Math.PI/2;scene.add(grp);
+    var corner=[[-1,-1],[1,-1],[-1,1]][ki];
+    var bd2=c.tier===3?17.5:13;
+    var x=c.x+corner[0]*bd2,z=c.z+corner[1]*bd2;
+    var grp=new THREE.Group();grp.position.set(x,0,z);grp.rotation.y=Math.atan2(-corner[0],-corner[1]);scene.add(grp);
     var colr=ki===0?0x2456a8:ki===1?0xe8762c:0xffffff;
     var bld=box(9,5.5,7,colr);bld.position.y=2.75;grp.add(bld);
     var awning=box(9.6,0.4,3,ki===2?0xe02a2a:0xffd23f);awning.position.set(0,3.6,4.4);awning.rotation.x=0.35;grp.add(awning);
@@ -1671,11 +2002,11 @@ function startMenuMusic(){
   if(musicTimer||!AC)return;
   musicTimer=setInterval(function(){
     if(!AC||AC.state!=="running"||typeof G==="undefined"||!G||!G.sound)return;
-    if(G.playing)return; /* gameplay: ambience + engine only */
+    var vol=G.playing?0.4:1; /* menu: full music, gameplay: soft background pad */
     var chord=MUSIC_CHORDS[Math.floor(musicStep/6)%MUSIC_CHORDS.length];
     var note=chord[musicStep%3]*(musicStep%6>=3?2:1);
-    beep(note,0.85,"triangle",0.085);
-    if(musicStep%6===0)beep(chord[0]/2,2.4,"sine",0.11);
+    if(!G.playing||musicStep%2===0)beep(note,0.95,"triangle",0.085*vol);
+    if(musicStep%6===0){beep(chord[0]/2,2.6,"sine",0.12*vol);beep(chord[1]/2,2.6,"sine",0.06*vol)}
     musicStep++;
   },430);
 }
@@ -1758,7 +2089,7 @@ var MISSIONS=[
  {title:"MISSION 1 • PATNA",text:"Golghar pahuncho — peela marker follow karo",type:"reach",at:function(){var c=cityByName["Patna"];return{x:c.x-16,z:c.z-6}},reward:500},
  {title:"MISSION 2 • GAADI",text:"Koi gaadi dhundho aur usme baitho (F / CAR button)",type:"enterCar",reward:500},
  {title:"MISSION 3 • DRIVE",text:"Gaadi chala kar Hajipur pahuncho (Gandhi Setu paar karo!)",type:"reachCar",at:function(){return cityPos("Hajipur")},reward:1200},
- {title:"MISSION 4 • NISHANA",text:"Patna shooting range par 4 target girao (AIM + FIRE)",type:"targets",count:4,at:function(){var c=cityByName["Patna"];return{x:c.x-20,z:c.z+26}},reward:1500},
+ {title:"MISSION 4 • NISHANA",text:"Patna shooting range par 4 target girao (AIM + FIRE)",type:"targets",count:4,at:function(){var c=cityByName["Patna"];return{x:c.x-20,z:c.z+44}},reward:1500},
  {title:"MISSION 5 • BIHAR ACTION",text:"Muzaffarpur mein gang se muqabla karo — 3 ko harao!",type:"gang",city:"Muzaffarpur",count:3,reward:3000},
  {title:"MISSION 6 • LAMBA SAFAR",text:"Delhi pahuncho — India Gate dekho (Map se fast-travel bhi kar sakte ho)",type:"reach",at:function(){var c=cityByName["New Delhi"];return{x:c.x+16,z:c.z+14}},reward:2500},
  {title:"MISSION 7 • TAJ MAHAL",text:"Agra jaakar Taj Mahal ke saamne pahuncho",type:"reach",at:function(){var c=cityByName["Agra"];return{x:c.x,z:c.z+8}},reward:2500},
@@ -1828,9 +2159,9 @@ function startActivity(kind){
     teleportTo(c,false);
     setMission({title:"💥 GANG FIGHT • "+city.toUpperCase(),text:city+" mein gang ko harao — 5 ko girafo!",type:"gang",city:city,count:5,reward:5000,isActivity:true});
   }else if(kind==="range"){
-    var pc=cityByName["Patna"];G.pos.set(pc.x-20,0,pc.z+24);G.heading=0;G.camYaw=0;
+    var pc=cityByName["Patna"];G.pos.set(pc.x-20,0,pc.z+38);G.heading=0;G.camYaw=0;G.camPitch=0.34;
     if(G.inVehicle)exitVehicle(true);
-    setMission({title:"🎯 SHOOTING RANGE",text:"Patna range par 6 target girao",type:"targets",count:6,at:function(){return{x:pc.x-20,z:pc.z+30}},reward:2000,isActivity:true});
+    setMission({title:"🎯 SHOOTING RANGE",text:"Patna range par 6 target girao",type:"targets",count:6,at:function(){return{x:pc.x-20,z:pc.z+46}},reward:2000,isActivity:true});
   }else if(kind==="bihar"){
     var tour=["Patna","Hajipur","Muzaffarpur","Darbhanga","Purnia","Bhagalpur","Munger","Begusarai","Nalanda","Rajgir","Gaya","Ara","Chhapra","Patna"];
     var pts2=tour.map(function(n){var c=cityByName[n];return{x:c.x,z:c.z}});
@@ -1843,7 +2174,9 @@ function startActivity(kind){
 }
 function teleportTo(city,announce){
   if(G.inVehicle)exitVehicle(true);
-  G.pos.set(city.x,0,city.z+2);G.velY=0;G.heading=Math.PI;G.camYaw=Math.PI;G.camPitch=0.5;
+  /* spawn ON the main road, facing east down the road: character, car,
+     lane markings, footpaths and houses all visible at once */
+  G.pos.set(city.x-9,0,city.z+2.7);G.velY=0;G.heading=Math.PI/2;G.camYaw=Math.PI/2;G.camPitch=0.34;G.camMode=0;
   snapCamera();
   seedVehicles(G.pos);seedPickups(G.pos);seedNPCs();
 (function freezeStatic(){
@@ -1865,9 +2198,12 @@ function teleportTo(city,announce){
 function seedNPCs(){
   var near=nearestCity(G.pos.x,G.pos.z).city;
   npcs.forEach(function(n,i){
-    var c=i<11?near:pick(CITIES.filter(function(cc){return Math.hypot(cc.x-G.pos.x,cc.z-G.pos.z)<300}))||near;
-    var a=rand(0,Math.PI*2),r=rand(6,c.radius*0.8);
-    n.pos.set(c.x+Math.cos(a)*r,0,c.z+Math.sin(a)*r);
+    var c=i<11?near:pick(CITIES.filter(function(cc){return Math.hypot(cc.x-G.pos.x,cc.z-G.pos.z)<420}))||near;
+    var horiz=Math.random()<0.5,side=Math.random()<0.5?1:-1;
+    var along=rand(-c.roadExt+8,c.roadExt-8);
+    if(horiz)n.pos.set(c.x+along,0,c.z+side*(c.mainW/2+1.0));
+    else n.pos.set(c.x+side*(c.mainW/2+1.0),0,c.z+along);
+    n.heading=pick([0,Math.PI/2,Math.PI,-Math.PI/2]);
     n.hp=60;n.state="walk";n.h.root.rotation.x=0;n.h.root.visible=true;
   });
 }
@@ -1883,6 +2219,19 @@ function drawIndiaMap(cv,withLabels){
   g.beginPath();
   [[83.3,27.5],[88.2,26.6],[87.9,25.0],[86.9,24.3],[84.0,24.2],[83.3,25.6]].forEach(function(p,i){var q=P(p[0],p[1]);if(i===0)g.moveTo(q[0],q[1]);else g.lineTo(q[0],q[1])});
   g.closePath();g.fillStyle="rgba(255,140,40,0.4)";g.fill();g.strokeStyle="#ff9933";g.lineWidth=2;g.stroke();
+  if(window.__highways){
+    g.strokeStyle="rgba(30,34,40,0.85)";g.lineWidth=2.6;g.lineCap="round";
+    window.__highways.forEach(function(hw){
+      var a=P(hw[0][2],hw[0][3]),b=P(hw[1][2],hw[1][3]);
+      g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+    });
+    g.strokeStyle="rgba(255,200,60,0.75)";g.lineWidth=0.9;g.setLineDash([5,5]);
+    window.__highways.forEach(function(hw){
+      var a=P(hw[0][2],hw[0][3]),b=P(hw[1][2],hw[1][3]);
+      g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+    });
+    g.setLineDash([]);
+  }
   CITIES.forEach(function(c){
     var q=P(c[2],c[3]);
     g.fillStyle=c.state==="Bihar"?"#ffb347":c.cap?"#ffd23f":"#cfe8ff";
@@ -1895,18 +2244,82 @@ function drawIndiaMap(cv,withLabels){
   return P;
 }
 function drawMinimap(){
-  var cv=$("minimap"),g=cv.getContext("2d");
-  var P=drawIndiaMap(cv,false);
-  var lon=G.pos.x/SCALE+LON0,lat=LAT0-G.pos.z/SCALE,q=P(lon,lat);
-  if(G.mission&&G.mission.atPos){
-    var mlon=G.mission.atPos.x/SCALE+LON0,mlat=LAT0-G.mission.atPos.z/SCALE,mq=P(mlon,mlat);
-    g.fillStyle="#ffd23f";g.beginPath();g.arc(mq[0],mq[1],8+Math.sin(Date.now()/220)*2.4,0,7);g.fill();
-    g.strokeStyle="rgba(255,210,63,0.65)";g.lineWidth=3;g.setLineDash([8,7]);
-    g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(mq[0],mq[1]);g.stroke();g.setLineDash([]);
+  /* local street map: roads, footpaths, highways, cars, mission */
+  var cv=$("minimap"),g=cv.getContext("2d"),S=cv.width;
+  var VIEW=135,sc=S/(VIEW*2),cx=S/2,cy=S/2;
+  var mfx=Math.sin(G.heading),mfz=Math.cos(G.heading);
+  var mrx=-Math.cos(G.heading),mrz=Math.sin(G.heading);
+  function MX(x){return cx+((x-G.pos.x)*mrx)*sc}
+  function MZ(z){return cy-((z-G.pos.z)*mfz)*sc}
+  function MP(x,z){var dx=x-G.pos.x,dz=z-G.pos.z;
+    return [cx+(dx*mrx+dz*mrz)*sc,cy-(dx*mfx+dz*mfz)*sc]}
+  g.fillStyle="#4c8a3e";g.fillRect(0,0,S,S);
+  /* highways */
+  if(window.__highways){
+    g.lineCap="round";
+    window.__highways.forEach(function(hw){
+      var a=hw[0],b=hw[1];
+      if(Math.min(Math.hypot(a.x-G.pos.x,a.z-G.pos.z),Math.hypot(b.x-G.pos.x,b.z-G.pos.z))>VIEW+260)return;
+      g.strokeStyle="#d8cfb8";g.lineWidth=15*sc+3;
+      var pa=MP(a.x,a.z),pb=MP(b.x,b.z);g.beginPath();g.moveTo(pa[0],pa[1]);g.lineTo(pb[0],pb[1]);g.stroke();
+      g.strokeStyle="#262a31";g.lineWidth=11*sc;
+      var pa=MP(a.x,a.z),pb=MP(b.x,b.z);g.beginPath();g.moveTo(pa[0],pa[1]);g.lineTo(pb[0],pb[1]);g.stroke();
+      g.strokeStyle="#ffc81e";g.lineWidth=1.6;g.setLineDash([7,6]);
+      var pa=MP(a.x,a.z),pb=MP(b.x,b.z);g.beginPath();g.moveTo(pa[0],pa[1]);g.lineTo(pb[0],pb[1]);g.stroke();g.setLineDash([]);
+    });
   }
-  g.save();g.translate(q[0],q[1]);g.rotate(-G.heading+Math.PI);
-  g.fillStyle="#fff";g.strokeStyle="#ff5e3a";g.lineWidth=3;
-  g.beginPath();g.moveTo(0,-13);g.lineTo(9,10);g.lineTo(0,5);g.lineTo(-9,10);g.closePath();g.fill();g.stroke();g.restore();
+  /* city ground + street grid */
+  CITIES.forEach(function(c){
+    if(Math.hypot(c.x-G.pos.x,c.z-G.pos.z)>VIEW+c.radius+30)return;
+    g.fillStyle="#a38a63";
+    var cc=MP(c.x,c.z);g.beginPath();g.arc(cc[0],cc[1],(c.radius+11)*sc,0,7);g.fill();
+    c.roadOffs.forEach(function(off){
+      var w=off===0?c.mainW:c.secW,ext=c.roadExt;
+      g.strokeStyle="#cfc7b4";g.lineWidth=(w+3.8)*sc;g.lineCap="butt";
+      var h1=MP(c.x-ext,c.z+off),h2=MP(c.x+ext,c.z+off),v1=MP(c.x+off,c.z-ext),v2=MP(c.x+off,c.z+ext);
+      g.beginPath();g.moveTo(h1[0],h1[1]);g.lineTo(h2[0],h2[1]);g.stroke();
+      g.beginPath();g.moveTo(v1[0],v1[1]);g.lineTo(v2[0],v2[1]);g.stroke();
+      g.strokeStyle="#22252b";g.lineWidth=w*sc;
+      var h1=MP(c.x-ext,c.z+off),h2=MP(c.x+ext,c.z+off),v1=MP(c.x+off,c.z-ext),v2=MP(c.x+off,c.z+ext);
+      g.beginPath();g.moveTo(h1[0],h1[1]);g.lineTo(h2[0],h2[1]);g.stroke();
+      g.beginPath();g.moveTo(v1[0],v1[1]);g.lineTo(v2[0],v2[1]);g.stroke();
+      g.strokeStyle="#ffc81e";g.lineWidth=1.7;g.setLineDash([8,7]);
+      var h1=MP(c.x-ext,c.z+off),h2=MP(c.x+ext,c.z+off),v1=MP(c.x+off,c.z-ext),v2=MP(c.x+off,c.z+ext);
+      g.beginPath();g.moveTo(h1[0],h1[1]);g.lineTo(h2[0],h2[1]);g.stroke();
+      g.beginPath();g.moveTo(v1[0],v1[1]);g.lineTo(v2[0],v2[1]);g.stroke();
+      g.setLineDash([]);
+    });
+    g.fillStyle="#fff";g.font="800 17px 'Segoe UI',Arial";g.textAlign="center";
+    g.shadowColor="#000";g.shadowBlur=5;
+    g.fillText(c.name,cc[0],cc[1]-c.mainW*sc-8);g.shadowBlur=0;
+  });
+  /* vehicles */
+  vehicles.forEach(function(v){
+    if(!v.root.visible)return;
+    var vp=MP(v.root.position.x,v.root.position.z),vx=vp[0],vz=vp[1];
+    if(vx<-8||vx>S+8||vz<-8||vz>S+8)return;
+    g.fillStyle=v.police?"#3a7ae0":(v===vehicles[0]?"#ff3b30":"#f2f2f2");
+    g.strokeStyle="#222";g.lineWidth=1.4;
+    g.beginPath();g.arc(vx,vz,v===vehicles[0]?6:4.4,0,7);g.fill();g.stroke();
+  });
+  /* mission marker (clamped to edge when far) */
+  if(G.mission&&G.mission.atPos){
+    var mp2=MP(G.mission.atPos.x,G.mission.atPos.z),mx=mp2[0],mz=mp2[1];
+    var dx=mx-cx,dy=mz-cy,dd=Math.hypot(dx,dy),maxR=S/2-17;
+    if(dd>maxR){mx=cx+dx/dd*maxR;mz=cy+dy/dd*maxR}
+    g.fillStyle="#ffd23f";g.strokeStyle="#8a5a00";g.lineWidth=2.4;
+    g.beginPath();g.arc(mx,mz,9+Math.sin(Date.now()/220)*2,0,7);g.fill();g.stroke();
+    g.fillStyle="#5c3d00";g.font="900 13px Arial";g.textAlign="center";g.fillText("★",mx,mz+4.5);
+  }
+  /* player arrow */
+  g.fillStyle="#fff";g.strokeStyle="#ff5e3a";g.lineWidth=3.4;g.lineJoin="round";
+  g.beginPath();
+  g.moveTo(cx,cy-17);g.lineTo(cx+11,cy+11);g.lineTo(cx,cy+4);g.lineTo(cx-11,cy+11);
+  g.closePath();g.fill();g.stroke();
+  g.fillStyle="#fff";g.font="900 16px Arial";g.textAlign="center";
+  g.shadowColor="#000";g.shadowBlur=4;
+  g.fillText("N",cx-Math.sin(G.heading)*(S/2-20),cy+Math.cos(G.heading)*(S/2-20)+6);
+  g.shadowBlur=0;
 }
 function buildCityList(filter){
   var list=$("cityList");list.innerHTML="";
@@ -1962,6 +2375,7 @@ addEventListener("pointermove",function(e){
   var d=stageDelta(e.clientX-lastPX,e.clientY-lastPY);
   G.camYaw-=d.x*0.0052;
   G.camPitch=clamp(G.camPitch+d.y*0.004,0.02,1.15);
+  G.lastCamDrag=elapsed;
   lastPX=e.clientX;lastPY=e.clientY;
 });
 addEventListener("pointerup",function(e){dragging=false;if(e.button===2)G.aiming=false});
@@ -1980,6 +2394,7 @@ renderer.domElement.addEventListener("touchmove",function(e){
       var d=stageDelta(t.clientX-camTouch.x,t.clientY-camTouch.y);
       G.camYaw-=d.x*0.007;
       G.camPitch=clamp(G.camPitch+d.y*0.005,0.02,1.15);
+      G.lastCamDrag=elapsed;
       camTouch.x=t.clientX;camTouch.y=t.clientY;
     }}
   e.preventDefault();
@@ -2023,11 +2438,17 @@ bindHold("btnMap",function(){openMap()});
 bindHold("btnMenu",function(){openMenu()});
 function jump(){if(G.playing&&!G.inVehicle&&G.onGround){G.velY=8.6;G.onGround=false;beep(300,0.12,"sine",0.08,160)}}
 function cycleCam(){G.camMode=(G.camMode+1)%4;toast(["Camera: Peeche se","Camera: Paas se","Camera: Upar se","Camera: First Person"][G.camMode],1500)}
-function switchWeapon(i){G.weapon=i;G.reloadT=0;updateHUD();toast(WEAPONS[i].name,1100);beep(700,0.08,"square",0.08)}
+function switchWeapon(i){G.weapon=i;G.reloadT=0;
+  player.gunModels.forEach(function(m,mi){m.visible=mi===i});
+  player.muzzle.position.z=[0.24,0.92,0.72][i];
+  updateHUD();toast(WEAPONS[i].name,1100);beep(700,0.08,"square",0.08)}
 function startReload(){
   var w=WEAPONS[G.weapon];
   if(G.reloadT>0||w.ammo===w.mag)return;
-  G.reloadT=1.15;updateHUD();beep(420,0.1,"square",0.1);setTimeout(function(){beep(760,0.1,"square",0.1)},500);
+  G.reloadT=1.15;updateHUD();
+  beep(340,0.09,"square",0.11,-120);noiseBurst(0.06,0.12,2400);
+  setTimeout(function(){beep(520,0.09,"square",0.12);noiseBurst(0.07,0.16,1800)},560);
+  setTimeout(function(){beep(880,0.08,"square",0.13,-300);noiseBurst(0.05,0.14,3200)},940);
 }
 /* ============ VEHICLE ENTER/EXIT ============ */
 function nearestVehicle(maxD){
@@ -2042,7 +2463,7 @@ function nearestVehicle(maxD){
 function toggleVehicle(){
   if(!G.playing)return;
   if(G.inVehicle){exitVehicle(false);return}
-  var v=nearestVehicle(7.5);
+  var v=nearestVehicle(9.5);
   if(!v){toast("Paas mein koi gaadi nahi hai",1600);return}
   G.inVehicle=v;v.occupied=true;v.traffic=false;v.speed=0;
   player.root.visible=v.type==="bike";
@@ -2199,7 +2620,7 @@ function applyOutfit(){
   var o=OUTFITS[G.outfitIdx];
   player.jacketMat.map=jacketTexture(o.jacket);player.jacketMat.needsUpdate=true;
   player.jacketPlain.color.setHex(o.jacket);
-  player.pantsMat.color.setHex(o.pants);
+  player.pantsMat.map=denimTexture(o.pants);player.pantsMat.needsUpdate=true;
   player.skinMat.color.setHex(SKIN_TONES[G.skinIdx]);
 }
 /* ============ FULLSCREEN + LANDSCAPE LOCK ============ */
@@ -2224,6 +2645,55 @@ function goFullscreenLandscape(force){
   }catch(e){setTimeout(fitRenderer,120)}
 }
 document.addEventListener("fullscreenchange",function(){setTimeout(fitRenderer,80);setTimeout(fitRenderer,380)});
+/* ============ GYRO AIM (PUBG-style tilt look) ============ */
+var gyroLast={alpha:null,tilt:null},gyroSeen=false;
+function syncGyroButtons(){
+  ["menuGyro","setGyro"].forEach(function(id){var el=$(id);
+    if(el)el.textContent="🧭 Gyro Aim: "+(G.gyro?"On":"Off")});
+}
+function requestGyroPermission(){
+  try{
+    if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if(r==="granted")toast("🧭 Gyro on hai — phone ghumao, camera ghoomega!",2600);
+      }).catch(function(){});
+    }
+    if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
+      DeviceMotionEvent.requestPermission().catch(function(){});
+    }
+  }catch(e){}
+}
+window.addEventListener("deviceorientation",function(e){
+  if(!G.gyro||!G.playing||G.paused||e.alpha==null)return;
+  gyroSeen=true;
+  /* yaw: turning the phone left/right turns the camera (compass alpha) */
+  if(gyroLast.alpha!=null){
+    var dA=e.alpha-gyroLast.alpha;
+    if(dA>180)dA-=360;if(dA<-180)dA+=360;
+    if(Math.abs(dA)>0.04&&Math.abs(dA)<24){
+      G.camYaw-=dA*Math.PI/180*1.05;
+      G.lastCamDrag=elapsed;
+    }
+  }
+  gyroLast.alpha=e.alpha;
+  /* pitch: tilting phone forward/back (axis depends on orientation) */
+  var landscape=!window.__rotated;
+  var tilt=landscape?e.gamma:e.beta;
+  if(tilt!=null&&gyroLast.tilt!=null){
+    var dT=tilt-gyroLast.tilt;
+    if(dT>90)dT-=180;if(dT<-90)dT+=180;
+    if(Math.abs(dT)>0.05&&Math.abs(dT)<16){
+      G.camPitch=clamp(G.camPitch+(landscape?-dT:dT)*0.0045,0.02,1.15);
+      G.lastCamDrag=elapsed;
+    }
+  }
+  gyroLast.tilt=tilt;
+});
+function toggleGyro(){
+  G.gyro=!G.gyro;syncGyroButtons();gyroLast.alpha=null;gyroLast.tilt=null;
+  if(G.gyro){requestGyroPermission();toast("🧭 Gyro Aim ON — phone tilt/ghumao, camera saath ghoomega",3000)}
+  else toast("🧭 Gyro Aim OFF",1600);
+}
 /* ============ SCREENS ============ */
 function openMap(){
   drawIndiaMap($("bigMap"),true);
@@ -2244,7 +2714,7 @@ function startGame(city){
   if(!G.mission)setMission(MISSIONS[G.missionIdx]||null);
   updateHUD();
   var c=nearestCity(G.pos.x,G.pos.z).city;
-  toast("📍 "+c.name+", "+c.state+" — Mission follow karo ya free ghoomo!",3400);
+  toast("📍 "+c.name+", "+c.state+" — saamne laal Scorpio khadi hai, CAR dabao aur chalao!",4200);
   sndMission();
 }
 $("playPatna").onclick=function(){startGame(cityByName["Patna"])};
@@ -2305,6 +2775,8 @@ function cycleGraphics(){
   if(QUALITY.mode==="High"&&__isMobile)toast("✨ Graphics High — purane phone par slow ho to Auto kar lena",2800);
 }
 $("menuGfx").onclick=cycleGraphics;
+$("menuGyro").onclick=function(){unlockAudio(false);toggleGyro()};
+$("setGyro").onclick=toggleGyro;
 $("setGfx").onclick=cycleGraphics;
 $("setHeal").onclick=function(){if(G.money>=200){addMoney(-200);G.hp=100;updateHUD();toast("❤ Health full!",1800)}else toast("Paise kam hain!",1600)};
 $("setArmor").onclick=function(){if(G.money>=300){addMoney(-300);G.armor=100;updateHUD();toast("🛡 Armor full!",1800)}else toast("Paise kam hain!",1600)};
@@ -2337,7 +2809,7 @@ function cullStatic(){
     if(v.police||v===G.inVehicle||!v.root.visible)return;
     if(dist2(v.root.position.x,v.root.position.z,G.pos.x,G.pos.z)>90000){
       if(!nearC)nearC=nearestCity(G.pos.x,G.pos.z).city;
-      placeVehicleNear(v,nearC.x,nearC.z,46);
+      placeOnRoad(v,nearC,!v.traffic);
     }
   });
 }
@@ -2372,6 +2844,11 @@ function updatePlayer(dt){
       else if(inIndia(G.pos.x,nz))G.pos.z=nz;
       else if(elapsed%1<dt)toast("🌊 Samundar hai! Wapas kinare ki taraf jao",1500);
       if(!aiming)G.heading=angleLerp(G.heading,Math.atan2(mx,mz),Math.min(1,dt*11));
+      /* GTA/PUBG follow camera: smoothly swings behind the character
+         as he turns, unless the player just dragged/tilted the camera */
+      if(!aiming&&!dragging&&!camTouch&&elapsed-G.lastCamDrag>1.1&&iz>0.3){
+        G.camYaw=angleLerp(G.camYaw,G.heading,Math.min(1,dt*(0.7+iz*1.7)));
+      }
     }
     if(aiming)G.heading=angleLerp(G.heading,G.camYaw,Math.min(1,dt*16));
     if(keys["Space"])jump();
@@ -2383,7 +2860,7 @@ function updatePlayer(dt){
     collide(G.pos,0.55);
     player.root.position.copy(G.pos);
     player.root.rotation.y=G.heading;
-    animateHuman(player,moving?speed:0,dt,aiming,false);
+    animateHuman(player,moving?speed:0,dt,aiming,false,G.reloadT>0?1-G.reloadT/1.15:-1);
     if(!moving&&!aiming){player.armL.sh.rotation.x=Math.sin(elapsed*1.6)*0.05;player.armR.sh.rotation.x=-Math.sin(elapsed*1.6)*0.05}
     /* auto fire */
     if((touchFire||G.aiming)&&WEAPONS[G.weapon].auto)shoot();
@@ -2480,9 +2957,19 @@ function updateTraffic(dt){
   vehicles.forEach(function(v){
     if(!v.traffic||v===G.inVehicle||!v.root.visible)return;
     var d=Math.hypot(v.root.position.x-G.pos.x,v.root.position.z-G.pos.z);
-    if(d>340){var near=nearestCity(G.pos.x,G.pos.z).city;placeVehicleNear(v,near.x,near.z,52);return}
-    v.trafficT-=dt;
-    if(v.trafficT<=0){v.trafficT=rand(2.5,6);v.heading+=pick([-Math.PI/2,0,0,Math.PI/2])+rand(-0.2,0.2)}
+    if(d>340){var near=nearestCity(G.pos.x,G.pos.z).city;placeOnRoad(v,near,false);return}
+    v.turnCd=Math.max(0,(v.turnCd||0)-dt);
+    if(v.turnCd<=0){
+      var tc=nearestCity(v.root.position.x,v.root.position.z);
+      if(tc.dist<tc.city.radius+12){
+        var tdx=v.root.position.x-tc.city.x,tdz=v.root.position.z-tc.city.z,onX=false,onZ=false;
+        tc.city.roadOffs.forEach(function(off){
+          if(Math.abs(tdx-off)<1.6)onX=true;
+          if(Math.abs(tdz-off)<1.6)onZ=true;
+        });
+        if(onX&&onZ){v.turnCd=3.5;v.heading+=pick([-Math.PI/2,0,0,Math.PI/2])}
+      }
+    }
     var targetSpeed=11;
     /* brake for player */
     var ahead={x:v.root.position.x+Math.sin(v.heading)*9,z:v.root.position.z+Math.cos(v.heading)*9};
@@ -2546,7 +3033,7 @@ function updateNPCs(dt){
   npcs.forEach(function(n){
     var d=Math.hypot(n.pos.x-G.pos.x,n.pos.z-G.pos.z);
     if(d>245){var near=nearestCity(G.pos.x,G.pos.z).city;
-      var a=rand(0,Math.PI*2);n.pos.set(near.x+Math.cos(a)*rand(8,near.radius*0.8),0,near.z+Math.sin(a)*rand(8,near.radius*0.8));
+      n.pos.set(near.x+rand(-near.roadExt+8,near.roadExt-8),0,near.z+(Math.random()<0.5?1:-1)*(near.mainW/2+1.0));n.heading=pick([0,Math.PI/2,Math.PI,-Math.PI/2]);
       n.hp=60;n.state="walk";n.h.root.rotation.x=0}
     if(n.state==="down"){
       n.fallT-=dt;
@@ -2559,7 +3046,7 @@ function updateNPCs(dt){
     if(n.state==="flee"){
       n.heading=Math.atan2(n.pos.x-G.pos.x,n.pos.z-G.pos.z);speed=7.5;
       if(n.t<=0)n.state="walk";
-    }else if(n.t<=0){n.t=rand(2,6);n.heading=rand(0,Math.PI*2);if(Math.random()<0.3)speed=0}
+    }else if(n.t<=0){n.t=rand(2.5,6);n.heading=pick([0,Math.PI/2,Math.PI,-Math.PI/2]);if(Math.random()<0.25)speed=0}
     var nx=n.pos.x+Math.sin(n.heading)*speed*dt,nz=n.pos.z+Math.cos(n.heading)*speed*dt;
     if(inIndia(nx,nz)){n.pos.x=nx;n.pos.z=nz}else n.heading+=Math.PI;
     collide(n.pos,0.5);
@@ -2729,22 +3216,22 @@ function updateEnvironment(dt){
 }
 function snapCamera(){
   var fx=Math.sin(G.camYaw),fz=Math.cos(G.camYaw);
-  var dist=G.inVehicle?14.5:10.2,horiz=Math.cos(G.camPitch)*dist,vert=Math.sin(G.camPitch)*dist;
+  var dist=G.inVehicle?13.5:8.4,horiz=Math.cos(G.camPitch)*dist,vert=Math.sin(G.camPitch)*dist;
   camera.position.set(G.pos.x-fx*horiz,G.pos.y+1.75+vert,G.pos.z-fz*horiz);
-  camera.lookAt(G.pos.x+fx*14,G.pos.y+1.35,G.pos.z+fz*14);
+  camera.lookAt(G.pos.x+fx*7,G.pos.y+1.3,G.pos.z+fz*7);
 }
 function updateCamera(dt){
   if(!G.playing){
     var a=elapsed*0.11;
-    camera.position.set(patnaC.x+Math.cos(a)*86,44+Math.sin(elapsed*0.2)*6,patnaC.z+Math.sin(a)*86);
-    camera.lookAt(patnaC.x-6,7,patnaC.z-4);
-    player.root.position.set(patnaC.x+8,0,patnaC.z+24);
-    player.root.rotation.y=Math.PI+Math.sin(elapsed*0.4)*0.4;
+    camera.position.set(patnaC.x+Math.cos(a)*64,30+Math.sin(elapsed*0.2)*5,patnaC.z+Math.sin(a)*64);
+    camera.lookAt(patnaC.x,4,patnaC.z);
+    player.root.position.set(patnaC.x-9,0,patnaC.z+2.7);
+    player.root.rotation.y=Math.PI/2+Math.sin(elapsed*0.4)*0.25;
     animateHuman(player,0,dt,false,false);
     return;
   }
   var aiming=(G.aiming||touchAim)&&!G.inVehicle;
-  var dist=G.camMode===0?(G.inVehicle?14.5:10.2):G.camMode===1?(G.inVehicle?8.5:4.6):G.camMode===2?46:0.01;
+  var dist=G.camMode===0?(G.inVehicle?13.5:8.4):G.camMode===1?(G.inVehicle?8.5:4.6):G.camMode===2?52:0.01;
   if(aiming)dist=3.4;
   var pitch=G.camMode===2?1.25:G.camPitch;
   var fx=Math.sin(G.camYaw),fz=Math.cos(G.camYaw);
@@ -2777,7 +3264,7 @@ function updateCamera(dt){
     camera.position.y+=rand(-1,1)*G.shake*0.32;
     G.shake=Math.max(0,G.shake-dt*1.7);
   }
-  var look=target.clone().add(new THREE.Vector3(fx*14,aiming?0.4:-0.4,fz*14));
+  var look=target.clone().add(new THREE.Vector3(fx*7,aiming?0.3:-0.55,fz*7));
   if(G.camMode===2)look=target.clone();
   camera.lookAt(look);
 }
@@ -2790,18 +3277,18 @@ function updateHUDSlow(){
     $("locName").textContent="Highway";
     $("locSub").textContent=c.name+", "+c.state+" ke paas • "+Math.round(near.dist)+" m";
   }
-  var dirs=["S","SW","W","NW","N","NE","E","SE"];
+  var dirs=["S","SE","E","NE","N","NW","W","SW"];
   var deg=((G.heading*180/Math.PI)%360+360)%360;
   $("compass").textContent="🧭 "+dirs[Math.round(deg/45)%8];
   /* context prompt */
   var prompt=$("prompt");promptAction=null;
   if(!G.inVehicle){
-    var v=nearestVehicle(7.5);
+    var v=nearestVehicle(9.5);
     if(v){prompt.textContent="🚗 "+v.spec.name+" — F / CAR dabao baithne ke liye";promptAction="car"}
   }
   G.nearShop=null;var bd=144;
   shops.forEach(function(s){var d=dist2(s.x,s.z,G.pos.x,G.pos.z);if(d<bd){bd=d;G.nearShop=s}});
-  if(G.nearShop){
+  if(G.nearShop&&!promptAction){
     var label=G.nearShop.kind.indexOf("SHOP")===0?"🛍 Shop — E dabao: armor+ammo+outfit ₹300":
       G.nearShop.kind.indexOf("PETROL")===0?"⛽ Petrol Pump — E dabao: gaadi repair+rang ₹250":
       "🏥 Hospital — E dabao: ilaaj ₹200";
@@ -2852,7 +3339,7 @@ function animate(){
 }
 /* ============ INIT ============ */
 seedVehicles(G.pos);seedPickups(G.pos);seedNPCs();
-setMission(MISSIONS[0]);updateHUD();drawMinimap();syncSoundButtons();
+setMission(MISSIONS[0]);updateHUD();drawMinimap();syncSoundButtons();syncGyroButtons();
 applyQuality(QUALITY.tier,true);
 fitRenderer();
 animate();
@@ -2863,6 +3350,7 @@ $("bootStatus").textContent="Taiyaar hai! Sound aur fullscreen ke liye tap karo 
 $("tapStart").classList.add("ready");
 $("tapStart").onclick=function(){
   unlockAudio(true);            /* sound ON, with jingle + menu music */
+  requestGyroPermission();      /* gyro aim permission (iOS needs this tap) */
   goFullscreenLandscape(true);  /* fullscreen + landscape lock (best effort) */
   $("bootScreen").style.display="none";
   $("startScreen").classList.remove("hidden");
