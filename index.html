@@ -252,6 +252,42 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
 @keyframes titleIn{from{opacity:0;transform:translateY(26px) scale(.94);letter-spacing:8px}to{opacity:1;transform:translateY(0) scale(1);letter-spacing:1px}}
 @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .screen{transition:opacity .45s ease}
+
+/* ---------- clean screen: minimal HUD, no text clutter ---------- */
+#vignette{display:none}
+.plate{background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:4px 6px}
+#topbar{padding:8px 10px 0 118px}
+#locName{font-size:15px;text-shadow:0 1px 5px #000,0 0 14px rgba(0,0,0,.55)}
+#locSub,#compass,#radioPlate,#bootHints{display:none!important}
+#stats{min-width:104px}
+#money{font-size:15px;text-shadow:0 1px 5px #000}
+#wanted{font-size:14px;min-height:16px}
+.bar{height:5px;margin-top:4px;background:rgba(0,0,0,.42);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.barLbl{display:none}
+#minimapWrap{width:102px;height:102px;left:10px;top:10px;border-width:2px}
+#mission{top:120px;left:10px;max-width:230px}
+#missionTitle{display:none}
+#missionText{font-size:12px;font-weight:700;text-shadow:0 1px 5px #000,0 0 12px rgba(0,0,0,.6)}
+#missionDist{font-size:11.5px;text-shadow:0 1px 5px #000}
+#weapon{top:86px;right:10px}
+#weaponName{font-size:10.5px;text-shadow:0 1px 5px #000}
+#ammo{font-size:17px;text-shadow:0 1px 5px #000}
+#speedo{min-width:70px}
+#speedVal{font-size:26px;text-shadow:0 1px 6px #000}
+#vehName{display:none}
+#prompt{background:rgba(8,14,22,.55);border-radius:999px;padding:6px 14px;font-size:12.5px}
+#bustWrap{width:min(300px,62vw);top:46px}
+#bustLbl{font-size:12px}
+#toast{font-size:16px;bottom:27%}
+.tbtn{backdrop-filter:none;background:rgba(10,18,28,.5)}
+#btnRun{font-size:12px}
+body.compact #topbar{padding:6px 8px 0 96px}
+body.compact #minimapWrap{width:82px;height:82px;left:8px;top:8px}
+body.compact #mission{top:96px;left:8px;max-width:200px}
+body.compact #missionText{font-size:11px}
+body.compact #weapon{top:72px;right:8px}
+body.compact #stats{min-width:92px}
+body.compact #locName{font-size:13.5px}
 @media (prefers-reduced-motion:reduce){#bootScreen .chakra,#tapStart,#bootScreen,#bootKicker,#bootTitle,#bootSub,#bootBar,#bootStatus,#bootCredit{animation:none}#fadeBlack{transition:none}}
 </style>
 </head>
@@ -279,32 +315,32 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
   <div id="speedo" class="plate hidden"><div id="speedVal">0</div><small>KM/H</small><div id="vehName">Car</div></div>
   <div id="crosshair" class="hidden"></div>
   <div id="prompt" class="plate hidden"></div>
-  <div id="bustWrap" class="plate hidden"><div id="bustLbl">🚔 POLICE ARRESTING YOU — RUN, FIGHT OR DRIVE AWAY!</div><div id="bustBar"><i id="bustFill"></i></div></div>
+  <div id="bustWrap" class="plate hidden"><div id="bustLbl">🚔 POLICE — RUN!</div><div id="bustBar"><i id="bustFill"></i></div></div>
   <div id="toast"></div>
 </div>
 
 <div id="touch" class="hidden">
   <div id="footControls">
     <div id="joyBase"><div id="joyKnob"></div></div>
-    <button class="tbtn" id="btnRun">RUN</button>
+    <button class="tbtn" id="btnRun" aria-pressed="false">RUN</button>
     <button class="tbtn" id="btnFire">FIRE</button>
     <button class="tbtn" id="btnAim" aria-pressed="false">AIM</button>
     <button class="tbtn" id="btnJump">JUMP</button>
-    <button class="tbtn" id="btnEnter">ENTER CAR</button>
-    <button class="tbtn" id="btnReload">RELOAD</button>
-    <button class="tbtn" id="btnWeapon">WEAPON</button>
+    <button class="tbtn" id="btnEnter">CAR</button>
+    <button class="tbtn" id="btnReload">⟳</button>
+    <button class="tbtn" id="btnWeapon">GUN</button>
   </div>
   <div id="driveControls" class="hidden">
     <button class="tbtn" id="btnSteerL" aria-label="Steer left">◀</button>
     <button class="tbtn" id="btnSteerR" aria-label="Steer right">▶</button>
-    <button class="tbtn" id="btnAccel">ACCELERATE</button>
-    <button class="tbtn" id="btnBrake">BRAKE / REVERSE</button>
+    <button class="tbtn" id="btnAccel">RACE</button>
+    <button class="tbtn" id="btnBrake">BRAKE</button>
     <button class="tbtn" id="btnExitCar">EXIT</button>
     <button class="tbtn" id="btnHorn">HORN</button>
-    <button class="tbtn" id="btnMusic">MUSIC ON</button>
-    <button class="tbtn" id="btnHandbrake">HANDBRAKE</button>
+    <button class="tbtn" id="btnMusic">♪ ON</button>
+    <button class="tbtn" id="btnHandbrake">DRIFT</button>
   </div>
-  <button class="tbtn" id="btnMenu">MENU</button>
+  <button class="tbtn" id="btnMenu">☰</button>
   <button class="tbtn" id="btnMap">MAP</button>
   <button class="tbtn" id="btnCam">CAM</button>
 </div>
@@ -324,7 +360,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
       <button class="chip" id="menuFull">⛶ Fullscreen Landscape</button>
       <button class="chip" id="menuGfx">✨ Graphics: Auto</button>
       <button class="chip" id="menuGyro">🧭 Gyro Aim: On</button>
-      <button class="chip" id="menuRadio">♪ Car Radio: On</button>
+      <button class="chip" id="menuRadio">♪ Music: On</button>
     </div>
     </div>
     <div>
@@ -395,7 +431,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
       <button class="chip" id="setCtlLayout">🎮 Layout: Standard</button>
       <button class="chip" id="setCtlSize">🔘 Button Size: Medium</button>
       <button class="chip" id="setCtlOpacity">◐ Button Opacity: High</button>
-      <button class="chip" id="setRadio">♪ Car Radio: On</button>
+      <button class="chip" id="setRadio">♪ Music: On</button>
     </div>
     <div class="keys">Your current mission is shown on the left. Follow the yellow marker. Shooting or running people over raises your ★ wanted level — the police will chase you, but arrest takes time: run, drive away or fight back to break the arrest meter. Tap AIM once to lock your aim forward; tap it again to release.</div>
   </div>
@@ -414,7 +450,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
   <div class="chakra"></div>
   <div id="bootKicker">Patna • Delhi • Mumbai • All of India</div>
   <div id="bootTitle"><span class="saff">INDIA</span> OPEN <span class="grn">WORLD</span></div>
-  <div id="bootSub">100+ cities • Every state capital • Driving, missions and action</div>
+  <div id="bootSub">From Patna to all of India — drive, explore, action</div>
   <div id="bootBar"><div id="bootFill"></div></div>
   <div id="bootStatus">Loading the game…</div>
   <button id="tapStart">▶ &nbsp;TAP TO START</button>
@@ -474,7 +510,7 @@ function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function dist2(ax,az,bx,bz){var dx=ax-bx,dz=az-bz;return dx*dx+dz*dz}
 function fmt(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
 /* lon/lat -> world. North = -Z */
-var SCALE=72, LON0=82.5, LAT0=21.5;
+var SCALE=112, LON0=82.5, LAT0=21.5; /* very big map: India ~3200 units wide */
 function W(lon,lat){return {x:(lon-LON0)*SCALE, z:-(lat-LAT0)*SCALE}}
 /* India outline [lon,lat] */
 var OUTLINE=[[74.0,37.1],[75.8,36.2],[77.6,35.5],[78.9,34.6],[79.7,32.6],[80.3,30.8],[81.9,29.6],[84.9,27.4],[88.0,27.9],[89.6,27.9],[92.0,27.2],[94.6,29.3],[97.4,28.3],[96.2,27.2],[95.0,26.0],[94.6,23.9],[92.3,23.7],[92.3,21.9],[91.4,23.9],[90.0,25.9],[88.3,26.6],[88.4,24.6],[88.9,22.2],[89.0,21.7],[87.0,21.6],[86.4,20.2],[84.9,18.3],[82.3,16.6],[80.3,15.9],[80.3,13.4],[79.9,10.3],[78.2,9.2],[77.5,8.1],[76.3,9.9],[75.0,11.3],[74.8,13.3],[73.6,15.9],[72.9,18.9],[72.6,20.7],[70.2,20.7],[69.0,22.3],[68.2,23.7],[68.9,24.7],[69.6,27.0],[70.1,29.6],[72.7,30.9],[74.0,32.5],[73.9,34.0],[74.6,34.6],[74.0,37.1]];
@@ -580,7 +616,7 @@ CITIES.forEach(function(c){var p=W(c[2],c[3]);c.x=p.x;c.z=p.z;c.name=c[0];c.stat
 /* Cartogram spread: push city centres apart until their built-up areas
    no longer overlap — bigger, cleaner, playable map (Bihar cluster too).
    Capitals/mega cities move least; coastal cities stay on land. */
-CITIES.forEach(function(c){c.radius=c.tier===3?76:c.tier===2?56:c.tier===1?38:38});
+CITIES.forEach(function(c){c.radius=c.tier===3?92:c.tier===2?68:c.tier===1?46:46});
 (function spreadCities(){
   for(var iter=0;iter<300;iter++){
     var moved=0;
@@ -608,6 +644,7 @@ function nearestCity(x,z){var best=null,bd=1e18;for(var i=0;i<CITIES.length;i++)
 var __isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<820);
 var __cores=navigator.hardwareConcurrency||4,__mem=navigator.deviceMemory||4;
 var QUALITY={mode:"Auto",tier:2,cap:2,fogFar:1180};
+if(__isMobile)QUALITY.tier=1; /* phones start balanced/smooth, Auto raises if FPS is high */
 if(__isMobile&&(__cores<=4||__mem<=3))QUALITY.tier=1;
 if(__isMobile&&__cores<=2)QUALITY.tier=0;
 var __softwareGL=false;
@@ -619,22 +656,22 @@ try{
     __softwareGL=/swiftshader|llvmpipe|software/i.test(__rname);}
 }catch(e){}
 if(__softwareGL)QUALITY.tier=0;
-QUALITY.cap=QUALITY.tier;
-var renderer=new THREE.WebGLRenderer({antialias:QUALITY.tier>0,powerPreference:"high-performance"});
+QUALITY.cap=__softwareGL?0:2;
+var renderer=new THREE.WebGLRenderer({antialias:QUALITY.tier===2,powerPreference:"high-performance"});
 function pixelRatioFor(tier){
   var dpr=window.devicePixelRatio||1;
   if(__softwareGL)return 0.45;
-  return tier===2?Math.min(dpr,1.9):tier===1?Math.min(dpr,1.45):Math.min(dpr,1.05);
+  return tier===2?Math.min(dpr,1.65):tier===1?Math.min(dpr,1.28):Math.min(dpr,0.95);
 }
 renderer.setPixelRatio(pixelRatioFor(QUALITY.tier));
 var __stageSize=window.__fitStage()||{w:innerWidth,h:innerHeight};
 renderer.setSize(__stageSize.w,__stageSize.h);
 renderer.shadowMap.enabled=QUALITY.tier>0&&!__softwareGL;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.type=THREE.PCFShadowMap; /* cheaper, smoother */
 if("outputColorSpace" in renderer&&THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
 $("game").appendChild(renderer.domElement);
-var MAX_ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);
+var MAX_ANISO=Math.min(4,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87bfe8);
 scene.fog=new THREE.Fog(0xa8cdea,270,QUALITY.fogFar);
@@ -658,7 +695,7 @@ var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.4,4600);
 })();
 var sun=new THREE.DirectionalLight(0xfff2d8,2.6);
 sun.castShadow=true;sun.shadow.mapSize.set(QUALITY.tier===2?2048:1024,QUALITY.tier===2?2048:1024);
-sun.shadow.camera.left=-82;sun.shadow.camera.right=82;sun.shadow.camera.top=82;sun.shadow.camera.bottom=-82;
+sun.shadow.camera.left=-64;sun.shadow.camera.right=64;sun.shadow.camera.top=64;sun.shadow.camera.bottom=-64;
 sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.00025;sun.shadow.normalBias=0.55;sun.shadow.radius=3;
 scene.add(sun);scene.add(sun.target);
 var hemi=new THREE.HemisphereLight(0xcfe6ff,0x5f7a4a,0.95);scene.add(hemi);
@@ -703,7 +740,7 @@ var clouds=[];
     g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   var tex=new THREE.CanvasTexture(cv);if(THREE.SRGBColorSpace)tex.colorSpace=THREE.SRGBColorSpace;
   var patna0=W(85.14,25.59);
-  var cloudCount=QUALITY.tier===2?44:QUALITY.tier===1?26:12;
+  var cloudCount=QUALITY.tier===2?30:QUALITY.tier===1?16:8;
   for(var c=0;c<cloudCount;c++){
     var m=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0.5+Math.random()*0.35,depthWrite:false,fog:false});
     var sp=new THREE.Sprite(m);
@@ -724,7 +761,7 @@ function applyQuality(tier,quiet){
   var mapSize=QUALITY.tier===2?2048:1024;
   if(sun.shadow.mapSize.x!==mapSize){sun.shadow.mapSize.set(mapSize,mapSize);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-  QUALITY.fogFar=QUALITY.tier===2?1180:QUALITY.tier===1?940:700;
+  QUALITY.fogFar=QUALITY.tier===2?1080:QUALITY.tier===1?860:640;
   if(typeof G!=="undefined"&&G.weather===0){scene.fog.near=QUALITY.tier===0?180:270;scene.fog.far=QUALITY.fogFar}
   clouds.forEach(function(c,i){c.visible=QUALITY.tier===2?true:QUALITY.tier===1?i%2===0:i%4===0});
   var lbl="✨ Graphics: "+QUALITY.mode+(QUALITY.mode==="Auto"?" ("+["Smooth","Balanced","High"][QUALITY.tier]+")":"");
@@ -968,9 +1005,9 @@ function windowTexture(){
   window.__roadClear=roadClear;
   CITIES.forEach(function(c){
     var n=counts[c.tier];
-    var radius=c.tier===3?76:c.tier===2?56:38;
+    var radius=c.tier===3?92:c.tier===2?68:46;
     c.radius=radius;
-    c.roadOffs=c.tier===3?[-50,0,50]:c.tier===2?[-37,0,37]:[-25,0,25];
+    c.roadOffs=c.tier===3?[-62,0,62]:c.tier===2?[-46,0,46]:[-31,0,31];
     c.mainW=c.tier===3?13.5:c.tier===2?12:10.5;
     c.secW=c.tier===3?10:c.tier===2?9:7.5;
     c.roadExt=radius+16;
@@ -1158,7 +1195,7 @@ function windowTexture(){
   CITIES.forEach(function(c){
     var sorted=CITIES.slice().sort(function(p,q){return dist2(c.x,c.z,p.x,p.z)-dist2(c.x,c.z,q.x,q.z)});
     for(var i=1;i<=3;i++){var o=sorted[i];if(!o)continue;var key=[c.name,o.name].sort().join("|");if(seen[key])continue;seen[key]=1;
-      var d=Math.hypot(c.x-o.x,c.z-o.z);if(d>1250)continue;
+      var d=Math.hypot(c.x-o.x,c.z-o.z);if(d>1950)continue;
       window.__highways.push([c,o]);
       var w=(c.tier===3||o.tier===3)?13.5:11;
       roadQuad(c,o,w+7.5,0.07,hwShoulder);
@@ -1184,17 +1221,17 @@ function windowTexture(){
       var a=hw[0],b=hw[1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
       if(len<40)return;
       var ux=dx/len,uz=dz/len,nx=-uz,nz=ux,w=(a.tier===3||b.tier===3)?13.5:11;
-      for(var d=26;d<len-20;d+=24){
+      for(var d=26;d<len-20;d+=34){
         var px=a.x+ux*d,pz=a.z+uz*d;
         var nc=nearestCity(px,pz);
         if(nc.dist<nc.city.radius+16)continue; /* inside a city grid */
-        var side=((d/24+hi)%2===0)?1:-1;
+        var side=((Math.round(d/34)+hi)%2===0)?1:-1;
         var off=w/2+6.5+((d*7+hi*13)%5);
         treePts.push([px+nx*off*side,pz+nz*off*side]);
-        if(d%48<24)treePts.push([px-nx*(off+3.5)*side,pz-nz*(off+3.5)*side]);
+        if(d%68<34)treePts.push([px-nx*(off+3.5)*side,pz-nz*(off+3.5)*side]);
         postPts.push([px+nx*(w/2+2.1),pz+nz*(w/2+2.1)]);
         postPts.push([px-nx*(w/2+2.1),pz-nz*(w/2+2.1)]);
-        if(d%72<24)lampPts2.push([px+nx*(w/2+2.6)*side,pz+nz*(w/2+2.6)*side,-nx*side,-nz*side]);
+        if(d%102<34)lampPts2.push([px+nx*(w/2+2.6)*side,pz+nz*(w/2+2.6)*side,-nx*side,-nz*side]);
       }
     });
     var dummy=new THREE.Object3D(),col=new THREE.Color();
@@ -1257,7 +1294,7 @@ function windowTexture(){
   }
   trunkI.count=leafI.count=leaf2I.count=ti;scene.add(trunkI);scene.add(leafI);scene.add(leaf2I);
   /* bushes/planters in city blocks — never on a road */
-  var bushN=QUALITY.tier>0?950:420,bushI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.72,leafDetail),mat(0x3c7a36,0.95),bushN);
+  var bushN=QUALITY.tier>0?620:300,bushI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.72,leafDetail),mat(0x3c7a36,0.95),bushN);
   bushI.castShadow=true;
   var bi=0,bGuard=0;
   while(bi<bushN&&bGuard++<bushN*10){
@@ -1984,8 +2021,8 @@ function buildHuman(opts){
           skinMat:skinMat,jacketMat:jacketMat,jacketPlain:jacketPlain,pantsMat:pantsMat,phase:rand(0,6)};
 }
 function animateHuman(h,speed,dt,aiming,driving,reloadP){
-  h.phase+=dt*(2.2+speed*1.15);
-  var sw=clamp(speed/6,0,1.25),s=Math.sin(h.phase);
+  h.phase+=dt*(2.2+speed*1.3);
+  var sw=clamp(speed/6,0,1.6),s=Math.sin(h.phase);
   if(driving){
     h.legL.hp.rotation.x=-1.25;h.legR.hp.rotation.x=-1.05;h.legL.knee.rotation.x=1.15;h.legR.knee.rotation.x=0.95;
     h.armL.sh.rotation.x=-0.85;h.armR.sh.rotation.x=-0.85;h.armL.el.rotation.x=-0.35;h.armR.el.rotation.x=-0.35;
@@ -1995,7 +2032,7 @@ function animateHuman(h,speed,dt,aiming,driving,reloadP){
   h.legL.hp.rotation.x=s*0.85*sw;h.legR.hp.rotation.x=-s*0.85*sw;
   h.legL.knee.rotation.x=Math.max(0,-Math.cos(h.phase))*1.05*sw;
   h.legR.knee.rotation.x=Math.max(0,Math.cos(h.phase))*1.05*sw;
-  h.torso.rotation.y=s*0.1*sw;h.torso.rotation.x=sw*0.14;
+  h.torso.rotation.y=s*0.1*sw;h.torso.rotation.x=speed>9?0.34:sw*0.14;
   if(reloadP!=null&&reloadP>=0){
     /* reload animation: gun tilts, left hand pulls mag out and slams new one, slide racks */
     var rp=reloadP,wave=Math.sin(rp*Math.PI);
@@ -2247,7 +2284,23 @@ for(var ti2=0;ti2<8;ti2++){
   tv.traffic=true;tv.trafficT=rand(0,4);scene.add(tv.root);vehicles.push(tv);
 }
 var policeCars=[];
-for(var pi=0;pi<4;pi++){var pv=buildVehicle("police",0xf2f2f2);pv.police=true;pv.root.visible=false;scene.add(pv.root);policeCars.push(pv);vehicles.push(pv)}
+var POLICE_OUTFIT={jacket:0xb3a06e,pants:0x8a7a52,shoes:0x241c12,shirt:0xb3a06e};
+for(var pi=0;pi<4;pi++){
+  var pv=buildVehicle("police",0xf2f2f2);pv.police=true;pv.root.visible=false;
+  scene.add(pv.root);policeCars.push(pv);vehicles.push(pv);
+  var oh=buildHuman({gun:true,gunKind:0,simple:true,outfit:POLICE_OUTFIT,hairStyle:2,capColor:0x1d2f5e});
+  var plateF=signBoard("POLICE",0.46,0.16,"#1d2f5e","#ffffff");plateF.position.set(0,0.42,0.17);oh.torso.add(plateF);
+  var plateB=signBoard("POLICE",0.46,0.16,"#1d2f5e","#ffffff");plateB.position.set(0,0.42,-0.17);plateB.rotation.y=Math.PI;oh.torso.add(plateB);
+  oh.root.visible=false;scene.add(oh.root);
+  pv.officer={h:oh,pos:new THREE.Vector3(),heading:0,state:"in",t:0,hp:90,stun:0};
+  pv.officerOut=false;
+}
+function resetPolice(){
+  policeCars.forEach(function(v){
+    v.root.visible=false;v.speed=0;v.health=100;v.burnt=false;v.officerOut=false;
+    if(v.officer){v.officer.state="in";v.officer.hp=90;v.officer.h.root.visible=false;v.officer.h.root.rotation.x=0}
+  });
+}
 function placeOnRoad(v,c,parked){
   var horiz=Math.random()<0.5;
   var off=pick(c.roadOffs),w=off===0?c.mainW:c.secW;
@@ -2391,7 +2444,7 @@ var markerArrow=new THREE.Mesh(new THREE.ConeGeometry(1.5,3.4,4),new THREE.MeshB
 markerArrow.rotation.x=Math.PI;markerArrow.position.y=9;marker.add(markerArrow);
 scene.add(marker);
 /* rain */
-var rainGeo=new THREE.BufferGeometry(),rainN=900,rainPos=new Float32Array(rainN*3);
+var rainGeo=new THREE.BufferGeometry(),rainN=520,rainPos=new Float32Array(rainN*3);
 for(var rn=0;rn<rainN;rn++){rainPos[rn*3]=rand(-70,70);rainPos[rn*3+1]=rand(0,55);rainPos[rn*3+2]=rand(-70,70)}
 rainGeo.setAttribute("position",new THREE.BufferAttribute(rainPos,3));
 var rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xbfe0ff,size:0.32,transparent:true,opacity:0.75}));
@@ -2450,118 +2503,161 @@ function unlockAudio(withJingle){
 }
 function sndJingle(){
   if(!AC||(typeof G!=="undefined"&&G&&!G.sound))return;
-  [392,523,659,784].forEach(function(f,i){setTimeout(function(){beep(f,0.26,"triangle",0.3)},i*115)});
-  setTimeout(function(){beep(1047,0.4,"triangle",0.26)},480);
+  var t=AC.currentTime+0.03;
+  [62,66,69,74].forEach(function(m){harmNote(midiHz(m),t,2.2,0.05)});
+  fluteNote(midiHz(81),t+0.25,1.1,0.07);fluteNote(midiHz(78),t+1.15,1.4,0.06);
 }
-/* soft menu music: slow chord arpeggio, only while in menus */
-var musicTimer=null,musicStep=0;
-var MUSIC_CHORDS=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9]];
-function startMenuMusic(){
-  if(musicTimer||!AC)return;
-  musicTimer=setInterval(function(){
-    if(!AC||AC.state!=="running"||typeof G==="undefined"||!G||!G.sound)return;
-    if(G.inVehicle&&G.radio)return; /* car radio takes over while driving */
-    var vol=G.playing?0.4:1; /* menu: full music, gameplay: soft background pad */
-    var chord=MUSIC_CHORDS[Math.floor(musicStep/6)%MUSIC_CHORDS.length];
-    var note=chord[musicStep%3]*(musicStep%6>=3?2:1);
-    if(!G.playing||musicStep%2===0)beep(note,0.95,"triangle",0.085*vol);
-    if(musicStep%6===0){beep(chord[0]/2,2.6,"sine",0.12*vol);beep(chord[1]/2,2.6,"sine",0.06*vol)}
-    musicStep++;
-  },430);
-}
-/* ---- Car radio: an original soft 1990s-style Hindi film instrumental,
-   composed and synthesised here (no copyrighted recording). Starts when
-   you get into a vehicle, stops when you get out. Toggle: MUSIC / B. ---- */
-var radioTimer=null,radioStep=0;
+/* ---- 90s Hindi-film style instrumental (original composition, synth) ----
+   Harmonium + bansuri-style flute lead + tabla + soft strings + bass.
+   No copied song: an original romantic melody in D major, 8-bar loop.
+   Plays softly on foot, a little louder in a vehicle, full in menus.
+   Toggle with the ♪ button / B key / Music setting. ---- */
+var songTimer=null,songStep=0,songNextT=0,lastFluteHz=587;
+var SONG_STEP=0.34; /* eighth note, ~88 BPM */
 function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
-/* original romantic melody in D major (MIDI notes, 0 = rest) */
-var RADIO_MELODY=[74,78,81,78,76,74,73,74, 71,74,78,76,74,71,69,71,
-                  67,71,74,71,69,67,66,67, 69,73,76,74,73,71,69,0,
-                  74,78,81,83,81,78,76,78, 76,74,73,71,69,71,74,0,
-                  71,74,78,76,74,73,71,69, 67,69,71,73,74,0,74,0];
-var RADIO_CHORDS=[[62,66,69],[59,62,66],[55,59,62],[57,61,64]]; /* D  Bm  G  A */
-function radioNote(freq,dur,type,vol,delay,bright){
-  if(!AC||!G.sound)return;
-  var t0=AC.currentTime+(delay||0);
-  var o=AC.createOscillator(),gn=AC.createGain(),f=AC.createBiquadFilter();
-  o.type=type||"triangle";o.frequency.setValueAtTime(freq,t0);
-  f.type="lowpass";f.frequency.value=bright||2600;
+var SONG_CHORDS=[[62,66,69],[59,62,66],[55,59,62],[57,61,64],
+                 [62,66,69],[54,57,61],[55,59,62],[57,61,64]]; /* D Bm G A D F#m G A */
+/* [step, midi, length in steps] — held, singing phrases with breathing room */
+var SONG_MELODY=[[0,74,3],[3,78,2],[5,81,3],[8,83,2],[10,81,2],[12,78,2],[14,76,2],
+ [16,74,3],[19,71,2],[21,74,3],[24,76,2],[26,73,2],[28,69,4],
+ [32,74,2],[34,76,2],[36,78,2],[38,81,2],[40,83,3],[43,81,2],[45,78,3],
+ [48,76,2],[50,78,2],[52,74,2],[54,71,2],[56,69,3],[59,73,2],[61,74,3]];
+var __melodyAt={};SONG_MELODY.forEach(function(n){__melodyAt[n[0]]=n});
+var __noiseBuf=null;
+function noiseBuffer(){
+  if(__noiseBuf)return __noiseBuf;
+  var len=Math.floor(AC.sampleRate*0.3);__noiseBuf=AC.createBuffer(1,len,AC.sampleRate);
+  var d=__noiseBuf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  return __noiseBuf;
+}
+function harmNote(freq,t0,dur,vol){
+  if(!AC)return;
+  var f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=880;f.Q.value=0.6;
+  var gn=AC.createGain();
   gn.gain.setValueAtTime(0.0001,t0);
-  gn.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t0+0.045);
+  gn.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t0+0.22);
+  gn.gain.setValueAtTime(Math.max(0.001,vol),t0+Math.max(0.25,dur-0.35));
   gn.gain.exponentialRampToValueAtTime(0.001,t0+dur);
-  o.connect(f);f.connect(gn);gn.connect(masterGain||AC.destination);
-  o.start(t0);o.stop(t0+dur+0.05);
-  return o;
+  f.connect(gn);gn.connect(masterGain||AC.destination);
+  [1,1.0035,0.5].forEach(function(mul,i){
+    var o=AC.createOscillator();o.type=i===2?"triangle":"sawtooth";
+    o.frequency.value=freq*mul;o.connect(f);o.start(t0);o.stop(t0+dur+0.05);
+  });
 }
-function radioTick(vol,delay,high){
-  if(!AC||!G.sound)return;
-  var t0=AC.currentTime+(delay||0),len=Math.floor(AC.sampleRate*0.07);
-  var buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
-  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
-  var src=AC.createBufferSource();src.buffer=buf;
-  var f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=high?3400:900;f.Q.value=1.1;
-  var gn=AC.createGain();gn.gain.value=vol;
-  src.connect(f);f.connect(gn);gn.connect(masterGain||AC.destination);src.start(t0);
+function stringPad(freq,t0,dur,vol){
+  if(!AC)return;
+  var f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=1250;
+  var gn=AC.createGain();
+  gn.gain.setValueAtTime(0.0001,t0);
+  gn.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t0+0.7);
+  gn.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  f.connect(gn);gn.connect(masterGain||AC.destination);
+  [1,1.004].forEach(function(mul){
+    var o=AC.createOscillator();o.type="sawtooth";o.frequency.value=freq*mul;
+    o.connect(f);o.start(t0);o.stop(t0+dur+0.05);
+  });
 }
-function radioPlayStep(){
-  if(!AC||AC.state!=="running"||!G.sound||!G.radio||!G.inVehicle)return;
-  var step=radioStep%64,bar=Math.floor(step/16),beat=step%16;
-  var chord=RADIO_CHORDS[bar];
-  /* soft string pad + bass at the start of each bar */
+function fluteNote(freq,t0,dur,vol){
+  if(!AC)return;
+  var gn=AC.createGain();
+  gn.gain.setValueAtTime(0.0001,t0);
+  gn.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t0+0.09);
+  gn.gain.setValueAtTime(Math.max(0.001,vol),t0+Math.max(0.12,dur-0.16));
+  gn.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  gn.connect(masterGain||AC.destination);
+  var o=AC.createOscillator();o.type="sine";
+  /* meend: glide in from the previous note, like a singer/flute */
+  o.frequency.setValueAtTime(lastFluteHz*0.995,t0);
+  o.frequency.exponentialRampToValueAtTime(freq,t0+0.11);
+  var harm=AC.createOscillator();harm.type="triangle";harm.frequency.value=freq*2;
+  var hg=AC.createGain();hg.gain.value=0.16;
+  var lfo=AC.createOscillator();lfo.frequency.value=5.2;
+  var lg=AC.createGain();lg.gain.setValueAtTime(0,t0);
+  lg.gain.linearRampToValueAtTime(freq*0.006,t0+Math.min(0.45,dur*0.7));
+  lfo.connect(lg);lg.connect(o.frequency);
+  o.connect(gn);harm.connect(hg);hg.connect(gn);
+  o.start(t0);o.stop(t0+dur+0.05);harm.start(t0);harm.stop(t0+dur+0.05);
+  lfo.start(t0);lfo.stop(t0+dur+0.05);
+  lastFluteHz=freq;
+}
+function bassNote(freq,t0,dur,vol){
+  if(!AC)return;
+  var o=AC.createOscillator();o.type="sine";o.frequency.value=freq;
+  var gn=AC.createGain();
+  gn.gain.setValueAtTime(0.0001,t0);
+  gn.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t0+0.04);
+  gn.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  o.connect(gn);gn.connect(masterGain||AC.destination);o.start(t0);o.stop(t0+dur+0.05);
+}
+function tablaHit(t0,kind,vol){
+  if(!AC)return;
+  var low=(kind==="dha"||kind==="dhi"||kind==="ge");
+  var o=AC.createOscillator();o.type="sine";
+  var f0=low?196:(kind==="na"?622:kind==="ti"?740:831);
+  o.frequency.setValueAtTime(f0,t0);
+  o.frequency.exponentialRampToValueAtTime(f0*(low?0.58:0.82),t0+0.16);
+  var gn=AC.createGain();
+  gn.gain.setValueAtTime(vol,t0);
+  gn.gain.exponentialRampToValueAtTime(0.001,t0+(low?0.34:0.2));
+  o.connect(gn);gn.connect(masterGain||AC.destination);o.start(t0);o.stop(t0+0.4);
+  /* skin slap */
+  var src=AC.createBufferSource();src.buffer=noiseBuffer();
+  var bf=AC.createBiquadFilter();bf.type="bandpass";bf.frequency.value=low?420:2600;bf.Q.value=1.1;
+  var ng=AC.createGain();ng.gain.setValueAtTime(vol*0.5,t0);
+  ng.gain.exponentialRampToValueAtTime(0.001,t0+0.06);
+  src.connect(bf);bf.connect(ng);ng.connect(masterGain||AC.destination);
+  src.start(t0);src.stop(t0+0.09);
+}
+var TABLA_PATTERN=["dha","ge","na","ti","na","ke","dhi","na"];
+function songVolume(){
+  if(typeof G==="undefined"||!G||!G.sound||!G.radio)return 0;
+  return !G.playing?0.9:(G.inVehicle?0.8:0.45);
+}
+function songPlayStep(step,t0){
+  var vol=songVolume();if(vol<=0)return;
+  var bar=Math.floor(step/8),beat=step%8,chord=SONG_CHORDS[bar];
   if(beat===0){
-    chord.forEach(function(m){radioNote(midiHz(m),3.4,"sawtooth",0.016,0,1100);
-                              radioNote(midiHz(m)*1.003,3.4,"triangle",0.02,0,1500)});
-    radioNote(midiHz(chord[0]-12),1.6,"sine",0.075,0,700);
+    chord.forEach(function(m){harmNote(midiHz(m),t0,SONG_STEP*8.4,0.034*vol);
+                              stringPad(midiHz(m+12),t0,SONG_STEP*8.4,0.011*vol)});
+    bassNote(midiHz(chord[0]-12),t0,1.5,0.085*vol);
+    bassNote(146.83,t0,2.6,0.028*vol); /* tanpura Sa */
   }
-  if(beat===8)radioNote(midiHz(chord[0]-12),1.4,"sine",0.06,0,700);
-  if(beat===4||beat===12)radioNote(midiHz(chord[2]-12),0.9,"sine",0.045,0,700);
-  /* gentle tabla-style pulse */
-  radioTick(beat%4===0?0.05:0.026,0,beat%2===1);
-  if(beat%4===2)radioTick(0.02,0.21,true);
-  /* lead melody with a touch of vibrato, kept low in the mix */
-  var note=RADIO_MELODY[step];
-  if(note){
-    var o=radioNote(midiHz(note),0.62,"triangle",0.062,0,3200);
-    radioNote(midiHz(note)*2,0.4,"sine",0.014,0,4200);
-    if(o&&AC.createOscillator){
-      var lfo=AC.createOscillator(),lg=AC.createGain();
-      lfo.frequency.value=5.4;lg.gain.value=0;
-      lg.gain.setValueAtTime(0,AC.currentTime);
-      lg.gain.linearRampToValueAtTime(midiHz(note)*0.006,AC.currentTime+0.28);
-      lfo.connect(lg);lg.connect(o.frequency);
-      lfo.start();lfo.stop(AC.currentTime+0.65);
-    }
+  if(beat===4){bassNote(midiHz(chord[0]-5),t0,1.1,0.055*vol);bassNote(220,t0,1.6,0.02*vol)}
+  if(beat===2||beat===5)harmNote(midiHz(chord[beat===2?2:1]+12),t0,0.9,0.014*vol);
+  tablaHit(t0,TABLA_PATTERN[beat],(beat===0?0.11:beat===4?0.085:0.058)*vol);
+  if(beat===7)tablaHit(t0+SONG_STEP*0.5,"ke",0.03*vol);
+  var note=__melodyAt[step];
+  if(note)fluteNote(midiHz(note[1]),t0,note[2]*SONG_STEP*1.06,0.085*vol);
+}
+function songSchedule(){
+  if(!AC)return;
+  if(AC.state!=="running"){songNextT=AC.currentTime+0.08;return}
+  if(songNextT<AC.currentTime)songNextT=AC.currentTime+0.06;
+  while(songNextT<AC.currentTime+0.42){
+    songPlayStep(songStep,songNextT);
+    songStep=(songStep+1)%64;songNextT+=SONG_STEP;
   }
-  radioStep++;
 }
-function startRadio(){
-  if(radioTimer||!AC||!G.radio||!G.inVehicle)return;
-  radioPlayStep();
-  radioTimer=setInterval(radioPlayStep,425);
+function startSong(){
+  if(songTimer||!AC)return;
+  songNextT=AC.currentTime+0.07;songSchedule();
+  songTimer=setInterval(songSchedule,110);
 }
-function stopRadio(){
-  if(radioTimer){clearInterval(radioTimer);radioTimer=null}
-}
+function startMenuMusic(){startSong()}
+function startRadio(){startSong()}   /* same song, louder in the vehicle */
+function stopRadio(){startSong()}    /* keeps playing softly on foot */
 function syncRadioButtons(){
-  var lbl="♪ Car Radio: "+(G.radio?"On":"Off");
+  var lbl="♪ Music: "+(G.radio?"On":"Off");
   ["menuRadio","setRadio"].forEach(function(id){var el=$(id);if(el)el.textContent=lbl});
   var mb=$("btnMusic");
-  if(mb){mb.textContent=G.radio?"MUSIC ON":"MUSIC OFF";mb.classList.toggle("active",G.radio)}
-  var rp=$("radioPlate");
-  if(rp)rp.textContent=G.radio?"♪ RETRO RADIO • 90s INSTRUMENTAL":"♪ RADIO OFF";
+  if(mb){mb.textContent=G.radio?"♪ ON":"♪ OFF";mb.classList.toggle("active",G.radio)}
 }
 function toggleRadio(){
   G.radio=!G.radio;syncRadioButtons();
-  if(G.radio){unlockAudio(false);startRadio();toast("♪ Car radio on — soft 90s instrumental",2200)}
-  else{stopRadio();toast("♪ Car radio off",1600)}
+  if(G.radio){unlockAudio(false);startSong();toast("♪ Music on",1400)}
+  else toast("♪ Music off",1200);
 }
-/* occasional birdsong while playing in the day */
-setInterval(function(){
-  if(!AC||AC.state!=="running"||typeof G==="undefined"||!G||!G.playing||!G.sound)return;
-  if(G.timeOfDay>0.55||Math.random()<0.45)return;
-  var f=2400+Math.random()*1400;
-  beep(f,0.09,"sine",0.05,700);setTimeout(function(){beep(f*1.15,0.11,"sine",0.045,-500)},130);
-},5200);
 document.addEventListener("visibilitychange",function(){
   if(!document.hidden&&AC&&AC.state==="suspended")AC.resume();
 });
@@ -2571,7 +2667,7 @@ function beep(freq,dur,type,vol,slide){
   var o=AC.createOscillator(),gn=AC.createGain();
   o.type=type||"sine";o.frequency.setValueAtTime(freq,AC.currentTime);
   if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),AC.currentTime+dur);
-  gn.gain.setValueAtTime(Math.min(0.55,(vol||0.16)*1.7),AC.currentTime);
+  gn.gain.setValueAtTime(Math.min(0.4,(vol||0.16)*1.1),AC.currentTime);
   gn.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+dur);
   o.connect(gn);gn.connect(masterGain||AC.destination);o.start();o.stop(AC.currentTime+dur);
 }
@@ -2599,7 +2695,7 @@ function toast(msg,ms){
 function addMoney(n){G.money=Math.max(0,G.money+n);updateHUD()}
 function addWanted(n){
   G.wanted=clamp(G.wanted+n,0,5);G.wantedT=0;
-  if(n>0&&G.wanted>=1)toast("★ Wanted! The police are after you — run or hide!",2400);
+  if(n>0&&G.wanted>=1)toast("★ Wanted — police coming, run!",2000);
   updateHUD();
 }
 function damagePlayer(n){
@@ -2612,7 +2708,7 @@ function damagePlayer(n){
   updateHUD();
 }
 function die(title,text){
-  G.dead=true;G.playing=false;G.wanted=0;G.bust=0;
+  G.dead=true;G.playing=false;G.wanted=0;G.bust=0;resetPolice();
   var bw2=$("bustWrap");if(bw2)bw2.classList.add("hidden");
   if(G.inVehicle)exitVehicle(true);
   $("endTitle").textContent=title;$("endText").textContent=text;
@@ -2665,10 +2761,13 @@ function completeMission(){
   G.missionIdx++;
   setMission(MISSIONS[G.missionIdx]||null);
 }
+var __missionUiT=0;
 function checkMission(dt){
   var m=G.mission;if(!m)return;
   var d=m.atPos?Math.hypot(G.pos.x-m.atPos.x,G.pos.z-m.atPos.z):0;
-  $("missionDist").textContent=m.atPos?("📍 "+(d>1000?(d/100).toFixed(1)+" km":Math.round(d)+" m")+(m.count?("  •  "+(m.progress||0)+"/"+m.count):"")):"";
+  __missionUiT-=dt;
+  if(__missionUiT<=0){__missionUiT=0.25;
+    $("missionDist").textContent=m.atPos?("📍 "+(d>1000?(d/100).toFixed(1)+" km":Math.round(d)+" m")+(m.count?("  •  "+(m.progress||0)+"/"+m.count):"")):""}
   if(m.type==="reach"&&d<9)completeMission();
   else if(m.type==="reachCar"&&d<13&&G.inVehicle)completeMission();
   else if(m.type==="enterCar"&&G.inVehicle)completeMission();
@@ -2720,6 +2819,7 @@ function startActivity(kind){
 }
 function teleportTo(city,announce){
   if(G.inVehicle)exitVehicle(true);
+  resetPolice();
   /* spawn ON the main road, facing east down the road: character, car,
      lane markings, footpaths and houses all visible at once */
   G.pos.set(city.x-9,0,city.z+2.7);G.velY=0;G.heading=Math.PI/2;G.camYaw=Math.PI/2;G.camPitch=0.34;G.camMode=0;
@@ -2727,7 +2827,7 @@ function teleportTo(city,announce){
   seedVehicles(G.pos);seedPickups(G.pos);seedNPCs();
 (function freezeStatic(){
   var dyn=new Set();dyn.add(player.root);dyn.add(marker);dyn.add(rain);dyn.add(sun);dyn.add(sun.target);
-  vehicles.forEach(function(v){dyn.add(v.root)});
+  vehicles.forEach(function(v){dyn.add(v.root);if(v.officer)dyn.add(v.officer.h.root)});
   npcs.forEach(function(n){dyn.add(n.h.root)});
   gangs.forEach(function(g){dyn.add(g.h.root)});
   pickups.forEach(function(p){dyn.add(p.grp)});
@@ -2942,7 +3042,7 @@ var dragging=false,lastPX=0,lastPY=0;
 /* screen delta -> stage delta (stage is rotated 90deg in portrait) */
 function stageDelta(dx,dy){return window.__rotated?{x:dy,y:-dx}:{x:dx,y:dy}}
 renderer.domElement.addEventListener("pointerdown",function(e){
-  unlockAudio(false);
+  unlockAudio(false);maybeFullscreen();
   if(e.pointerType==="mouse"){
     if(e.button===2)G.aiming=true;
     else if(e.button===0&&G.playing&&!G.inVehicle){shoot()}
@@ -2962,7 +3062,7 @@ addEventListener("contextmenu",function(e){e.preventDefault()});
 /* touch camera: drag on right half of canvas */
 var camTouch=null;
 renderer.domElement.addEventListener("touchstart",function(e){
-  unlockAudio(false);
+  unlockAudio(false);maybeFullscreen();
   for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];
     var rightSide=window.__rotated?t.clientY>innerHeight*0.42:t.clientX>innerWidth*0.42;
     if(rightSide&&!camTouch)camTouch={id:t.identifier,x:t.clientX,y:t.clientY}}
@@ -3026,16 +3126,28 @@ function toggleAim(){
   touchAim=!touchAim;syncAimButton();
   if(touchAim){
     G.heading=G.camYaw;G.camPitch=0.14; /* straight ahead, level */
-    toast("Aim locked forward — tap AIM again to release",1900);
+    toast("🎯 Aim locked",1200);
     beep(880,0.09,"sine",0.1);
   }else{
-    toast("Aim released",1100);
+    toast("Aim off",900);
     beep(520,0.09,"sine",0.09);
   }
 }
 bindHold("btnFire",function(){touchFire=true;if(!G.inVehicle)shoot()},function(){touchFire=false});
 bindTap("btnAim",toggleAim);
-bindHold("btnRun",function(){touchRun=true},function(){touchRun=false});
+function syncRunButton(){
+  var el=$("btnRun");if(!el)return;
+  el.classList.toggle("active",touchRun);
+  el.setAttribute("aria-pressed",touchRun?"true":"false");
+  el.textContent=touchRun?"RUN!":"RUN";
+}
+function toggleRun(){
+  if(G.inVehicle||!G.playing)return;
+  touchRun=!touchRun;syncRunButton();
+  beep(touchRun?760:520,0.08,"sine",0.07);
+  toast(touchRun?"🏃 Running — tap RUN again to stop":"Walking",1300);
+}
+bindTap("btnRun",toggleRun);
 bindTap("btnJump",function(){jump()});
 bindTap("btnEnter",function(){toggleVehicle()});
 bindTap("btnReload",function(){startReload()});
@@ -3060,7 +3172,7 @@ function syncControlMode(){
   $("speedo").classList.toggle("hidden",!driving);
   $("radioPlate").classList.toggle("hidden",!driving);
   $("weapon").classList.toggle("hidden",driving);
-  if(driving){touchAim=false;syncAimButton();joy.x=joy.y=0;joy.active=false}
+  if(driving){touchAim=false;syncAimButton();touchRun=false;syncRunButton();joy.x=joy.y=0;joy.active=false}
   else{driveInput.accel=driveInput.brake=driveInput.left=driveInput.right=driveInput.handbrake=false}
   syncRadioButtons();
 }
@@ -3097,7 +3209,7 @@ function toggleVehicle(){
   player.root.visible=v.type==="bike";
   $("vehName").textContent=v.spec.name;
   syncControlMode();
-  toast("🚗 "+v.spec.name+" — steer with ◀ ▶, ACCELERATE and BRAKE on the right"+(G.radio?", radio on ♪":""),3200);
+  toast("🚗 "+v.spec.name,1600);
   beep(180,0.3,"sawtooth",0.1,220);
   unlockAudio(false);startRadio();
   if(G.mission&&G.mission.type==="enterCar")checkMission(0);
@@ -3172,6 +3284,14 @@ function shoot(){
       var along=center.clone().sub(camera.position).dot(dir);
       if(d<0.95&&along>0&&along<bestDist){bestDist=along;bestAction={kind:"target",t:t,point:center}}
     });
+    /* police officers on foot */
+    policeCars.forEach(function(v){
+      var o=v.officer;if(!o||o.state==="in"||o.state==="down")return;
+      var center=new THREE.Vector3(o.pos.x,1.25,o.pos.z);
+      var d=raycaster.ray.distanceToPoint(center);
+      var along=center.clone().sub(camera.position).dot(dir);
+      if(d<0.85&&along>0&&along<bestDist){bestDist=along;bestAction={kind:"officer",v:v,point:center}}
+    });
     /* vehicles */
     vehicles.forEach(function(v){
       if(!v.root.visible||v===G.inVehicle)return;
@@ -3202,6 +3322,12 @@ function shoot(){
           toast("🎯 Target down! +₹150",1600);
           if(G.mission&&G.mission.type==="targets")G.mission.progress=(G.mission.progress||0)+1;
         }else toast("🎯 Hit!",900);
+      }else if(bestAction.kind==="officer"){
+        var ov=bestAction.v,off=ov.officer;off.hp-=w.dmg;off.stun=0.7;
+        burst(hitPoint,0xd92a2a,8,3.4);addWanted(1);
+        if(off.hp<=0){off.state="down";off.t=14;off.h.root.rotation.x=-Math.PI/2;off.h.root.position.y=0.35;
+          toast("💥 Officer down — run!",2200);sndMission()}
+        else toast("Officer hit!",900);
       }else if(bestAction.kind==="vehicle"){
         var v=bestAction.v;v.health-=w.dmg*0.8;burst(hitPoint,0xffb347,8,4);
         noiseBurst(0.08,0.14,3200);
@@ -3274,6 +3400,12 @@ function goFullscreenLandscape(force){
   }catch(e){setTimeout(fitRenderer,120)}
 }
 document.addEventListener("fullscreenchange",function(){setTimeout(fitRenderer,80);setTimeout(fitRenderer,380)});
+var __fsLastTry=0;
+function maybeFullscreen(){
+  if(!G.playing||document.fullscreenElement)return;
+  var now=Date.now();if(now-__fsLastTry<4000)return;__fsLastTry=now;
+  goFullscreenLandscape(true);
+}
 /* ============ GYRO AIM (PUBG-style tilt look) ============ */
 var gyroLast={alpha:null,tilt:null},gyroSeen=false;
 function syncGyroButtons(){
@@ -3343,7 +3475,7 @@ function fadeTransition(fn){
   },520);
 }
 function startGame(city){
-  unlockAudio(false);goFullscreenLandscape(false);
+  unlockAudio(false);goFullscreenLandscape(true);
   if(ambGain&&AC)ambGain.gain.setTargetAtTime(0.065,AC.currentTime,0.9);
   fadeTransition(function(){
     $("startScreen").classList.add("hidden");
@@ -3358,7 +3490,7 @@ function startGame(city){
     syncControlMode();
     updateHUD();
     var c=nearestCity(G.pos.x,G.pos.z).city;
-    toast("📍 "+c.name+", "+c.state+" — the red Scorpio is right ahead. Tap ENTER CAR and drive!",4200);
+    toast("📍 "+c.name+" — red Scorpio ahead 🚗",2600);
     sndMission();
   });
 }
@@ -3485,17 +3617,15 @@ $("respawnBtn").onclick=function(){
 /* ============ MAIN LOOP ============ */
 var clock=new THREE.Clock(),elapsed=0,hudT=0,mapT=0,ambushT=55,crimeT=0,cullT=0;
 function cullStatic(){
+  var cullD=QUALITY.tier===2?540:QUALITY.tier===1?440:340,cullD2=cullD*cullD;
   for(var i=0;i<staticGroups.length;i++){var sg=staticGroups[i];
-    sg.grp.visible=dist2(sg.x,sg.z,G.pos.x,G.pos.z)<302500} /* 550m */
-  /* labels: nearest 8 cities + nearest 4 landmarks only */
-  var sorted=cityLabels.slice().sort(function(a,b){
-    return dist2(a.userData.wx||0,a.userData.wz||0,G.pos.x,G.pos.z)-dist2(b.userData.wx||0,b.userData.wz||0,G.pos.x,G.pos.z)});
-  var cityShown=0,lmShown=0;
-  sorted.forEach(function(sp){
-    var d=Math.sqrt(dist2(sp.userData.wx||0,sp.userData.wz||0,G.pos.x,G.pos.z));
-    if(sp.userData.landmark){sp.visible=d<240&&lmShown<4;if(sp.visible)lmShown++}
-    else{sp.visible=d<(G.playing?560:220)&&cityShown<8;if(sp.visible)cityShown++}
-  });
+    sg.grp.visible=dist2(sg.x,sg.z,G.pos.x,G.pos.z)<cullD2}
+  var labelD=G.playing?520:220,cityShown=0,lmShown=0;
+  for(var li=0;li<cityLabels.length;li++){var sp=cityLabels[li];
+    var d2=dist2(sp.userData.wx||0,sp.userData.wz||0,G.pos.x,G.pos.z);
+    if(sp.userData.landmark){sp.visible=d2<57600&&lmShown<4;if(sp.visible)lmShown++}
+    else{sp.visible=d2<labelD*labelD&&cityShown<8;if(sp.visible)cityShown++}
+  }
   if(!G.playing)return;
   var nearC=null;
   vehicles.forEach(function(v){
@@ -3512,7 +3642,7 @@ $("prompt").onclick=function(){if(promptAction==="car")toggleVehicle();else if(p
 function angleLerp(a,b,t){var d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*t}
 function updatePlayer(dt){
   var aiming=(G.aiming||touchAim)&&!G.inVehicle;
-  $("crosshair").classList.toggle("hidden",!aiming);
+  if(window.__aimShown!==aiming){window.__aimShown=aiming;$("crosshair").classList.toggle("hidden",!aiming)}
   player.gun.visible=true;
   var run=keys["ShiftLeft"]||keys["ShiftRight"]||touchRun;
   var ix=0,iz=0;
@@ -3521,10 +3651,13 @@ function updatePlayer(dt){
   if(keys["KeyD"]||keys["ArrowRight"])ix+=1;
   if(keys["KeyA"]||keys["ArrowLeft"])ix-=1;
   if(joy.active&&!G.inVehicle){ix+=joy.x;iz+=-joy.y}
+  /* RUN toggled on with no direction held: run straight ahead */
+  if(touchRun&&!aiming&&!G.inVehicle&&Math.hypot(ix,iz)<=0.12)iz=1;
   var moving=Math.hypot(ix,iz)>0.12;
+  G.sprinting=!!(run&&moving&&!aiming&&!G.inVehicle);
   var speed=0;
   if(!G.inVehicle){
-    var maxSpeed=aiming?4.2:(run?11.5:6.4);
+    var maxSpeed=aiming?4.2:(run?12.8:6.2);
     if(moving){
       var len=Math.hypot(ix,iz);ix/=Math.max(1,len);iz/=Math.max(1,len);
       var fx=Math.sin(G.camYaw),fz=Math.cos(G.camYaw);
@@ -3616,7 +3749,7 @@ function updateDriving(dt){
     animateHuman(player,0,dt,false,true);
     player.armL.sh.rotation.x=-1.05;player.armR.sh.rotation.x=-1.05;
   }
-  $("speedVal").textContent=Math.round(Math.abs(v.speed)*3.1);
+  var __kmh=Math.round(Math.abs(v.speed)*3.1);if(window.__kmhShown!==__kmh){window.__kmhShown=__kmh;$("speedVal").textContent=__kmh}
   /* engine sound */
   if(AC&&engineGain){
     var eg=G.sound?0.055+Math.abs(v.speed)/spec.top*0.13:0;
@@ -3683,75 +3816,146 @@ function updateTraffic(dt){
     if(!G.inVehicle&&d<3.4&&Math.abs(v.speed)>6){damagePlayer(12);G.pos.x+=Math.sin(v.heading)*5;G.pos.z+=Math.cos(v.heading)*5;toast("🚗 You were hit by a vehicle!",1800)}
   });
 }
+function exitOfficer(v){
+  var o=v.officer;if(!o||o.state!=="in")return;
+  var sideX=Math.cos(v.heading),sideZ=-Math.sin(v.heading);
+  o.pos.set(v.root.position.x+sideX*2.0,0,v.root.position.z+sideZ*2.0);
+  o.heading=Math.atan2(G.pos.x-o.pos.x,G.pos.z-o.pos.z);
+  o.state="out";o.t=0.9;o.hp=90;o.stun=0; /* door opens, he steps out — you get time */
+  o.h.root.visible=true;o.h.root.rotation.x=0;
+  o.h.root.position.copy(o.pos);o.h.root.rotation.y=o.heading;
+  v.officerOut=true;v.speed=0;
+  toast("🚔 Officer is out — run!",1800);
+}
+function updateOfficer(v,dt){
+  var o=v.officer;if(!o||o.state==="in")return 1e9;
+  var dx=G.pos.x-o.pos.x,dz=G.pos.z-o.pos.z,distP=Math.hypot(dx,dz);
+  var speed=0;
+  if(o.state==="down"){
+    o.t-=dt;
+    if(o.t<=0){o.hp=90;o.h.root.rotation.x=0;o.h.root.position.y=0;o.state="return"}
+  }else if(o.state==="out"){
+    o.t-=dt;o.heading=Math.atan2(dx,dz);
+    if(o.t<=0)o.state="chase";
+  }else if(o.state==="chase"){
+    /* give up the foot chase and go back for the car if you got away / drove off */
+    if(!G.wanted||distP>42||(G.inVehicle&&Math.abs(G.inVehicle.speed)>7))o.state="return";
+    else{
+      o.heading=angleLerp(o.heading,Math.atan2(dx,dz),Math.min(1,dt*7));
+      if(o.stun>0)o.stun-=dt;
+      else if(distP>2.25)speed=7.9; /* slower than your sprint: running works */
+      if(speed>0&&distP>0.01){
+        var nx=o.pos.x+dx/distP*speed*dt,nz=o.pos.z+dz/distP*speed*dt;
+        if(playableArea(nx,nz)){o.pos.x=nx;o.pos.z=nz}
+      }
+      collide(o.pos,0.55);
+    }
+  }else if(o.state==="return"){
+    var tx=v.root.position.x+Math.cos(v.heading)*2.0,tz=v.root.position.z-Math.sin(v.heading)*2.0;
+    var rdx=tx-o.pos.x,rdz=tz-o.pos.z,rd=Math.hypot(rdx,rdz);
+    o.heading=angleLerp(o.heading,Math.atan2(rdx,rdz),Math.min(1,dt*7));
+    if(rd<2.3){o.state="in";o.h.root.visible=false;v.officerOut=false;return 1e9}
+    speed=8.6;
+    if(rd>0.01){o.pos.x+=rdx/rd*speed*dt;o.pos.z+=rdz/rd*speed*dt}
+    collide(o.pos,0.55);
+  }
+  o.h.root.position.copy(o.pos);
+  o.h.root.rotation.y=o.heading;
+  if(o.state!=="down")animateHuman(o.h,speed,dt,false,false);
+  return o.state==="chase"?distP:1e9;
+}
 function updatePolice(dt){
-  var __nearestPolice=1e9;
+  var nearestOfficer=1e9,nearestCar=1e9;
   var near=nearestCity(G.pos.x,G.pos.z);
   var patrol=!G.wanted&&near.city.state==="Bihar"&&near.dist<near.city.radius+14;
+  /* 1 star = 1 car, 2-3 stars = 2 cars; a crowd only for big trouble */
+  var carCount=G.wanted>0?[0,1,2,2,3,4][G.wanted]:(patrol?1:0);
   policeCars.forEach(function(v,i){
-    var shouldShow=G.wanted>0?i<Math.min(G.wanted+1,4):(patrol&&i===0);
-    if(!shouldShow){v.root.visible=false;v.speed=0;return}
-    if(!v.root.visible){
-      var a=rand(0,Math.PI*2);
-      v.root.position.set(G.pos.x+Math.cos(a)*58,0,G.pos.z+Math.sin(a)*58);
-      if(!playableArea(v.root.position.x,v.root.position.z))v.root.position.set(near.city.x+16,0,near.city.z+16);
-      v.root.visible=true;v.health=100;
-      if(G.wanted>0)toast("🚔 The police are here!",1700);
+    var shouldShow=i<carCount;
+    if(!shouldShow){
+      v.root.visible=false;v.speed=0;v.officerOut=false;
+      if(v.officer){v.officer.state="in";v.officer.h.root.visible=false}
+      return;
     }
-    /* flashing lights */
-    var flash=Math.sin(elapsed*11+i)>0;
+    if(!v.root.visible){
+      /* arrive from far away: you hear/see them coming and get time to run */
+      var a=rand(0,Math.PI*2),spawnD=92+i*16;
+      v.root.position.set(G.pos.x+Math.cos(a)*spawnD,0,G.pos.z+Math.sin(a)*spawnD);
+      if(!playableArea(v.root.position.x,v.root.position.z))v.root.position.set(near.city.x+18,0,near.city.z+18);
+      v.heading=Math.atan2(G.pos.x-v.root.position.x,G.pos.z-v.root.position.z);
+      v.root.visible=true;v.health=100;v.burnt=false;v.speed=0;v.officerOut=false;
+      if(v.officer){v.officer.state="in";v.officer.hp=90;v.officer.h.root.visible=false}
+      if(G.wanted>0&&i===0)toast("🚔 Police are coming!",1800);
+    }
+    var flash=Math.sin(elapsed*11+i*1.7)>0;
     if(v.root.userData.redL){v.root.userData.redL.material.emissiveIntensity=flash?2.4:0.15;
       v.root.userData.blueL.material.emissiveIntensity=flash?0.15:2.4}
-    /* shot-up police car: disabled, burns, replacement arrives much later */
+    var dist=Math.hypot(G.pos.x-v.root.position.x,G.pos.z-v.root.position.z);
+    if(G.wanted>0&&dist<nearestCar)nearestCar=dist;
+    /* officer on foot does the catching, never from inside the car */
+    var od=updateOfficer(v,dt);
+    if(od<nearestOfficer)nearestOfficer=od;
     if(v.health<=0){
-      if(!v.burnt){v.burnt=true;v.respawnT=16;
+      if(!v.burnt){v.burnt=true;v.respawnT=18;
         burst(v.root.position.clone().setY(1.4),0xff6a1e,30,7);
-        toast("💥 Police car disabled! Now is your chance to escape!",2600);sndMission()}
+        toast("💥 Police car disabled — run!",2400);sndMission();
+        if(G.wanted>0&&!G.inVehicle)exitOfficer(v);}
       v.speed=lerp(v.speed,0,Math.min(1,dt*2.2));
       v.root.position.x+=Math.sin(v.heading)*v.speed*dt;
       v.root.position.z+=Math.cos(v.heading)*v.speed*dt;
       v.root.rotation.y=v.heading;
       if(Math.random()<dt*7)burst(v.root.position.clone().setY(1.6),0x333333,2,1.4);
       v.respawnT-=dt;
-      if(v.respawnT<=0){v.root.visible=false;v.burnt=false;v.health=100;v.speed=0}
+      if(v.respawnT<=0&&!v.officerOut){v.root.visible=false;v.burnt=false;v.health=100;v.speed=0}
+      return;
+    }
+    if(v.officerOut){ /* car stays parked while the officer chases you */
+      v.speed=lerp(v.speed,0,Math.min(1,dt*3));
+      v.root.rotation.y=v.heading;
       return;
     }
     var tx,tz,targetSpeed;
-    if(G.wanted>0){tx=G.pos.x;tz=G.pos.z;targetSpeed=G.inVehicle?Math.abs(G.inVehicle.speed)+9:19}
-    else{var pa=elapsed*0.14+i;tx=near.city.x+Math.cos(pa)*near.city.radius*0.6;tz=near.city.z+Math.sin(pa)*near.city.radius*0.6;targetSpeed=10}
-    var desired=Math.atan2(tx-v.root.position.x,tz-v.root.position.z);
-    v.heading=angleLerp(v.heading,desired,Math.min(1,dt*2.4));
-    var dist=Math.hypot(tx-v.root.position.x,tz-v.root.position.z);
     if(G.wanted>0){
-      if(dist<__nearestPolice)__nearestPolice=dist;
-      /* police pull alongside and match your speed — they do not pin you instantly */
-      if(dist<9)targetSpeed=Math.min(targetSpeed,(G.moveSpeed||0)+2.5);
+      tx=G.pos.x;tz=G.pos.z;
+      if(G.inVehicle)targetSpeed=Math.min(v.spec.top,Math.abs(G.inVehicle.speed)+8);
+      else if(dist>34)targetSpeed=17;
+      else if(dist>18)targetSpeed=11;
+      else targetSpeed=0; /* pull up near you, then the officer gets out */
+    }else{
+      var pa=elapsed*0.12+i;tx=near.city.x+Math.cos(pa)*near.city.radius*0.6;
+      tz=near.city.z+Math.sin(pa)*near.city.radius*0.6;targetSpeed=9;
     }
-    v.speed=lerp(v.speed,clamp(targetSpeed,0,v.spec.top),Math.min(1,dt*1.8));
+    var desired=Math.atan2(tx-v.root.position.x,tz-v.root.position.z);
+    v.heading=angleLerp(v.heading,desired,Math.min(1,dt*2.2));
+    v.speed=lerp(v.speed,clamp(targetSpeed,0,v.spec.top),Math.min(1,dt*(targetSpeed===0?2.6:1.5)));
     var nx=v.root.position.x+Math.sin(v.heading)*v.speed*dt;
     var nz=v.root.position.z+Math.cos(v.heading)*v.speed*dt;
     if(playableArea(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}
     collide(v.root.position,1.5);
     v.root.rotation.y=v.heading;
     v.wheels.forEach(function(w){w.rotation.x+=v.speed*dt/0.46});
+    /* stopped near you on foot -> officer steps out and chases */
+    if(G.wanted>0&&!G.inVehicle&&dist<19&&Math.abs(v.speed)<6.5)exitOfficer(v);
   });
-  /* ---- gradual arrest: the meter only fills while police stay close AND
-     you are slow/stopped. Run, drive away or fight back to push it down.
-     BUSTED only after ~9 seconds of sustained arrest. ---- */
+  /* ---- arrest: only when an officer is actually holding you (or your
+     stopped vehicle is boxed in). Sprinting away breaks it. ---- */
   var BUST_TIME=9;
   if(G.wanted>0&&G.playing&&!G.dead){
     var pSpeed=G.moveSpeed||0;
     var resisting=G.aiming||touchFire||G.fireT>0.02;
+    var grabbed=nearestOfficer<2.9||(G.inVehicle&&nearestCar<8.5&&pSpeed<3);
     var rate;
-    if(__nearestPolice<7){
-      if(pSpeed<2.2)rate=(__nearestPolice<4?1.2:0.8)*(resisting?0.32:1);
-      else if(pSpeed<5)rate=0.22*(resisting?0.4:1);
-      else rate=-1.9; /* running / driving away breaks the arrest */
-    }else if(__nearestPolice<16)rate=-1.1;
-    else rate=-2.6;
+    if(grabbed){
+      if(pSpeed<2.2)rate=0.85;
+      else if(pSpeed<5)rate=0.3;
+      else if(pSpeed<8)rate=-0.7;
+      else rate=-2.4;
+      if(rate>0&&resisting)rate*=0.35;
+    }else rate=-2.2;
     var prevBust=G.bust;
     G.bust=clamp(G.bust+rate*dt,0,BUST_TIME);
-    if(prevBust<0.6&&G.bust>=0.6)toast("🚔 Police are grabbing you — run, fight or drive away!",2400);
-    if(prevBust<BUST_TIME*0.65&&G.bust>=BUST_TIME*0.65)toast("⚠ Almost arrested! Break away NOW!",2200);
+    if(prevBust<0.6&&G.bust>=0.6)toast("🚔 Officer grabbed you — sprint away!",2200);
+    if(prevBust<BUST_TIME*0.65&&G.bust>=BUST_TIME*0.65)toast("⚠ Almost arrested — break away!",2000);
     if(G.bust>=BUST_TIME){
       G.bust=0;$("bustWrap").classList.add("hidden");
       die("BUSTED","After a long chase the police finally arrested you. You paid a ₹500 fine and were released.");
@@ -3760,11 +3964,10 @@ function updatePolice(dt){
   var bw=$("bustWrap");
   if(G.bust>0.05&&G.playing){bw.classList.remove("hidden");
     $("bustFill").style.width=(G.bust/BUST_TIME*100)+"%";
-    $("bustLbl").textContent=G.bust>BUST_TIME*0.65?"🚔 ALMOST ARRESTED — BREAK AWAY NOW!":"🚔 POLICE ARRESTING YOU — RUN, FIGHT OR DRIVE AWAY!";
+    $("bustLbl").textContent=G.bust>BUST_TIME*0.65?"⚠ ALMOST ARRESTED — RUN!":"🚔 POLICE — RUN!";
   }else bw.classList.add("hidden");
-  /* wanted decay */
   if(G.wanted>0){G.wantedT+=dt;if(G.wantedT>42){G.wantedT=0;G.wanted--;updateHUD();
-    toast(G.wanted===0?"✓ You lost the police!":"★ Wanted level reduced: "+G.wanted,2200)}}
+    toast(G.wanted===0?"✓ You lost the police!":"★ Wanted: "+G.wanted,2000)}}
 }
 function updateNPCs(dt){
   npcs.forEach(function(n){
@@ -3786,10 +3989,9 @@ function updateNPCs(dt){
     }else if(n.t<=0){n.t=rand(2.5,6);n.heading=pick([0,Math.PI/2,Math.PI,-Math.PI/2]);if(Math.random()<0.25)speed=0}
     var nx=n.pos.x+Math.sin(n.heading)*speed*dt,nz=n.pos.z+Math.cos(n.heading)*speed*dt;
     if(playableArea(nx,nz)){n.pos.x=nx;n.pos.z=nz}else n.heading+=Math.PI;
-    collide(n.pos,0.5);
     n.h.root.position.copy(n.pos);
     n.h.root.rotation.y=n.heading;
-    animateHuman(n.h,speed,dt,false,false);
+    if(d<200){collide(n.pos,0.5);animateHuman(n.h,speed,dt,false,false)}
   });
 }
 function updateGangs(dt){
@@ -4002,6 +4204,8 @@ function updateCamera(dt){
       }
     }
   }
+  var targetFov=G.sprinting?65:(G.inVehicle&&Math.abs(G.inVehicle.speed)>34?63:58);
+  if(Math.abs(camera.fov-targetFov)>0.05){camera.fov=lerp(camera.fov,targetFov,Math.min(1,dt*5));camera.updateProjectionMatrix()}
   camera.position.lerp(camPos,Math.min(1,dt*(G.camMode===3?30:9)));
   if(G.shake>0){
     camera.position.x+=rand(-1,1)*G.shake*0.32;
@@ -4028,14 +4232,13 @@ function updateHUDSlow(){
   var prompt=$("prompt");promptAction=null;
   if(!G.inVehicle){
     var v=nearestVehicle(9.5);
-    if(v){prompt.textContent="🚗 "+v.spec.name+" — press F or tap ENTER CAR";promptAction="car"}
+    if(v){prompt.textContent="🚗 "+v.spec.name+" — tap CAR";promptAction="car"}
   }
   G.nearShop=null;var bd=144;
   shops.forEach(function(s){var d=dist2(s.x,s.z,G.pos.x,G.pos.z);if(d<bd){bd=d;G.nearShop=s}});
   if(G.nearShop&&!promptAction){
-    var label=G.nearShop.kind.indexOf("GENERAL")===0?"🛍 General Store — press E: armor + ammo + outfit ₹300":
-      G.nearShop.kind.indexOf("PETROL")===0?"⛽ Petrol Pump — press E: vehicle repair + repaint ₹250":
-      "🏥 Hospital — press E: treatment ₹200";
+    var label=G.nearShop.kind.indexOf("GENERAL")===0?"🛍 Store ₹300":
+      G.nearShop.kind.indexOf("PETROL")===0?"⛽ Repair ₹250":"🏥 Heal ₹200";
     prompt.textContent=label;promptAction="shop";
   }
   prompt.classList.toggle("hidden",!promptAction);
@@ -4052,8 +4255,8 @@ function animate(){
     if(fpsTime>=2.6){
       var fps=fpsFrames/fpsTime;fpsFrames=0;fpsTime=0;
       if(fpsCooldown<=0){
-        if(fps<27&&QUALITY.tier>0){applyQuality(QUALITY.tier-1,true);fpsCooldown=7;
-          toast("✨ Graphics auto-adjusted for smooth play",2000)}
+        if(fps<31&&QUALITY.tier>0){applyQuality(QUALITY.tier-1,true);fpsCooldown=7;
+          toast("✨ Smooth mode",1400)}
         else if(fps>57&&QUALITY.tier<QUALITY.cap){applyQuality(QUALITY.tier+1,true);fpsCooldown=9}
       }
     }
@@ -4067,12 +4270,12 @@ function animate(){
       updateGangs(dt);
       updatePickups(dt);
       checkMission(dt);
-      hudT-=dt;if(hudT<=0){hudT=0.22;updateHUDSlow()}
-      mapT-=dt;if(mapT<=0){mapT=0.24;drawMinimap()}
+      hudT-=dt;if(hudT<=0){hudT=0.3;updateHUDSlow()}
+      mapT-=dt;if(mapT<=0){mapT=0.36;drawMinimap()}
     }else if(!G.playing){
       updateNPCs(dt*0.6);
     }
-    cullT-=dt;if(cullT<=0){cullT=0.5;cullStatic()}
+    cullT-=dt;if(cullT<=0){cullT=0.85;cullStatic()}
     updateEnvironment(dt);
     updateCamera(dt);
   }catch(err){
@@ -4090,17 +4293,15 @@ animate();
 /* world is built: finish the loading bar and offer TAP TO START */
 window.__gameReady=true;
 $("bootFill").style.width="100%";
-$("bootStatus").textContent="Ready! Tap to start with sound and fullscreen 👇";
+$("bootStatus").textContent="Ready 👇";
 $("tapStart").classList.add("ready");
 $("tapStart").onclick=function(){
   unlockAudio(true);            /* sound ON, with jingle + menu music */
   requestGyroPermission();      /* gyro aim permission (iOS needs this tap) */
   goFullscreenLandscape(true);  /* fullscreen + landscape lock (best effort) */
-  fadeTransition(function(){
-    $("bootScreen").style.display="none";
-    $("startScreen").classList.remove("hidden");
-    setTimeout(fitRenderer,150);
-  });
+  $("bootScreen").style.display="none";
+  startGame(cityByName["Patna"]); /* straight into fullscreen gameplay */
+  setTimeout(fitRenderer,150);
 };
 },380);
 </script>
