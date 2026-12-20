@@ -22,8 +22,8 @@ button{font-family:inherit;cursor:pointer}
 .hidden{display:none!important}
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
-#topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;gap:10px}
-.plate{background:rgba(8,14,22,.62);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 11px;backdrop-filter:blur(6px)}
+#topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px 10px 158px;gap:10px}
+.plate{background:linear-gradient(160deg,rgba(10,20,34,.78),rgba(8,14,22,.62));border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 11px;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #locName{font-size:19px;font-weight:800;letter-spacing:.4px;line-height:1.05;text-shadow:0 2px 6px #000}
 #locSub{font-size:11.5px;color:#ffd27a;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
 #stats{text-align:right;min-width:168px}
@@ -35,66 +35,128 @@ button{font-family:inherit;cursor:pointer}
 #hpFill{background:linear-gradient(90deg,#ff5a4e,#ff9a3d);width:100%}
 #arFill{background:linear-gradient(90deg,#4db8ff,#8be0ff);width:60%}
 .barLbl{font-size:9.5px;letter-spacing:1.4px;color:#cfe3f5;display:flex;justify-content:space-between;margin-top:4px;font-weight:700}
-#mission{position:absolute;top:96px;left:12px;max-width:min(340px,62vw)}
+#mission{position:absolute;top:156px;left:12px;max-width:min(340px,52vw)}
 #missionTitle{font-size:11px;letter-spacing:1.6px;color:#ffb347;font-weight:800}
 #missionText{font-size:15px;font-weight:700;margin-top:2px;line-height:1.25}
 #missionDist{font-size:12.5px;color:#9fd8ff;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-#minimapWrap{position:absolute;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:148px;height:148px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.55);box-shadow:0 6px 22px rgba(0,0,0,.55);background:#123a52}
+#minimapWrap{position:absolute;left:12px;top:12px;width:134px;height:134px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,210,63,.85);box-shadow:0 8px 26px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.35);background:#123a52;z-index:3}
 #minimap{width:100%;height:100%}
 #compass{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-weight:800;letter-spacing:3px;font-size:13px;padding:5px 14px}
-#speedo{position:absolute;right:14px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;min-width:96px}
+#speedo{position:absolute;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;min-width:96px}
 #speedVal{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 #speedo small{font-size:10px;letter-spacing:2px;color:#cfe3f5}
 #vehName{font-size:12px;font-weight:700;color:#ffd27a}
-#weapon{position:absolute;right:14px;top:118px;text-align:right}
+#weapon{position:absolute;right:14px;top:128px;text-align:right}
+#radioPlate{position:absolute;left:50%;top:112px;transform:translateX(-50%);font-size:12.5px;font-weight:800;letter-spacing:.6px;color:#ffe2b0;white-space:nowrap}
 #weaponName{font-size:13px;font-weight:800;letter-spacing:1px}
 #ammo{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;pointer-events:none}
-#crosshair:before,#crosshair:after{content:"";position:absolute;background:rgba(255,255,255,.92);box-shadow:0 0 4px #000}
-#crosshair:before{left:12px;top:0;width:2px;height:26px}
-#crosshair:after{top:12px;left:0;height:2px;width:26px}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;pointer-events:none;border:2px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 0 6px rgba(0,0,0,.8),inset 0 0 6px rgba(0,0,0,.45);background:radial-gradient(circle at center,#ffdf6b 0 2.6px,transparent 3.4px)}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:rgba(255,255,255,.95);box-shadow:0 0 4px #000}
+#crosshair:before{left:16px;top:-9px;width:2px;height:8px}
+#crosshair:after{top:16px;left:-9px;height:2px;width:8px}
 #toast{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);font-size:19px;font-weight:800;text-align:center;text-shadow:0 2px 10px #000,0 0 22px rgba(0,0,0,.6);opacity:0;transition:opacity .25s;max-width:88vw;pointer-events:none}
 #prompt{position:absolute;left:50%;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-size:14px;font-weight:700;white-space:nowrap}
 #dmgVin{position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 120px rgba(255,0,0,.0);transition:box-shadow .15s}
 /* ---------- touch controls ---------- */
+:root{--ctl:1;--ctlOpacity:.94}
+body.ctl-s{--ctl:.82}body.ctl-m{--ctl:1}body.ctl-l{--ctl:1.18}body.ctl-xl{--ctl:1.36}
 #touch{position:fixed;inset:0;z-index:7;pointer-events:none}
-#joyBase{position:absolute;left:178px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
-#joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid rgba(255,255,255,.8);transform:translate(-50%,-50%)}
-.tbtn{position:absolute;width:60px;height:60px;border-radius:50%;background:rgba(10,18,28,.55);border:2px solid rgba(255,255,255,.45);color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
-.tbtn:active,.tbtn.held{background:rgba(255,140,40,.75)}
-#btnFire{right:20px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:76px;height:76px;background:rgba(190,30,25,.55);font-size:13px}
-#btnAim{right:108px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#btnJump{right:26px;bottom:calc(186px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#btnEnter{right:112px;bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(20,110,60,.55)}
-#btnRun{left:186px;bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
-#btnCam{right:20px;top:196px;width:50px;height:50px}
-#btnMap{right:78px;top:196px;width:50px;height:50px}
-#btnMenu{left:12px;top:196px;width:50px;height:50px}
+#footControls,#driveControls{position:absolute;inset:0;pointer-events:none}
+#joyBase{position:absolute;left:20px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(122px*var(--ctl));height:calc(122px*var(--ctl));border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.16),rgba(255,255,255,.05) 68%);border:2px solid rgba(255,255,255,.45);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 0 10px rgba(255,255,255,.05);pointer-events:auto;touch-action:none;opacity:var(--ctlOpacity)}
+#joyKnob{position:absolute;left:50%;top:50%;width:calc(54px*var(--ctl));height:calc(54px*var(--ctl));border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.95),rgba(190,205,220,.65));border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(0,0,0,.45);transform:translate(-50%,-50%)}
+.tbtn{position:absolute;width:calc(60px*var(--ctl));height:calc(60px*var(--ctl));border-radius:50%;background:rgba(10,18,28,.58);border:2px solid rgba(255,255,255,.5);color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;opacity:var(--ctlOpacity);backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.tbtn:active,.tbtn.held{background:rgba(255,140,40,.82)}
+.tbtn.active{background:rgba(255,140,40,.9);border-color:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.45),0 6px 18px rgba(0,0,0,.45)}
+#btnFire{right:20px;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(80px*var(--ctl));height:calc(80px*var(--ctl));background:rgba(190,30,25,.62);font-size:13px}
+#btnAim{right:118px;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#btnJump{right:28px;bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#btnEnter{right:120px;bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(20,110,60,.62)}
+#btnReload{right:198px;bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(54px*var(--ctl));height:calc(54px*var(--ctl));font-size:10px}
+#btnWeapon{right:198px;bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(54px*var(--ctl));height:calc(54px*var(--ctl));font-size:10px}
+#btnRun{left:156px;bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(56px*var(--ctl));height:calc(56px*var(--ctl))}
+#btnMenu{left:calc(50% - 86px);top:54px;width:calc(50px*var(--ctl));height:calc(50px*var(--ctl));font-size:10px}
+#btnMap{left:calc(50% - 25px);top:54px;width:calc(50px*var(--ctl));height:calc(50px*var(--ctl));font-size:10px}
+#btnCam{left:calc(50% + 36px);top:54px;width:calc(50px*var(--ctl));height:calc(50px*var(--ctl));font-size:10px}
+/* dedicated driving controls: steering left, pedals right */
+#btnSteerL{left:20px;bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(78px*var(--ctl));height:calc(78px*var(--ctl));font-size:30px;background:rgba(10,18,28,.66)}
+#btnSteerR{left:114px;bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(78px*var(--ctl));height:calc(78px*var(--ctl));font-size:30px;background:rgba(10,18,28,.66)}
+#btnAccel{font-size:10px;right:18px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(76px*var(--ctl));height:calc(118px*var(--ctl));border-radius:24px;background:linear-gradient(180deg,rgba(24,140,70,.78),rgba(14,90,48,.78))}
+#btnBrake{right:110px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(68px*var(--ctl));height:calc(94px*var(--ctl));border-radius:22px;background:linear-gradient(180deg,rgba(190,44,36,.78),rgba(130,24,20,.78));font-size:11px}
+#btnExitCar{right:110px;bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(68px*var(--ctl));height:calc(52px*var(--ctl));border-radius:16px;background:rgba(20,110,60,.7);font-size:11px}
+#btnHorn{right:194px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(58px*var(--ctl));height:calc(58px*var(--ctl));font-size:10px}
+#btnMusic{right:194px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(58px*var(--ctl));height:calc(58px*var(--ctl));font-size:10px}
+#btnHandbrake{right:194px;bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(58px*var(--ctl));height:calc(58px*var(--ctl));font-size:8.5px}
+/* mirrored (left-handed) layout */
+body.mirror #joyBase{left:auto;right:20px}
+body.mirror #btnRun{left:auto;right:156px}
+body.mirror #btnFire{right:auto;left:20px}
+body.mirror #btnAim{right:auto;left:118px}
+body.mirror #btnJump{right:auto;left:28px}
+body.mirror #btnEnter{right:auto;left:120px}
+body.mirror #btnReload{right:auto;left:198px}
+body.mirror #btnWeapon{right:auto;left:198px}
+body.mirror #btnSteerL{left:auto;right:114px}
+body.mirror #btnSteerR{left:auto;right:20px}
+body.mirror #btnAccel{right:auto;left:18px}
+body.mirror #btnBrake{right:auto;left:110px}
+body.mirror #btnExitCar{right:auto;left:110px}
+body.mirror #btnHorn{right:auto;left:194px}
+body.mirror #btnMusic{right:auto;left:194px}
+body.mirror #btnHandbrake{right:auto;left:194px}
+body.mirror #speedo{right:auto;left:16px}
 /* narrow stage (small landscape phone / small window) */
 body.narrow #locName{font-size:16px}body.narrow #stats{min-width:132px}body.narrow #money{font-size:16px}
 body.narrow #compass{display:none}
 /* compact stage height = landscape phone: shrink HUD so nothing overlaps */
-body.compact #topbar{padding:6px 8px}
+body.compact #topbar{padding:6px 8px 6px 108px}
 body.compact .plate{padding:5px 8px;border-radius:8px}
 body.compact #locName{font-size:15px}body.compact #locSub{font-size:9.5px}
 body.compact #stats{min-width:128px}body.compact #money{font-size:15px}body.compact #wanted{font-size:13px}
 body.compact .bar{height:6px;margin-top:3px}body.compact .barLbl{font-size:8px;margin-top:2px}
-body.compact #mission{top:74px;left:8px;max-width:250px}
+body.compact #mission{top:106px;left:8px;max-width:250px}
 body.compact #missionText{font-size:12.5px}body.compact #missionTitle{font-size:9.5px}
-body.compact #weapon{top:74px;right:8px}body.compact #ammo{font-size:16px}body.compact #weaponName{font-size:11px}
-body.compact #minimapWrap{width:92px;height:92px;left:8px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.compact #joyBase{left:112px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:96px;height:96px}
-body.compact #joyKnob{width:44px;height:44px}
-body.compact .tbtn{width:52px;height:52px;font-size:10px}
-body.compact #btnFire{width:66px;height:66px;right:14px;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.compact #btnAim{right:92px;bottom:calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.compact #btnJump{right:18px;bottom:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.compact #btnEnter{right:96px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.compact #btnRun{left:216px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:48px;height:48px}
-body.compact #btnCam{right:14px;top:132px;width:44px;height:44px}
-body.compact #btnMap{right:66px;top:132px;width:44px;height:44px}
-body.compact #btnMenu{left:8px;top:132px;width:44px;height:44px}
-body.compact #speedo{right:104px;bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-width:78px}
+body.compact #weapon{top:92px;right:8px}
+body.compact #radioPlate{top:96px;font-size:11px}body.compact #ammo{font-size:16px}body.compact #weaponName{font-size:11px}
+body.compact #minimapWrap{width:92px;height:92px;left:8px;top:8px}
+body.compact #joyBase{left:14px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(104px*var(--ctl));height:calc(104px*var(--ctl))}
+body.compact #joyKnob{width:calc(46px*var(--ctl));height:calc(46px*var(--ctl))}
+body.compact .tbtn{width:calc(52px*var(--ctl));height:calc(52px*var(--ctl));font-size:10px}
+body.compact #btnFire{width:calc(68px*var(--ctl));height:calc(68px*var(--ctl));right:14px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.compact #btnAim{right:94px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.compact #btnJump{right:18px;bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.compact #btnEnter{right:96px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.compact #btnReload{right:158px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(46px*var(--ctl));height:calc(46px*var(--ctl))}
+body.compact #btnWeapon{right:158px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(46px*var(--ctl));height:calc(46px*var(--ctl))}
+body.compact #btnRun{left:130px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(48px*var(--ctl));height:calc(48px*var(--ctl))}
+body.compact #btnMenu{left:calc(50% - 72px);top:44px;width:calc(42px*var(--ctl));height:calc(42px*var(--ctl))}
+body.compact #btnMap{left:calc(50% - 21px);top:44px;width:calc(42px*var(--ctl));height:calc(42px*var(--ctl))}
+body.compact #btnCam{left:calc(50% + 30px);top:44px;width:calc(42px*var(--ctl));height:calc(42px*var(--ctl))}
+body.compact #btnSteerL{left:14px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(66px*var(--ctl));height:calc(66px*var(--ctl));font-size:26px}
+body.compact #btnSteerR{left:92px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(66px*var(--ctl));height:calc(66px*var(--ctl));font-size:26px}
+body.compact #btnAccel{right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(64px*var(--ctl));height:calc(98px*var(--ctl))}
+body.compact #btnBrake{right:86px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(58px*var(--ctl));height:calc(80px*var(--ctl))}
+body.compact #btnExitCar{right:86px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(58px*var(--ctl));height:calc(46px*var(--ctl))}
+body.compact #btnHorn{right:154px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(48px*var(--ctl));height:calc(48px*var(--ctl))}
+body.compact #btnMusic{right:154px;bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(48px*var(--ctl));height:calc(48px*var(--ctl))}
+body.compact #btnHandbrake{right:154px;bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(48px*var(--ctl));height:calc(48px*var(--ctl))}
+body.compact.mirror #joyBase{left:auto;right:14px}
+body.compact.mirror #btnRun{left:auto;right:130px}
+body.compact.mirror #btnFire{right:auto;left:14px}
+body.compact.mirror #btnAim{right:auto;left:94px}
+body.compact.mirror #btnJump{right:auto;left:18px}
+body.compact.mirror #btnEnter{right:auto;left:96px}
+body.compact.mirror #btnReload{right:auto;left:158px}
+body.compact.mirror #btnWeapon{right:auto;left:158px}
+body.compact.mirror #btnSteerL{left:auto;right:92px}
+body.compact.mirror #btnSteerR{left:auto;right:14px}
+body.compact.mirror #btnAccel{right:auto;left:12px}
+body.compact.mirror #btnBrake{right:auto;left:86px}
+body.compact.mirror #btnExitCar{right:auto;left:86px}
+body.compact.mirror #btnHorn{right:auto;left:154px}
+body.compact.mirror #btnMusic{right:auto;left:154px}
+body.compact.mirror #btnHandbrake{right:auto;left:154px}
+body.compact.mirror #speedo{right:auto;left:12px}
+body.compact #speedo{right:12px;bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-width:78px}
 body.compact #speedVal{font-size:24px}
 body.compact #prompt{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;max-width:56%}
 body.compact #toast{font-size:15px;bottom:30%}
@@ -102,7 +164,11 @@ body.compact .card{padding:14px 18px}
 body.compact h1{font-size:30px}
 body.compact .sub{font-size:13px;margin:6px 0 2px}
 body.compact .bigbtn{padding:11px;font-size:16px;margin-top:9px}
-body.compact .chip{padding:8px 12px;font-size:13px;min-height:38px}
+body.compact .chip{padding:7px 10px;font-size:12px;min-height:36px}
+body.compact .card{padding:12px 16px}
+body.compact .menuGrid{gap:14px}
+body.compact .menuTools{gap:6px;margin-top:8px}
+body.compact .cityrow{gap:6px;margin-top:8px}
 body.compact .keys{display:none}
 body.compact #cityList{max-height:118px}
 body.compact #bigMap{max-height:150px;object-fit:cover}
@@ -170,7 +236,19 @@ body.compact #bootBar{margin-top:5px;height:9px}
 body.compact #bootStatus{font-size:12px;min-height:15px}
 body.compact #tapStart{padding:11px 36px;font-size:18px;margin-top:3px}
 body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){#bootScreen .chakra,#tapStart{animation:none}}
+#fadeBlack{position:fixed;inset:0;background:#000;z-index:60;pointer-events:none;opacity:1;transition:opacity .95s ease}
+#fadeBlack.clear{opacity:0}
+#bootScreen{animation:bootIn 1.5s ease both}
+@keyframes bootIn{from{opacity:0;filter:brightness(.15)}to{opacity:1;filter:brightness(1)}}
+#bootKicker{animation:riseIn .9s ease .25s both}
+#bootTitle{animation:titleIn 1.25s cubic-bezier(.16,.8,.24,1) .45s both}
+#bootSub{animation:riseIn .9s ease .95s both}
+#bootBar,#bootStatus{animation:riseIn .9s ease 1.15s both}
+#bootCredit{animation:riseIn .9s ease 1.35s both}
+@keyframes titleIn{from{opacity:0;transform:translateY(26px) scale(.94);letter-spacing:8px}to{opacity:1;transform:translateY(0) scale(1);letter-spacing:1px}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.screen{transition:opacity .45s ease}
+@media (prefers-reduced-motion:reduce){#bootScreen .chakra,#tapStart,#bootScreen,#bootKicker,#bootTitle,#bootSub,#bootBar,#bootStatus,#bootCredit{animation:none}#fadeBlack{transition:none}}
 </style>
 </head>
 <body>
@@ -193,6 +271,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
   <div id="mission" class="plate"><div id="missionTitle">MISSION</div><div id="missionText">Explore India</div><div id="missionDist"></div></div>
   <div id="weapon" class="plate"><div id="weaponName">PISTOL</div><div id="ammo">12 / ∞</div></div>
   <div id="minimapWrap"><canvas id="minimap" width="296" height="296"></canvas></div>
+  <div id="radioPlate" class="plate hidden">♪ RETRO RADIO</div>
   <div id="speedo" class="plate hidden"><div id="speedVal">0</div><small>KM/H</small><div id="vehName">Car</div></div>
   <div id="crosshair" class="hidden"></div>
   <div id="prompt" class="plate hidden"></div>
@@ -200,15 +279,29 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
 </div>
 
 <div id="touch" class="hidden">
-  <div id="joyBase"><div id="joyKnob"></div></div>
-  <button class="tbtn" id="btnRun">RUN</button>
-  <button class="tbtn" id="btnFire">FIRE</button>
-  <button class="tbtn" id="btnAim">AIM</button>
-  <button class="tbtn" id="btnJump">JUMP</button>
-  <button class="tbtn" id="btnEnter">CAR</button>
-  <button class="tbtn" id="btnCam">CAM</button>
-  <button class="tbtn" id="btnMap">MAP</button>
+  <div id="footControls">
+    <div id="joyBase"><div id="joyKnob"></div></div>
+    <button class="tbtn" id="btnRun">RUN</button>
+    <button class="tbtn" id="btnFire">FIRE</button>
+    <button class="tbtn" id="btnAim" aria-pressed="false">AIM</button>
+    <button class="tbtn" id="btnJump">JUMP</button>
+    <button class="tbtn" id="btnEnter">ENTER CAR</button>
+    <button class="tbtn" id="btnReload">RELOAD</button>
+    <button class="tbtn" id="btnWeapon">WEAPON</button>
+  </div>
+  <div id="driveControls" class="hidden">
+    <button class="tbtn" id="btnSteerL" aria-label="Steer left">◀</button>
+    <button class="tbtn" id="btnSteerR" aria-label="Steer right">▶</button>
+    <button class="tbtn" id="btnAccel">ACCELERATE</button>
+    <button class="tbtn" id="btnBrake">BRAKE / REVERSE</button>
+    <button class="tbtn" id="btnExitCar">EXIT</button>
+    <button class="tbtn" id="btnHorn">HORN</button>
+    <button class="tbtn" id="btnMusic">MUSIC ON</button>
+    <button class="tbtn" id="btnHandbrake">HANDBRAKE</button>
+  </div>
   <button class="tbtn" id="btnMenu">MENU</button>
+  <button class="tbtn" id="btnMap">MAP</button>
+  <button class="tbtn" id="btnCam">CAM</button>
 </div>
 
 <div id="startScreen" class="screen hidden">
@@ -217,7 +310,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
     <div class="menuGrid">
     <div>
     <h1><span class="saff">INDIA</span> OPEN <span class="grn">WORLD</span></h1>
-    <p class="sub">Poora Bharat ek hi game mein — har state ki <b>capital</b>, Bihar ke Patna se lekar Kashmir se Kanyakumari tak <b>100+ sheher</b>. Gaadi chalao, bike bhagao, mission karo, shooting range par nishana lagao, police se bacho — jo chaaho, karo!</p>
+    <p class="sub">The whole of India in one open world — every state <b>capital</b> and <b>100+ cities</b>, from Patna in Bihar to Kashmir and Kanyakumari. Drive, ride, complete missions, test your aim at the shooting range, and stay ahead of the police.</p>
     <div class="creditLine">Made by <b>Priyanshu Singh</b></div>
     <button class="bigbtn" id="playPatna">▶ &nbsp;PLAY — START IN PATNA, BIHAR</button>
     <div class="menuTools">
@@ -226,10 +319,11 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
       <button class="chip" id="menuFull">⛶ Fullscreen Landscape</button>
       <button class="chip" id="menuGfx">✨ Graphics: Auto</button>
       <button class="chip" id="menuGyro">🧭 Gyro Aim: On</button>
+      <button class="chip" id="menuRadio">♪ Car Radio: On</button>
     </div>
     </div>
     <div>
-    <div class="sub" style="font-weight:800;color:#ffd27a;letter-spacing:1px">KAHAN SE SHURU KARNA HAI?</div>
+    <div class="sub" style="font-weight:800;color:#ffd27a;letter-spacing:1px">CHOOSE YOUR STARTING CITY</div>
     <div class="cityrow">
       <button class="chip" data-start="New Delhi">New Delhi</button>
       <button class="chip" data-start="Mumbai">Mumbai</button>
@@ -241,9 +335,9 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
       <button class="chip" id="openMapBtn">🗺 All Cities / Map</button>
     </div>
     <div class="keys">
-      <b>W A S D</b> move &nbsp;<b>Shift</b> run &nbsp;<b>Space</b> jump &nbsp;<b>F</b> car mein baitho/utro &nbsp;<b>Mouse drag</b> camera<br/>
-      <b>Right-click / AIM</b> nishana &nbsp;<b>Left-click / FIRE</b> goli &nbsp;<b>R</b> reload &nbsp;<b>1 2 3</b> weapon &nbsp;<b>M</b> map &nbsp;<b>C</b> camera &nbsp;<b>H</b> horn &nbsp;<b>E</b> shop / repair<br/>
-      Phone par joystick aur on-screen buttons milenge. Game hamesha landscape mein chalega — phone aada ghuma lo.
+      <b>W A S D</b> move &nbsp;<b>Shift</b> run &nbsp;<b>Space</b> jump &nbsp;<b>F</b> enter / exit vehicle &nbsp;<b>Mouse drag</b> camera<br/>
+      <b>AIM</b> tap once to lock aim, tap again to release &nbsp;<b>FIRE</b> shoot &nbsp;<b>R</b> reload &nbsp;<b>1 2 3</b> weapon &nbsp;<b>M</b> map &nbsp;<b>C</b> camera &nbsp;<b>H</b> horn &nbsp;<b>B</b> car radio &nbsp;<b>E</b> shop / repair<br/>
+      On a phone, use the joystick and on-screen controls. Driving shows its own steering and pedal controls. The game always plays in landscape — turn your phone sideways.
     </div>
     </div>
     </div>
@@ -254,9 +348,9 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
   <div class="card panel">
     <button class="closeX" data-close="mapScreen">✕</button>
     <h2>🗺 India Map — Fast Travel</h2>
-    <div class="sub">Kisi bhi sheher par tap karo, wahi pahunch jaoge. ★ = State Capital, <span style="color:#ffb347">orange = Bihar</span>.</div>
+    <div class="sub">Tap any city to travel there instantly. ★ = State Capital, <span style="color:#ffb347">orange = Bihar</span>.</div>
     <canvas id="bigMap" width="900" height="760"></canvas>
-    <input id="citySearch" type="text" placeholder="Sheher dhundho… Patna, Gaya, Mumbai, Jaipur"/>
+    <input id="citySearch" type="text" placeholder="Search cities… Patna, Gaya, Mumbai, Jaipur"/>
     <div id="cityList"></div>
   </div>
 </div>
@@ -265,7 +359,7 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
   <div class="card panel">
     <button class="closeX" data-close="menuScreen">✕</button>
     <h2>Activities &amp; Settings</h2>
-    <div class="sub">Jo karna hai chuno — race, delivery, gang fight, Bihar tour, sab kuch.</div>
+    <div class="sub">Choose an activity — highway race, delivery job, gang fight, Bihar tour and more.</div>
     <div class="row">
       <button class="chip" id="actRace">🏁 Highway Race</button>
       <button class="chip" id="actDelivery">📦 Delivery Job</button>
@@ -275,10 +369,10 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
       <button class="chip" id="actTaxi">🚕 Taxi Ride</button>
     </div>
     <div class="row">
-      <button class="chip" id="setOutfit">👕 Outfit Badlo</button>
+      <button class="chip" id="setOutfit">👕 Change Outfit</button>
       <button class="chip" id="setSkin">🧑 Character Look</button>
-      <button class="chip" id="setWeather">🌦 Mausam: Saaf</button>
-      <button class="chip" id="setTime">🕐 Din / Raat</button>
+      <button class="chip" id="setWeather">🌦 Weather: Clear</button>
+      <button class="chip" id="setTime">🕐 Day / Night</button>
       <button class="chip" id="setSound">🔊 Sound: On</button>
       <button class="chip" id="setFull">⛶ Fullscreen</button>
       <button class="chip" id="setGfx">✨ Graphics: Auto</button>
@@ -289,9 +383,16 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
     </div>
     <div class="row">
       <button class="chip" id="menuMap">🗺 Map / Fast Travel</button>
-      <button class="chip" id="menuResume">▶ Wapas Khelo</button>
+      <button class="chip" id="menuResume">▶ Resume Game</button>
     </div>
-    <div class="keys">Mission upar-left mein dikhta hai. Peela marker follow karo. Goli chalane ya logon ko takkar marne se ★ wanted badhega — police peeche padegi!</div>
+    <div class="sub" style="font-weight:800;color:#ffd27a;letter-spacing:1px;margin-top:14px">CUSTOMISE CONTROLS</div>
+    <div class="row">
+      <button class="chip" id="setCtlLayout">🎮 Layout: Standard</button>
+      <button class="chip" id="setCtlSize">🔘 Button Size: Medium</button>
+      <button class="chip" id="setCtlOpacity">◐ Button Opacity: High</button>
+      <button class="chip" id="setRadio">♪ Car Radio: On</button>
+    </div>
+    <div class="keys">Your current mission is shown on the left. Follow the yellow marker. Shooting or running people over raises your ★ wanted level — the police will chase you. Tap AIM once to lock your aim forward; tap it again to release.</div>
   </div>
 </div>
 
@@ -299,23 +400,24 @@ body.compact #bootHints{bottom:8px;gap:16px;font-size:11px;flex-wrap:nowrap;whit
   <div class="card" style="text-align:center">
     <div class="tricolor"></div>
     <h1 id="endTitle">WASTED</h1>
-    <p class="sub" id="endText">Hospital mein hosh aaya.</p>
-    <button class="bigbtn" id="respawnBtn">▶ &nbsp;PHIR SE KHELO</button>
+    <p class="sub" id="endText">You woke up in hospital.</p>
+    <button class="bigbtn" id="respawnBtn">▶ &nbsp;PLAY AGAIN</button>
   </div>
 </div>
 
 <div id="bootScreen">
   <div class="chakra"></div>
-  <div id="bootKicker">Patna • Delhi • Mumbai • Poora Bharat</div>
+  <div id="bootKicker">Patna • Delhi • Mumbai • All of India</div>
   <div id="bootTitle"><span class="saff">INDIA</span> OPEN <span class="grn">WORLD</span></div>
-  <div id="bootSub">100+ sheher • Har state ki capital • Gaadi, mission, action — sab kuch</div>
+  <div id="bootSub">100+ cities • Every state capital • Driving, missions and action</div>
   <div id="bootBar"><div id="bootFill"></div></div>
-  <div id="bootStatus">Game load ho raha hai…</div>
+  <div id="bootStatus">Loading the game…</div>
   <button id="tapStart">▶ &nbsp;TAP TO START</button>
   <div id="bootCredit">Made by <b>Priyanshu Singh</b></div>
-  <div id="bootHints"><span>📱 Phone ko landscape (aada) ghumao</span><span>🔊 Sound ke liye volume badha lo</span><span>🎮 Joystick + buttons screen par milenge</span></div>
+  <div id="bootHints"><span>📱 Turn your phone to landscape</span><span>🔊 Turn the volume up for sound</span><span>🎮 Joystick and buttons appear on screen</span></div>
 </div>
 <div id="errBox"></div>
+<div id="fadeBlack"></div>
 </div><!-- /stage -->
 
 <script>
@@ -333,10 +435,12 @@ window.__fitStage=function(){
   return {w:w,h:h};
 };
 window.__fitStage();
+/* cinematic opening: fade in from black */
+setTimeout(function(){var f=document.getElementById("fadeBlack");if(f)f.classList.add("clear")},650);
 window.addEventListener("resize",function(){window.__fitStage()});
 window.addEventListener("orientationchange",function(){setTimeout(window.__fitStage,60);setTimeout(window.__fitStage,320)});
 /* fake-but-honest progress while the world builds; real "ready" comes from the game */
-(function(){var pct=8,msgs=["Game load ho raha hai…","India ka map ban raha hai…","Sheher bas rahe hain…","Landmarks khade ho rahe hain…","Gaadiyaan taiyaar ho rahi hain…"],i=0;
+(function(){var pct=8,msgs=["Loading the game…","Building the map of India…","Raising the cities…","Placing the landmarks…","Preparing the vehicles…"],i=0;
   window.__bootTimer=setInterval(function(){
     if(window.__gameReady){clearInterval(window.__bootTimer);return}
     pct=Math.min(92,pct+Math.random()*13);
@@ -353,7 +457,7 @@ window.addEventListener("orientationchange",function(){setTimeout(window.__fitSt
 setTimeout(function(){
 if(typeof THREE==="undefined"){
   var bs=document.getElementById("bootStatus");
-  if(bs)bs.textContent="Game engine load nahi hua — internet check karke page dobara kholo.";
+  if(bs)bs.textContent="The game engine could not load — check your connection and reload the page.";
   return;
 }
 var $=function(id){return document.getElementById(id)};
@@ -365,20 +469,34 @@ function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function dist2(ax,az,bx,bz){var dx=ax-bx,dz=az-bz;return dx*dx+dz*dz}
 function fmt(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
 /* lon/lat -> world. North = -Z */
-var SCALE=48, LON0=82.5, LAT0=21.5;
+var SCALE=72, LON0=82.5, LAT0=21.5;
 function W(lon,lat){return {x:(lon-LON0)*SCALE, z:-(lat-LAT0)*SCALE}}
 /* India outline [lon,lat] */
 var OUTLINE=[[74.0,37.1],[75.8,36.2],[77.6,35.5],[78.9,34.6],[79.7,32.6],[80.3,30.8],[81.9,29.6],[84.9,27.4],[88.0,27.9],[89.6,27.9],[92.0,27.2],[94.6,29.3],[97.4,28.3],[96.2,27.2],[95.0,26.0],[94.6,23.9],[92.3,23.7],[92.3,21.9],[91.4,23.9],[90.0,25.9],[88.3,26.6],[88.4,24.6],[88.9,22.2],[89.0,21.7],[87.0,21.6],[86.4,20.2],[84.9,18.3],[82.3,16.6],[80.3,15.9],[80.3,13.4],[79.9,10.3],[78.2,9.2],[77.5,8.1],[76.3,9.9],[75.0,11.3],[74.8,13.3],[73.6,15.9],[72.9,18.9],[72.6,20.7],[70.2,20.7],[69.0,22.3],[68.2,23.7],[68.9,24.7],[69.6,27.0],[70.1,29.6],[72.7,30.9],[74.0,32.5],[73.9,34.0],[74.6,34.6],[74.0,37.1]];
-function inIndia(x,z){
-  var lon=x/SCALE+LON0, lat=LAT0-z/SCALE, inside=false;
+function pointInOutline(lon,lat){
+  var inside=false;
   for(var i=0,j=OUTLINE.length-1;i<OUTLINE.length;j=i++){
     var xi=OUTLINE[i][0],yi=OUTLINE[i][1],xj=OUTLINE[j][0],yj=OUTLINE[j][1];
     if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside;
   }
-  if(inside)return true;
+  return inside;
+}
+function inIndia(x,z){
+  var lon=x/SCALE+LON0, lat=LAT0-z/SCALE;
+  if(pointInOutline(lon,lat))return true;
   /* island capitals */
   var pb=W(92.73,11.62),kv=W(72.64,10.57);
-  return dist2(x,z,pb.x,pb.z)<900||dist2(x,z,kv.x,kv.z)<700;
+  return dist2(x,z,pb.x,pb.z)<2600||dist2(x,z,kv.x,kv.z)<2000;
+}
+/* Playable area = India plus a wide coastal / border ring (drawn as
+   beach and open ground), so driving never stops dead at the map edge. */
+function playableArea(x,z){
+  if(inIndia(x,z))return true;
+  var lon=x/SCALE+LON0, lat=LAT0-z/SCALE;
+  var slon=LON0+(lon-LON0)/1.075, slat=LAT0+(lat-LAT0)/1.075;
+  if(pointInOutline(slon,slat))return true;
+  var pb=W(92.73,11.62),kv=W(72.64,10.57);
+  return dist2(x,z,pb.x,pb.z)<15000||dist2(x,z,kv.x,kv.z)<12000;
 }
 /* [name, state, lon, lat, tier 3=mega/capital 2=popular 1=town, isCapital] */
 var CITIES=[
@@ -457,14 +575,14 @@ CITIES.forEach(function(c){var p=W(c[2],c[3]);c.x=p.x;c.z=p.z;c.name=c[0];c.stat
 /* Cartogram spread: push city centres apart until their built-up areas
    no longer overlap — bigger, cleaner, playable map (Bihar cluster too).
    Capitals/mega cities move least; coastal cities stay on land. */
-CITIES.forEach(function(c){c.radius=c.tier===3?46:c.tier===2?34:22});
+CITIES.forEach(function(c){c.radius=c.tier===3?76:c.tier===2?56:c.tier===1?38:38});
 (function spreadCities(){
   for(var iter=0;iter<300;iter++){
     var moved=0;
     for(var i=0;i<CITIES.length;i++)for(var j=i+1;j<CITIES.length;j++){
       var a=CITIES[i],b=CITIES[j];
       var dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
-      var min=(a.radius+b.radius)*0.84;
+      var min=(a.radius+b.radius)*0.9;
       if(d>=min)continue;
       if(d<0.01){dx=Math.cos(i*2.4+j);dz=Math.sin(i*2.4+j);d=1}
       var push=(min-d)*0.32,ux=dx/d,uz=dz/d;
@@ -484,7 +602,7 @@ function nearestCity(x,z){var best=null,bd=1e18;for(var i=0;i<CITIES.length;i++)
    (and FPS monitoring keeps adjusting) so gameplay stays smooth. */
 var __isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<820);
 var __cores=navigator.hardwareConcurrency||4,__mem=navigator.deviceMemory||4;
-var QUALITY={mode:"Auto",tier:2,cap:2,fogFar:920};
+var QUALITY={mode:"Auto",tier:2,cap:2,fogFar:1180};
 if(__isMobile&&(__cores<=4||__mem<=3))QUALITY.tier=1;
 if(__isMobile&&__cores<=2)QUALITY.tier=0;
 var __softwareGL=false;
@@ -514,8 +632,8 @@ $("game").appendChild(renderer.domElement);
 var MAX_ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87bfe8);
-scene.fog=new THREE.Fog(0xa8cdea,210,QUALITY.fogFar);
-var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.4,3200);
+scene.fog=new THREE.Fog(0xa8cdea,270,QUALITY.fogFar);
+var camera=new THREE.PerspectiveCamera(58,__stageSize.w/__stageSize.h,0.4,4600);
 /* soft sky reflections on paint / glass / water (cheap gradient cubemap) */
 (function(){
   if(QUALITY.tier===0)return; /* reflections off on low tier: big saving */
@@ -545,7 +663,7 @@ var playerLight=new THREE.PointLight(0xffd9a0,0,17,1.7);scene.add(playerLight);
 var headBeam=new THREE.SpotLight(0xffe9b8,0,86,0.52,0.5,1.35);scene.add(headBeam);scene.add(headBeam.target);
 /* gradient sky dome + sun/moon glow + stars + drifting clouds */
 var skyUniforms={top:{value:new THREE.Color(0x3f8fd2)},mid:{value:new THREE.Color(0x9fd0f2)},bot:{value:new THREE.Color(0xe8f3fb)}};
-var skyDome=new THREE.Mesh(new THREE.SphereGeometry(2600,28,14),new THREE.ShaderMaterial({
+var skyDome=new THREE.Mesh(new THREE.SphereGeometry(3600,28,14),new THREE.ShaderMaterial({
   uniforms:skyUniforms,side:THREE.BackSide,depthWrite:false,fog:false,
   vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
   fragmentShader:"uniform vec3 top;uniform vec3 mid;uniform vec3 bot;varying vec3 vP;"+
@@ -566,7 +684,7 @@ var moonGlow=glowSprite("rgba(240,246,255,1)","rgba(170,195,235,0.4)");moonGlow.
 var starMat=new THREE.PointsMaterial({color:0xeaf2ff,size:1.7,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false,fog:false});
 (function(){
   var n=950,pos=new Float32Array(n*3);
-  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,e=Math.asin(Math.random()*0.96+0.03),r=2450;
+  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,e=Math.asin(Math.random()*0.96+0.03),r=3400;
     pos[i*3]=Math.cos(a)*Math.cos(e)*r;pos[i*3+1]=Math.sin(e)*r;pos[i*3+2]=Math.sin(a)*Math.cos(e)*r}
   var geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
   window.__stars=new THREE.Points(geo,starMat);scene.add(window.__stars);
@@ -584,7 +702,7 @@ var clouds=[];
   for(var c=0;c<cloudCount;c++){
     var m=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0.5+Math.random()*0.35,depthWrite:false,fog:false});
     var sp=new THREE.Sprite(m);
-    var ang=Math.random()*Math.PI*2,rad=260+Math.random()*1250;
+    var ang=Math.random()*Math.PI*2,rad=300+Math.random()*1650;
     sp.position.set(patna0.x+Math.cos(ang)*rad,150+Math.random()*110,patna0.z+Math.sin(ang)*rad);
     var w=230+Math.random()*300;sp.scale.set(w,w*0.34,1);
     sp.userData.speed=1.6+Math.random()*2.6;
@@ -601,8 +719,8 @@ function applyQuality(tier,quiet){
   var mapSize=QUALITY.tier===2?2048:1024;
   if(sun.shadow.mapSize.x!==mapSize){sun.shadow.mapSize.set(mapSize,mapSize);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-  QUALITY.fogFar=QUALITY.tier===2?920:QUALITY.tier===1?760:560;
-  if(typeof G!=="undefined"&&G.weather===0){scene.fog.near=QUALITY.tier===0?150:210;scene.fog.far=QUALITY.fogFar}
+  QUALITY.fogFar=QUALITY.tier===2?1180:QUALITY.tier===1?940:700;
+  if(typeof G!=="undefined"&&G.weather===0){scene.fog.near=QUALITY.tier===0?180:270;scene.fog.far=QUALITY.fogFar}
   clouds.forEach(function(c,i){c.visible=QUALITY.tier===2?true:QUALITY.tier===1?i%2===0:i%4===0});
   var lbl="✨ Graphics: "+QUALITY.mode+(QUALITY.mode==="Auto"?" ("+["Smooth","Balanced","High"][QUALITY.tier]+")":"");
   ["menuGfx","setGfx"].forEach(function(id){var el=$(id);if(el)el.textContent=lbl});
@@ -673,7 +791,7 @@ function collide(pos,rad){
   var oceanTex=new THREE.CanvasTexture(ocv);oceanTex.wrapS=oceanTex.wrapT=THREE.RepeatWrapping;oceanTex.repeat.set(70,70);
   if(THREE.SRGBColorSpace)oceanTex.colorSpace=THREE.SRGBColorSpace;oceanTex.anisotropy=MAX_ANISO;
   window.__oceanTex=oceanTex;
-  var ocean=new THREE.Mesh(new THREE.PlaneGeometry(5600,5600),new THREE.MeshStandardMaterial({map:oceanTex,color:0x9fd0ee,roughness:0.16,metalness:0.08}));
+  var ocean=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000),new THREE.MeshStandardMaterial({map:oceanTex,color:0x9fd0ee,roughness:0.16,metalness:0.08}));
   ocean.rotation.x=-Math.PI/2;ocean.position.y=-0.55;scene.add(ocean);
   /* painted terrain texture */
   var cv=document.createElement("canvas");cv.width=cv.height=2048;var g=cv.getContext("2d");
@@ -707,8 +825,16 @@ function collide(pos,rad){
   geo.setAttribute("uv",new THREE.BufferAttribute(uv,2));
   var land=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,roughness:0.95}));
   land.rotation.x=-Math.PI/2;land.position.y=0;land.receiveShadow=true;scene.add(land);
+  /* coastal ring: sandy beach / open border ground you can drive on */
+  var beachShape=new THREE.Shape();
+  OUTLINE.forEach(function(p,i){
+    var lon=LON0+(p[0]-LON0)*1.075,lat=LAT0+(p[1]-LAT0)*1.075,w2=W(lon,lat);
+    if(i===0)beachShape.moveTo(w2.x,-w2.z);else beachShape.lineTo(w2.x,-w2.z)});
+  var beach=new THREE.Mesh(new THREE.ShapeGeometry(beachShape,4),
+    new THREE.MeshStandardMaterial({color:0xd9c48f,roughness:1}));
+  beach.rotation.x=-Math.PI/2;beach.position.y=-0.09;beach.receiveShadow=true;scene.add(beach);
   /* island discs */
-  [[92.73,11.62,30],[72.64,10.57,26]].forEach(function(s){var p=W(s[0],s[1]);var d=cyl(s[2],s[2]+4,1.2,0xdcc98e,28);d.position.set(p.x,0,p.z);scene.add(d)});
+  [[92.73,11.62,46],[72.64,10.57,40]].forEach(function(s){var p=W(s[0],s[1]);var d=cyl(s[2],s[2]+4,1.2,0xdcc98e,28);d.position.set(p.x,0,p.z);scene.add(d)});
   /* Himalaya peaks */
   var peakMat=mat(0xe8eef4,0.9),rockMat=mat(0x8a8d94,0.95);
   for(var k=0;k<70;k++){
@@ -791,7 +917,7 @@ function windowTexture(){
   /* Spacious cities: wide roads, houses far apart in proper blocks.
      NOTE: every flat quad is wound so its normal points UP (+Y) —
      downward-wound road triangles are invisible from above. */
-  var counts={3:30,2:18,1:9};
+  var counts={3:46,2:30,1:16};
   var total=0;CITIES.forEach(function(c){total+=counts[c.tier]});
   var bGeo=new THREE.BoxGeometry(1,1,1);
   var facade=windowTexture();
@@ -810,7 +936,14 @@ function windowTexture(){
   var signInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xffffff,0.55),total);
   var plinthInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0x5c5348,0.95),total);
   plinthInst.receiveShadow=true;
-  var tankN=0,acN=0,pyrN=0;
+  var hedgeInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0x2f6b2e,0.95),total);
+  hedgeInst.castShadow=true;hedgeInst.receiveShadow=true;
+  var porchInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xb9ac96,0.9),total);
+  porchInst.receiveShadow=true;
+  var chimneyInst=new THREE.InstancedMesh(new THREE.BoxGeometry(0.55,1.5,0.55),mat(0x8a4a3a,0.9),total);
+  chimneyInst.castShadow=true;
+  var gateInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0x3c444e,0.55,0.55),total);
+  var tankN=0,acN=0,pyrN=0,chimN=0;
   var dummy=new THREE.Object3D(),col=new THREE.Color(),idx=0;
   var palette=[0xf5eedd,0xf2d492,0xe8a2a2,0xa8c8e0,0xf2b879,0xb5d3a8,0xe8dcc8,0xd9b8d9,0x9fd0c9,0xf7f0e0,0xecc9a3,0xc4d6e8];
   var shopCols=[0xc0392b,0x1e7a46,0x2456a8,0xe8762c,0x7a2e6e,0x0e7a7a,0xd9a441];
@@ -829,15 +962,15 @@ function windowTexture(){
   window.__roadClear=roadClear;
   CITIES.forEach(function(c){
     var n=counts[c.tier];
-    var radius=c.tier===3?46:c.tier===2?34:22;
+    var radius=c.tier===3?76:c.tier===2?56:38;
     c.radius=radius;
-    c.roadOffs=c.tier===3?[-30,0,30]:c.tier===2?[-22,0,22]:[-15,0,15];
-    c.mainW=c.tier===3?11:c.tier===2?10:8.5;
-    c.secW=c.tier===3?8:c.tier===2?7:6;
-    c.roadExt=radius+9;
+    c.roadOffs=c.tier===3?[-50,0,50]:c.tier===2?[-37,0,37]:[-25,0,25];
+    c.mainW=c.tier===3?13.5:c.tier===2?12:10.5;
+    c.secW=c.tier===3?10:c.tier===2?9:7.5;
+    c.roadExt=radius+16;
     var ext=c.roadExt;
     /* city ground: warm dusty pavement, clearly different from green grass */
-    var discR=radius+11;
+    var discR=radius+18;
     for(var di=0;di<26;di++){var da1=di/26*Math.PI*2,da2=(di+1)/26*Math.PI*2;
       discVerts.push(c.x,0.05,c.z, c.x+Math.cos(da2)*discR,0.05,c.z+Math.sin(da2)*discR, c.x+Math.cos(da1)*discR,0.05,c.z+Math.sin(da1)*discR)}
     /* ---- road grid: footpath, dark asphalt, white edges, yellow centre dashes ---- */
@@ -876,17 +1009,17 @@ function windowTexture(){
     /* ---- houses/buildings: full size, spaced far apart, facing a road ---- */
     var placedPts=[],placed=0,guard=0;
     while(placed<n&&guard++<n*60){
-      var a=rand(0,Math.PI*2),rr=9+Math.sqrt(Math.random())*(radius-11);
+      var a=rand(0,Math.PI*2),rr=13+Math.sqrt(Math.random())*(radius-15);
       var bx=c.x+Math.cos(a)*rr,bz=c.z+Math.sin(a)*rr;
-      var bw=c.tier===1?rand(5.6,8.2):rand(5.4,8.6),bd=rand(5.4,8.4);
-      if(!roadClear(c,bx-c.x,bz-c.z,Math.max(bw,bd)/2+2.4))continue;
+      var bw=c.tier===1?rand(6.2,9.4):rand(6,10),bd=rand(6,9.6);
+      if(!roadClear(c,bx-c.x,bz-c.z,Math.max(bw,bd)/2+3.2))continue;
       var tooClose=false;
       for(var pi=0;pi<placedPts.length;pi++){
         var pp=placedPts[pi];
-        if(dist2(bx,bz,pp[0],pp[1])<Math.pow((Math.max(bw,bd)+pp[2])/2+5.5,2)){tooClose=true;break}
+        if(dist2(bx,bz,pp[0],pp[1])<Math.pow((Math.max(bw,bd)+pp[2])/2+8,2)){tooClose=true;break}
       }
       if(tooClose)continue;
-      var bh=c.tier===3?rand(9,25)*(1.12-rr/(radius*1.9)):c.tier===2?rand(5.5,13):rand(4.2,7.6);
+      var bh=c.tier===3?rand(10,31)*(1.14-rr/(radius*1.9)):c.tier===2?rand(6,16):rand(4.6,9.2);
       if(c.state==="Bihar")bh*=0.85;
       bh=Math.max(3.8,bh);
       /* face the nearest road */
@@ -926,6 +1059,20 @@ function windowTexture(){
       dummy.scale.set(bw*0.9,0.85,0.22);dummy.rotation.set(0,rot,0);dummy.updateMatrix();
       signInst.setMatrixAt(idx,dummy.matrix);
       col.setHex(pick(shopCols));signInst.setColorAt(idx,col);
+      /* front garden hedge, porch step and gate — proper houses, not boxes */
+      dummy.position.set(bx+fx*(frontD+3.1),0.5,bz+fz*(frontD+3.1));
+      dummy.scale.set(bw*0.92,1,0.75);dummy.rotation.set(0,rot,0);dummy.updateMatrix();
+      hedgeInst.setMatrixAt(idx,dummy.matrix);
+      col.setHSL(0.31+rand(-0.03,0.03),0.5,rand(0.2,0.3));hedgeInst.setColorAt(idx,col);
+      dummy.position.set(bx+fx*(frontD+1.15),0.32,bz+fz*(frontD+1.15));
+      dummy.scale.set(bw*0.52,0.34,2.3);dummy.updateMatrix();
+      porchInst.setMatrixAt(idx,dummy.matrix);
+      dummy.position.set(bx+fx*(frontD+3.1)-fz*bw*0.3,0.85,bz+fz*(frontD+3.1)+fx*bw*0.3);
+      dummy.scale.set(0.34,1.7,0.34);dummy.updateMatrix();
+      gateInst.setMatrixAt(idx,dummy.matrix);
+      if(bh<8.6){dummy.position.set(bx+rand(-bw/4,bw/4),bh+2.5,bz+rand(-bd/4,bd/4));
+        dummy.scale.set(1,1,1);dummy.rotation.set(0,rot,0);dummy.updateMatrix();
+        chimneyInst.setMatrixAt(chimN++,dummy.matrix)}
       if(bh>=8.6&&Math.random()<0.6){dummy.position.set(bx+rand(-bw/4,bw/4),bh+1.5,bz+rand(-bd/4,bd/4));
         dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);dummy.updateMatrix();tankInst.setMatrixAt(tankN++,dummy.matrix)}
       if(Math.random()<0.45){dummy.position.set(bx+rand(-bw/3,bw/3),bh+1.3,bz+rand(-bd/3,bd/3));
@@ -936,12 +1083,14 @@ function windowTexture(){
     }
     var isBihar=c.state==="Bihar";
     var sp=textSprite((c.cap?"★ ":"")+c.name,c.state,isBihar?"#ff9933":(c.cap?"#ffd23f":"#9fd8ff"),c.tier===3?1.35:c.tier===2?1.05:0.8);
-    sp.position.set(c.x,(c.tier===3?40:30),c.z);sp.userData.city=c;sp.userData.wx=c.x;sp.userData.wz=c.z;scene.add(sp);cityLabels.push(sp);
+    sp.position.set(c.x,(c.tier===3?54:c.tier===2?42:32),c.z);sp.userData.city=c;sp.userData.wx=c.x;sp.userData.wz=c.z;scene.add(sp);cityLabels.push(sp);
   });
   inst.count=idx;roofInst.count=idx;awnInst.count=idx;signInst.count=idx;plinthInst.count=idx;
+  hedgeInst.count=idx;porchInst.count=idx;gateInst.count=idx;chimneyInst.count=chimN;
   pyrInst.count=pyrN;tankInst.count=tankN;acInst.count=acN;
   scene.add(inst);scene.add(roofInst);scene.add(pyrInst);scene.add(tankInst);scene.add(acInst);
   scene.add(awnInst);scene.add(signInst);scene.add(plinthInst);
+  scene.add(hedgeInst);scene.add(porchInst);scene.add(gateInst);scene.add(chimneyInst);
   /* textured ground layers (world-space UVs), all double-sided for safety */
   function groundTexture(base,speck,lines){
     var cv=document.createElement("canvas");cv.width=cv.height=256;var g=cv.getContext("2d");
@@ -956,8 +1105,8 @@ function windowTexture(){
     var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;
     if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAX_ANISO;return t;
   }
-  var discTex=groundTexture("#a38a63","232,218,188",false);
-  var walkTex=groundTexture("#cfc7b4","255,252,240",true);
+  var discTex=groundTexture("#7c9a55","222,238,176",false);
+  var walkTex=groundTexture("#d8d2c2","255,252,240",true);
   var asphaltTex=groundTexture("#22252b","205,214,224",false);
   /* extra realism painted into the asphalt: patches, tar seams, worn centre */
   (function(){
@@ -1002,11 +1151,11 @@ function windowTexture(){
   }
   CITIES.forEach(function(c){
     var sorted=CITIES.slice().sort(function(p,q){return dist2(c.x,c.z,p.x,p.z)-dist2(c.x,c.z,q.x,q.z)});
-    for(var i=1;i<=2;i++){var o=sorted[i];if(!o)continue;var key=[c.name,o.name].sort().join("|");if(seen[key])continue;seen[key]=1;
-      var d=Math.hypot(c.x-o.x,c.z-o.z);if(d>620)continue;
+    for(var i=1;i<=3;i++){var o=sorted[i];if(!o)continue;var key=[c.name,o.name].sort().join("|");if(seen[key])continue;seen[key]=1;
+      var d=Math.hypot(c.x-o.x,c.z-o.z);if(d>1250)continue;
       window.__highways.push([c,o]);
-      var w=(c.tier===3||o.tier===3)?11:9;
-      roadQuad(c,o,w+4.4,0.07,hwShoulder);
+      var w=(c.tier===3||o.tier===3)?13.5:11;
+      roadQuad(c,o,w+7.5,0.07,hwShoulder);
       roadQuad(c,o,w,0.13,hwAsphalt);
       roadQuad(c,o,0.34,0.18,hwEdge,w/2-0.45);
       roadQuad(c,o,0.34,0.18,hwEdge,-(w/2-0.45));
@@ -1015,14 +1164,72 @@ function windowTexture(){
         roadQuad({x:lerp(c.x,o.x,t0),z:lerp(c.z,o.z,t0)},{x:lerp(c.x,o.x,t1),z:lerp(c.z,o.z,t1)},0.5,0.19,hwDash)}
     }
   });
-  mergedFlat(hwShoulder,walkTex,5,0xffffff,-1);
+  mergedFlat(hwShoulder,discTex,6,0xffffff,-1);
   mergedFlat(hwAsphalt,asphaltTex,7,0xffffff,-2);
   mergedFlat(hwEdge,null,1,0xf4f6f8,-4);
   mergedFlat(hwDash,null,1,0xffc81e,-4);
   mergedFlat(edgeVerts,null,1,0xf4f6f8,-4);
   mergedFlat(dashVerts,null,1,0xffc81e,-4);
+  /* highway surroundings: avenue trees, reflector posts and lamps so the
+     road sits in a landscape — grass verge, trees, fields, not bare tarmac */
+  (function highwaySurroundings(){
+    var treePts=[],postPts=[],lampPts2=[];
+    window.__highways.forEach(function(hw,hi){
+      var a=hw[0],b=hw[1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+      if(len<40)return;
+      var ux=dx/len,uz=dz/len,nx=-uz,nz=ux,w=(a.tier===3||b.tier===3)?13.5:11;
+      for(var d=26;d<len-20;d+=24){
+        var px=a.x+ux*d,pz=a.z+uz*d;
+        var nc=nearestCity(px,pz);
+        if(nc.dist<nc.city.radius+16)continue; /* inside a city grid */
+        var side=((d/24+hi)%2===0)?1:-1;
+        var off=w/2+6.5+((d*7+hi*13)%5);
+        treePts.push([px+nx*off*side,pz+nz*off*side]);
+        if(d%48<24)treePts.push([px-nx*(off+3.5)*side,pz-nz*(off+3.5)*side]);
+        postPts.push([px+nx*(w/2+2.1),pz+nz*(w/2+2.1)]);
+        postPts.push([px-nx*(w/2+2.1),pz-nz*(w/2+2.1)]);
+        if(d%72<24)lampPts2.push([px+nx*(w/2+2.6)*side,pz+nz*(w/2+2.6)*side,-nx*side,-nz*side]);
+      }
+    });
+    var dummy=new THREE.Object3D(),col=new THREE.Color();
+    var trunkI2=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.24,0.38,2.8,6),mat(0x6b4a2f,0.95),Math.max(1,treePts.length));
+    var leafI2=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.2,QUALITY.tier>0?1:0),mat(0x3e7d34,0.9),Math.max(1,treePts.length));
+    var leafI3=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.45,QUALITY.tier>0?1:0),mat(0x57a047,0.9),Math.max(1,treePts.length));
+    trunkI2.castShadow=true;leafI2.castShadow=true;leafI3.castShadow=true;
+    treePts.forEach(function(pt,i){
+      var sc=0.95+((i*37)%10)/11;
+      dummy.position.set(pt[0],1.4*sc,pt[1]);dummy.scale.set(sc,sc,sc);dummy.rotation.set(0,i*1.7,0);
+      dummy.updateMatrix();trunkI2.setMatrixAt(i,dummy.matrix);
+      dummy.position.y=(2.8+1.7)*sc;dummy.updateMatrix();leafI2.setMatrixAt(i,dummy.matrix);
+      col.setHSL(0.3+((i*13)%7-3)*0.008,0.52,0.26+((i*29)%10)*0.014);leafI2.setColorAt(i,col);
+      dummy.position.set(pt[0]+0.6*sc,(2.8+2.7)*sc,pt[1]-0.4*sc);dummy.scale.set(sc,sc*0.82,sc);
+      dummy.updateMatrix();leafI3.setMatrixAt(i,dummy.matrix);
+      col.setHSL(0.29,0.55,0.36+((i*17)%10)*0.013);leafI3.setColorAt(i,col);
+    });
+    trunkI2.count=leafI2.count=leafI3.count=treePts.length;
+    scene.add(trunkI2);scene.add(leafI2);scene.add(leafI3);
+    var postI=new THREE.InstancedMesh(new THREE.BoxGeometry(0.22,1.05,0.22),mat(0xf2f2f2,0.6),Math.max(1,postPts.length));
+    var reflI=new THREE.InstancedMesh(new THREE.BoxGeometry(0.26,0.2,0.26),
+      new THREE.MeshStandardMaterial({color:0xff3b30,emissive:0xcc1100,emissiveIntensity:0.8}),Math.max(1,postPts.length));
+    postPts.forEach(function(pt,i){
+      dummy.position.set(pt[0],0.52,pt[1]);dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
+      dummy.updateMatrix();postI.setMatrixAt(i,dummy.matrix);
+      dummy.position.y=0.95;dummy.updateMatrix();reflI.setMatrixAt(i,dummy.matrix);
+    });
+    postI.count=reflI.count=postPts.length;scene.add(postI);scene.add(reflI);
+    var poleI2=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1,0.15,7.4,5),mat(0x3c444e,0.55,0.6),Math.max(1,lampPts2.length));
+    var bulbI2=new THREE.InstancedMesh(new THREE.SphereGeometry(0.42,8,6),
+      new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:0.25}),Math.max(1,lampPts2.length));
+    window.__bulbMat2=bulbI2.material;
+    lampPts2.forEach(function(pt,i){
+      dummy.position.set(pt[0],3.7,pt[1]);dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
+      dummy.updateMatrix();poleI2.setMatrixAt(i,dummy.matrix);
+      dummy.position.set(pt[0]+pt[2]*1.5,7.3,pt[1]+pt[3]*1.5);dummy.updateMatrix();bulbI2.setMatrixAt(i,dummy.matrix);
+    });
+    poleI2.count=bulbI2.count=lampPts2.length;scene.add(poleI2);scene.add(bulbI2);
+  })();
   /* trees in the countryside (instanced) */
-  var treeN=950;
+  var treeN=1500;
   var trunkI=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22,0.34,2.4,6),mat(0x6b4a2f,0.95),treeN);
   var leafDetail=QUALITY.tier>0?1:0;
   var leafI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.9,leafDetail),mat(0x3e7d34,0.9),treeN);
@@ -1044,18 +1251,20 @@ function windowTexture(){
   }
   trunkI.count=leafI.count=leaf2I.count=ti;scene.add(trunkI);scene.add(leafI);scene.add(leaf2I);
   /* bushes/planters in city blocks — never on a road */
-  var bushN=QUALITY.tier>0?520:240,bushI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.72,leafDetail),mat(0x3c7a36,0.95),bushN);
+  var bushN=QUALITY.tier>0?950:420,bushI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.72,leafDetail),mat(0x3c7a36,0.95),bushN);
   bushI.castShadow=true;
   var bi=0,bGuard=0;
   while(bi<bushN&&bGuard++<bushN*10){
-    var bc=pick(CITIES),ba=rand(0,Math.PI*2),br=rand(10,bc.radius+6);
+    var bc=pick(CITIES),ba=rand(0,Math.PI*2),br=rand(12,bc.radius+8);
     var bx2=bc.x+Math.cos(ba)*br,bz2=bc.z+Math.sin(ba)*br;
     if(!roadClear(bc,bx2-bc.x,bz2-bc.z,1.6))continue;
     var bs=rand(0.8,1.9);
     d2.position.set(bx2,0.5*bs,bz2);
     d2.scale.set(bs,bs*0.78,bs);d2.rotation.set(0,rand(0,3),0);d2.updateMatrix();
     bushI.setMatrixAt(bi,d2.matrix);
-    c2.setHSL(0.3+rand(-0.05,0.05),0.52,rand(0.24,0.4));bushI.setColorAt(bi,c2);
+    if(Math.random()<0.14)c2.setHSL(pick([0.95,0.13,0.75]),0.72,0.55); /* flower beds */
+    else c2.setHSL(0.3+rand(-0.05,0.05),0.52,rand(0.24,0.4));
+    bushI.setColorAt(bi,c2);
     bi++;
   }
   bushI.count=bi;scene.add(bushI);
@@ -1080,6 +1289,15 @@ function windowTexture(){
     d.position.set(p[0]+p[2]*0.8,6.55,p[1]+p[3]*0.8);d.rotation.set(0,Math.atan2(p[2],p[3]),0);d.updateMatrix();armI.setMatrixAt(i,d.matrix);
     d.position.set(p[0]+p[2]*1.55,6.45,p[1]+p[3]*1.55);d.rotation.set(0,0,0);d.updateMatrix();bulbI.setMatrixAt(i,d.matrix)});
   scene.add(poleI);scene.add(armI);scene.add(bulbI);
+  var benchPts=lampPts.filter(function(_,i){return i%2===0});
+  var benchI=new THREE.InstancedMesh(new THREE.BoxGeometry(2.1,0.16,0.62),mat(0x7a5230,0.85),Math.max(1,benchPts.length));
+  var benchLegI=new THREE.InstancedMesh(new THREE.BoxGeometry(1.9,0.42,0.5),mat(0x3c444e,0.6,0.5),Math.max(1,benchPts.length));
+  benchI.castShadow=true;
+  benchPts.forEach(function(pt,i){var d=new THREE.Object3D();
+    var bx=pt[0]-pt[2]*1.15,bz=pt[1]-pt[3]*1.15,ry=Math.atan2(pt[2],pt[3]);
+    d.position.set(bx,0.58,bz);d.rotation.set(0,ry,0);d.updateMatrix();benchI.setMatrixAt(i,d.matrix);
+    d.position.y=0.24;d.updateMatrix();benchLegI.setMatrixAt(i,d.matrix)});
+  benchI.count=benchLegI.count=benchPts.length;scene.add(benchI);scene.add(benchLegI);
 })();
 /* ============ LANDMARKS ============ */
 var flags=[];var staticGroups=[];
@@ -1586,10 +1804,12 @@ function animateHuman(h,speed,dt,aiming,driving,reloadP){
       cur.userData.slide.position.z=0.03-rack*0.07;
     }
   }else if(aiming){
-    h.headG.rotation.x=0;if(h.gun)h.gun.rotation.x=Math.PI/2-0.1;
-    h.armR.sh.rotation.x=-1.5;h.armR.el.rotation.x=-0.06;
-    h.armL.sh.rotation.x=-1.32;h.armL.sh.rotation.z=0.5;h.armL.el.rotation.x=-0.5;
-    h.torso.rotation.y=-0.32;
+    /* Aim stays level and straight ahead: torso upright, both arms raised
+       to horizontal, gun barrel exactly horizontal (never pointing down). */
+    h.headG.rotation.x=0;h.torso.rotation.x=0;h.torso.rotation.y=-0.18;
+    if(h.gun)h.gun.rotation.x=Math.PI/2;
+    h.armR.sh.rotation.x=-Math.PI/2;h.armR.sh.rotation.z=0.04;h.armR.el.rotation.x=0;
+    h.armL.sh.rotation.x=-Math.PI/2+0.1;h.armL.sh.rotation.z=0.42;h.armL.el.rotation.x=-0.34;
   }else{
     h.headG.rotation.x=0;if(h.gun)h.gun.rotation.x=Math.PI/2-0.1;
     h.armL.sh.rotation.x=-s*0.75*sw;h.armR.sh.rotation.x=s*0.75*sw;
@@ -1600,15 +1820,15 @@ function animateHuman(h,speed,dt,aiming,driving,reloadP){
 }
 /* ============ INDIAN VEHICLES ============ */
 var VEH_TYPES={
- scorpio:{name:"Scorpio-style SUV",top:44,accel:26,len:4.7,wid:1.95,h:1.95,price:0},
- fortuner:{name:"Fortuner-style SUV",top:50,accel:29,len:4.85,wid:1.95,h:1.9},
- hatch:{name:"City Hatchback",top:38,accel:24,len:3.9,wid:1.75,h:1.52},
- sedan:{name:"Family Sedan",top:46,accel:27,len:4.6,wid:1.82,h:1.46},
- bus:{name:"State Bus",top:32,accel:15,len:10.5,wid:2.55,h:3.1},
- truck:{name:"Cargo Truck",top:34,accel:14,len:8.6,wid:2.5,h:3.2},
- auto:{name:"Auto Rickshaw",top:26,accel:20,len:2.7,wid:1.45,h:1.85},
- bike:{name:"Sports Bike",top:56,accel:36,len:2.15,wid:0.72,h:1.15},
- police:{name:"Police SUV",top:52,accel:32,len:4.8,wid:1.95,h:1.95}
+ scorpio:{name:"Scorpio-style SUV",top:58,accel:30,len:4.7,wid:1.95,h:1.95,price:0},
+ fortuner:{name:"Fortuner-style SUV",top:64,accel:33,len:4.85,wid:1.95,h:1.9},
+ hatch:{name:"City Hatchback",top:49,accel:28,len:3.9,wid:1.75,h:1.52},
+ sedan:{name:"Family Sedan",top:60,accel:31,len:4.6,wid:1.82,h:1.46},
+ bus:{name:"State Bus",top:43,accel:18,len:10.5,wid:2.55,h:3.1},
+ truck:{name:"Cargo Truck",top:45,accel:17,len:8.6,wid:2.5,h:3.2},
+ auto:{name:"Auto Rickshaw",top:33,accel:23,len:2.7,wid:1.45,h:1.85},
+ bike:{name:"Sports Bike",top:72,accel:40,len:2.15,wid:0.72,h:1.15},
+ police:{name:"Police SUV",top:66,accel:36,len:4.8,wid:1.95,h:1.95}
 };
 var VEH_COLORS=[0xc0392b,0x2456a8,0xf2f2f2,0x1c1f24,0x8a929c,0xe8762c,0x1e7a46,0x7a2e6e,0xd9a441,0x3a9ad9];
 var glassMat=QUALITY.tier>0?
@@ -1678,7 +1898,7 @@ function buildVehicle(type,color){
     var cab=box(2.4,1.9,2.2,paint);cab.position.set(0,1.55,3.1);root.add(cab);
     var cabGlass=box(2.2,0.85,0.1,glassMat);cabGlass.position.set(0,2.05,4.22);root.add(cabGlass);
     var cargo=box(2.5,2.6,5.9,mat(0xe8762c,0.65));cargo.position.set(0,2.0,-1.2);root.add(cargo);
-    var cargoSign=signBoard("HORN OK PLEASE",2.3,0.7,"#7a1f1f","#ffd23f");cargoSign.position.set(0,2.5,-4.18);cargoSign.rotation.y=Math.PI;root.add(cargoSign);
+    var cargoSign=signBoard("PLEASE USE HORN",2.3,0.7,"#7a1f1f","#ffd23f");cargoSign.position.set(0,2.5,-4.18);cargoSign.rotation.y=Math.PI;root.add(cargoSign);
     var art=box(2.54,0.55,5.94,mat(0x1e7a46,0.6));art.position.set(0,1.0,-1.2);root.add(art);
     headlights(0.95,4.24,0.8);
     addWheel(-1.1,0.58,3.2,0.58,0.42,true);addWheel(1.1,0.58,3.2,0.58,0.42,true);
@@ -1771,7 +1991,7 @@ var G={
   pos:new THREE.Vector3(),velY:0,onGround:true,heading:0,camYaw:0,camPitch:0.52,camMode:0,
   inVehicle:null,aiming:false,firing:false,weapon:0,reloadT:0,fireT:0,
   outfitIdx:0,skinIdx:0,timeOfDay:0.36,weather:0,sound:true,dead:false,
-  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,shake:0,nearShop:null,gyro:true,lastCamDrag:-9
+  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,shake:0,nearShop:null,gyro:true,radio:true,lastCamDrag:-9
 };
 var WEAPONS=[
  {name:"PISTOL",dmg:26,rate:0.32,mag:12,ammo:12,spread:0.012,auto:false,sound:520},
@@ -1854,7 +2074,7 @@ function spawnGangNear(cx,cz,count,label){
     if(spawned>=count||g.active)return;
     var a=rand(0,Math.PI*2),r=rand(20,38);
     g.pos.set(cx+Math.cos(a)*r,0,cz+Math.sin(a)*r);
-    if(!inIndia(g.pos.x,g.pos.z))g.pos.set(cx+22,0,cz+10);
+    if(!playableArea(g.pos.x,g.pos.z))g.pos.set(cx+22,0,cz+10);
     g.hp=100;g.active=true;g.h.root.visible=true;g.h.root.rotation.x=0;g.home=label||"";
     spawned++;
   });
@@ -1895,17 +2115,17 @@ function makeTarget(x,z,ry){
   board.position.y=2.1;grp.add(board);scene.add(grp);
   var t={grp:grp,board:board,hp:2,down:false,respawnT:0};targets.push(t);return t;
 }
-for(var tg=0;tg<6;tg++)makeTarget(patnaC.x-34+tg*5.4,patnaC.z+50,Math.PI);
+for(var tg=0;tg<6;tg++)makeTarget(patnaC.x-34+tg*5.4,patnaC.z+66,Math.PI);
 var delhiC=cityByName["New Delhi"];
-for(var tg2=0;tg2<6;tg2++)makeTarget(delhiC.x-30+tg2*5.4,delhiC.z+50,Math.PI);
+for(var tg2=0;tg2<6;tg2++)makeTarget(delhiC.x-30+tg2*5.4,delhiC.z+66,Math.PI);
 /* shops / petrol pumps / hospitals in capitals + Bihar cities */
 var shops=[];
 CITIES.forEach(function(c){
   if(!c.cap&&!(c.state==="Bihar"&&c.tier>=2))return;
-  var kinds=["SHOP • दुकान","PETROL PUMP","HOSPITAL"];
+  var kinds=["GENERAL STORE","PETROL PUMP","HOSPITAL"];
   kinds.forEach(function(kind,ki){
     var corner=[[-1,-1],[1,-1],[-1,1]][ki];
-    var bd2=c.tier===3?17.5:13;
+    var bd2=c.tier===3?27:20;
     var x=c.x+corner[0]*bd2,z=c.z+corner[1]*bd2;
     var grp=new THREE.Group();grp.position.set(x,0,z);grp.rotation.y=Math.atan2(-corner[0],-corner[1]);scene.add(grp);
     var colr=ki===0?0x2456a8:ki===1?0xe8762c:0xffffff;
@@ -2002,6 +2222,7 @@ function startMenuMusic(){
   if(musicTimer||!AC)return;
   musicTimer=setInterval(function(){
     if(!AC||AC.state!=="running"||typeof G==="undefined"||!G||!G.sound)return;
+    if(G.inVehicle&&G.radio)return; /* car radio takes over while driving */
     var vol=G.playing?0.4:1; /* menu: full music, gameplay: soft background pad */
     var chord=MUSIC_CHORDS[Math.floor(musicStep/6)%MUSIC_CHORDS.length];
     var note=chord[musicStep%3]*(musicStep%6>=3?2:1);
@@ -2009,6 +2230,92 @@ function startMenuMusic(){
     if(musicStep%6===0){beep(chord[0]/2,2.6,"sine",0.12*vol);beep(chord[1]/2,2.6,"sine",0.06*vol)}
     musicStep++;
   },430);
+}
+/* ---- Car radio: an original soft 1990s-style Hindi film instrumental,
+   composed and synthesised here (no copyrighted recording). Starts when
+   you get into a vehicle, stops when you get out. Toggle: MUSIC / B. ---- */
+var radioTimer=null,radioStep=0;
+function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
+/* original romantic melody in D major (MIDI notes, 0 = rest) */
+var RADIO_MELODY=[74,78,81,78,76,74,73,74, 71,74,78,76,74,71,69,71,
+                  67,71,74,71,69,67,66,67, 69,73,76,74,73,71,69,0,
+                  74,78,81,83,81,78,76,78, 76,74,73,71,69,71,74,0,
+                  71,74,78,76,74,73,71,69, 67,69,71,73,74,0,74,0];
+var RADIO_CHORDS=[[62,66,69],[59,62,66],[55,59,62],[57,61,64]]; /* D  Bm  G  A */
+function radioNote(freq,dur,type,vol,delay,bright){
+  if(!AC||!G.sound)return;
+  var t0=AC.currentTime+(delay||0);
+  var o=AC.createOscillator(),gn=AC.createGain(),f=AC.createBiquadFilter();
+  o.type=type||"triangle";o.frequency.setValueAtTime(freq,t0);
+  f.type="lowpass";f.frequency.value=bright||2600;
+  gn.gain.setValueAtTime(0.0001,t0);
+  gn.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t0+0.045);
+  gn.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  o.connect(f);f.connect(gn);gn.connect(masterGain||AC.destination);
+  o.start(t0);o.stop(t0+dur+0.05);
+  return o;
+}
+function radioTick(vol,delay,high){
+  if(!AC||!G.sound)return;
+  var t0=AC.currentTime+(delay||0),len=Math.floor(AC.sampleRate*0.07);
+  var buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  var src=AC.createBufferSource();src.buffer=buf;
+  var f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=high?3400:900;f.Q.value=1.1;
+  var gn=AC.createGain();gn.gain.value=vol;
+  src.connect(f);f.connect(gn);gn.connect(masterGain||AC.destination);src.start(t0);
+}
+function radioPlayStep(){
+  if(!AC||AC.state!=="running"||!G.sound||!G.radio||!G.inVehicle)return;
+  var step=radioStep%64,bar=Math.floor(step/16),beat=step%16;
+  var chord=RADIO_CHORDS[bar];
+  /* soft string pad + bass at the start of each bar */
+  if(beat===0){
+    chord.forEach(function(m){radioNote(midiHz(m),3.4,"sawtooth",0.016,0,1100);
+                              radioNote(midiHz(m)*1.003,3.4,"triangle",0.02,0,1500)});
+    radioNote(midiHz(chord[0]-12),1.6,"sine",0.075,0,700);
+  }
+  if(beat===8)radioNote(midiHz(chord[0]-12),1.4,"sine",0.06,0,700);
+  if(beat===4||beat===12)radioNote(midiHz(chord[2]-12),0.9,"sine",0.045,0,700);
+  /* gentle tabla-style pulse */
+  radioTick(beat%4===0?0.05:0.026,0,beat%2===1);
+  if(beat%4===2)radioTick(0.02,0.21,true);
+  /* lead melody with a touch of vibrato, kept low in the mix */
+  var note=RADIO_MELODY[step];
+  if(note){
+    var o=radioNote(midiHz(note),0.62,"triangle",0.062,0,3200);
+    radioNote(midiHz(note)*2,0.4,"sine",0.014,0,4200);
+    if(o&&AC.createOscillator){
+      var lfo=AC.createOscillator(),lg=AC.createGain();
+      lfo.frequency.value=5.4;lg.gain.value=0;
+      lg.gain.setValueAtTime(0,AC.currentTime);
+      lg.gain.linearRampToValueAtTime(midiHz(note)*0.006,AC.currentTime+0.28);
+      lfo.connect(lg);lg.connect(o.frequency);
+      lfo.start();lfo.stop(AC.currentTime+0.65);
+    }
+  }
+  radioStep++;
+}
+function startRadio(){
+  if(radioTimer||!AC||!G.radio||!G.inVehicle)return;
+  radioPlayStep();
+  radioTimer=setInterval(radioPlayStep,425);
+}
+function stopRadio(){
+  if(radioTimer){clearInterval(radioTimer);radioTimer=null}
+}
+function syncRadioButtons(){
+  var lbl="♪ Car Radio: "+(G.radio?"On":"Off");
+  ["menuRadio","setRadio"].forEach(function(id){var el=$(id);if(el)el.textContent=lbl});
+  var mb=$("btnMusic");
+  if(mb){mb.textContent=G.radio?"MUSIC ON":"MUSIC OFF";mb.classList.toggle("active",G.radio)}
+  var rp=$("radioPlate");
+  if(rp)rp.textContent=G.radio?"♪ RETRO RADIO • 90s INSTRUMENTAL":"♪ RADIO OFF";
+}
+function toggleRadio(){
+  G.radio=!G.radio;syncRadioButtons();
+  if(G.radio){unlockAudio(false);startRadio();toast("♪ Car radio on — soft 90s instrumental",2200)}
+  else{stopRadio();toast("♪ Car radio off",1600)}
 }
 /* occasional birdsong while playing in the day */
 setInterval(function(){
@@ -2054,7 +2361,7 @@ function toast(msg,ms){
 function addMoney(n){G.money=Math.max(0,G.money+n);updateHUD()}
 function addWanted(n){
   G.wanted=clamp(G.wanted+n,0,5);G.wantedT=0;
-  if(n>0&&G.wanted>=1)toast("★ Wanted! Police peeche pad gayi — bhago ya chhupo!",2400);
+  if(n>0&&G.wanted>=1)toast("★ Wanted! The police are after you — run or hide!",2400);
   updateHUD();
 }
 function damagePlayer(n){
@@ -2063,7 +2370,7 @@ function damagePlayer(n){
   sndHit();G.shake=Math.min(0.5,G.shake+0.22);
   var vin=$("dmgVin");vin.style.boxShadow="inset 0 0 130px rgba(255,0,0,0.55)";
   setTimeout(function(){vin.style.boxShadow="inset 0 0 120px rgba(255,0,0,0)"},180);
-  if(G.hp<=0){G.hp=0;die("WASTED","Bahut chot lagi. Hospital mein hosh aaya, ₹500 ka ilaaj laga.")}
+  if(G.hp<=0){G.hp=0;die("WASTED","You were badly hurt. You woke up in hospital; treatment cost ₹500.")}
   updateHUD();
 }
 function die(title,text){
@@ -2086,25 +2393,25 @@ function updateHUD(){
 /* ============ MISSIONS ============ */
 function cityPos(name){var c=cityByName[name];return {x:c.x,z:c.z,city:c}}
 var MISSIONS=[
- {title:"MISSION 1 • PATNA",text:"Golghar pahuncho — peela marker follow karo",type:"reach",at:function(){var c=cityByName["Patna"];return{x:c.x-16,z:c.z-6}},reward:500},
- {title:"MISSION 2 • GAADI",text:"Koi gaadi dhundho aur usme baitho (F / CAR button)",type:"enterCar",reward:500},
- {title:"MISSION 3 • DRIVE",text:"Gaadi chala kar Hajipur pahuncho (Gandhi Setu paar karo!)",type:"reachCar",at:function(){return cityPos("Hajipur")},reward:1200},
- {title:"MISSION 4 • NISHANA",text:"Patna shooting range par 4 target girao (AIM + FIRE)",type:"targets",count:4,at:function(){var c=cityByName["Patna"];return{x:c.x-20,z:c.z+44}},reward:1500},
- {title:"MISSION 5 • BIHAR ACTION",text:"Muzaffarpur mein gang se muqabla karo — 3 ko harao!",type:"gang",city:"Muzaffarpur",count:3,reward:3000},
- {title:"MISSION 6 • LAMBA SAFAR",text:"Delhi pahuncho — India Gate dekho (Map se fast-travel bhi kar sakte ho)",type:"reach",at:function(){var c=cityByName["New Delhi"];return{x:c.x+16,z:c.z+14}},reward:2500},
- {title:"MISSION 7 • TAJ MAHAL",text:"Agra jaakar Taj Mahal ke saamne pahuncho",type:"reach",at:function(){var c=cityByName["Agra"];return{x:c.x,z:c.z+8}},reward:2500},
- {title:"MISSION 8 • BIHAR ACTION",text:"Bhagalpur mein gang ka adda saaf karo — 4 ko harao!",type:"gang",city:"Bhagalpur",count:4,reward:4500},
- {title:"MISSION 9 • MUMBAI",text:"Mumbai pahuncho — Gateway of India",type:"reach",at:function(){var c=cityByName["Mumbai"];return{x:c.x-16,z:c.z+20}},reward:3500},
- {title:"MISSION 10 • POORA BHARAT",text:"Kanyakumari tak pahuncho — Bharat ka dakshin kinara!",type:"reach",at:function(){return cityPos("Kanyakumari")},reward:6000}
+ {title:"MISSION 1 • PATNA",text:"Reach the Golghar — follow the yellow marker",type:"reach",at:function(){var c=cityByName["Patna"];return{x:c.x-16,z:c.z-6}},reward:500},
+ {title:"MISSION 2 • FIND A VEHICLE",text:"Find a vehicle and get in (F / ENTER CAR button)",type:"enterCar",reward:500},
+ {title:"MISSION 3 • DRIVE",text:"Drive to Hajipur — cross the Gandhi Setu bridge!",type:"reachCar",at:function(){return cityPos("Hajipur")},reward:1200},
+ {title:"MISSION 4 • MARKSMAN",text:"Knock down 4 targets at the Patna shooting range (AIM + FIRE)",type:"targets",count:4,at:function(){var c=cityByName["Patna"];return{x:c.x-20,z:c.z+60}},reward:1500},
+ {title:"MISSION 5 • BIHAR ACTION",text:"Face the gang in Muzaffarpur — defeat 3 of them!",type:"gang",city:"Muzaffarpur",count:3,reward:3000},
+ {title:"MISSION 6 • THE LONG DRIVE",text:"Reach Delhi and see India Gate (fast travel is available on the map)",type:"reach",at:function(){var c=cityByName["New Delhi"];return{x:c.x+16,z:c.z+14}},reward:2500},
+ {title:"MISSION 7 • TAJ MAHAL",text:"Travel to Agra and stand before the Taj Mahal",type:"reach",at:function(){var c=cityByName["Agra"];return{x:c.x,z:c.z+8}},reward:2500},
+ {title:"MISSION 8 • BIHAR ACTION",text:"Clear the gang hideout in Bhagalpur — defeat 4 of them!",type:"gang",city:"Bhagalpur",count:4,reward:4500},
+ {title:"MISSION 9 • MUMBAI",text:"Reach Mumbai — the Gateway of India",type:"reach",at:function(){var c=cityByName["Mumbai"];return{x:c.x-16,z:c.z+20}},reward:3500},
+ {title:"MISSION 10 • ALL OF INDIA",text:"Reach Kanyakumari — the southern tip of India!",type:"reach",at:function(){return cityPos("Kanyakumari")},reward:6000}
 ];
 function setMission(m){
   G.mission=m;
-  if(!m){$("missionTitle").textContent="FREE ROAM";$("missionText").textContent="Poora Bharat tumhara hai — MENU se race, delivery, gang fight chuno";$("missionDist").textContent="";marker.visible=false;return}
+  if(!m){$("missionTitle").textContent="FREE ROAM";$("missionText").textContent="All of India is yours — open the MENU for races, deliveries and gang fights";$("missionDist").textContent="";marker.visible=false;return}
   $("missionTitle").textContent=m.title;$("missionText").textContent=m.text;
   m.progress=0;m.started=false;
   if(m.type==="gang"){
     var c=cityByName[m.city];m.atPos={x:c.x,z:c.z};
-    toast(m.city+" mein gang active hai — taiyaar raho!",3000);
+    toast("A gang is active in "+m.city+" — be ready!",3000);
   }else if(m.at)m.atPos=m.at();
   else m.atPos=null;
   marker.visible=!!m.atPos;
@@ -2129,7 +2436,7 @@ function checkMission(dt){
   else if(m.type==="targets"&&(m.progress||0)>=m.count)completeMission();
   else if(m.type==="gang"){
     if(!m.started&&d<85){m.started=true;spawnGangNear(m.atPos.x,m.atPos.z,m.count+2,m.city);
-      toast("💥 Gang aa gayi! AIM karke FIRE karo!",2800);addWanted(1)}
+      toast("💥 The gang is here! Tap AIM, then FIRE!",2800);addWanted(1)}
     if((m.progress||0)>=m.count)completeMission();
   }
   else if(m.type==="checkpoints"){
@@ -2148,28 +2455,28 @@ function startActivity(kind){
     var dest=pick(CITIES.filter(function(c){return c.tier>=2&&Math.hypot(c.x-G.pos.x,c.z-G.pos.z)>180&&Math.hypot(c.x-G.pos.x,c.z-G.pos.z)<520}));
     if(!dest)dest=cityByName["Agra"];
     var pts=[];for(var i=1;i<=4;i++)pts.push({x:lerp(G.pos.x,dest.x,i/4),z:lerp(G.pos.z,dest.z,i/4)});
-    setMission({title:"🏁 HIGHWAY RACE",text:"Checkpoints paar karke "+dest.name+" pahuncho!",type:"checkpoints",points:pts,reward:4000,isActivity:true});
-    toast("Race shuru! Gaadi mein baitho aur bhagao!",2600);
+    setMission({title:"🏁 HIGHWAY RACE",text:"Clear the checkpoints and reach "+dest.name+"!",type:"checkpoints",points:pts,reward:4000,isActivity:true});
+    toast("Race started! Get in a vehicle and drive!",2600);
   }else if(kind==="delivery"){
     var dest2=pick(CITIES.filter(function(c){return Math.hypot(c.x-G.pos.x,c.z-G.pos.z)>140&&Math.hypot(c.x-G.pos.x,c.z-G.pos.z)<560}));
     if(!dest2)dest2=cityByName["Gaya"];
-    setMission({title:"📦 DELIVERY JOB",text:"Parcel "+dest2.name+" pahunchao — gaadi se jaana hoga",type:"reachCar",at:function(){return{x:dest2.x,z:dest2.z}},reward:2800,isActivity:true});
+    setMission({title:"📦 DELIVERY JOB",text:"Deliver the parcel to "+dest2.name+" — you will need a vehicle",type:"reachCar",at:function(){return{x:dest2.x,z:dest2.z}},reward:2800,isActivity:true});
   }else if(kind==="gang"){
     var city=pick(BIHAR_ACTION);var c=cityByName[city];
     teleportTo(c,false);
-    setMission({title:"💥 GANG FIGHT • "+city.toUpperCase(),text:city+" mein gang ko harao — 5 ko girafo!",type:"gang",city:city,count:5,reward:5000,isActivity:true});
+    setMission({title:"💥 GANG FIGHT • "+city.toUpperCase(),text:"Defeat the gang in "+city+" — take down 5 of them!",type:"gang",city:city,count:5,reward:5000,isActivity:true});
   }else if(kind==="range"){
-    var pc=cityByName["Patna"];G.pos.set(pc.x-20,0,pc.z+38);G.heading=0;G.camYaw=0;G.camPitch=0.34;
+    var pc=cityByName["Patna"];G.pos.set(pc.x-20,0,pc.z+52);G.heading=0;G.camYaw=0;G.camPitch=0.34;
     if(G.inVehicle)exitVehicle(true);
-    setMission({title:"🎯 SHOOTING RANGE",text:"Patna range par 6 target girao",type:"targets",count:6,at:function(){return{x:pc.x-20,z:pc.z+46}},reward:2000,isActivity:true});
+    setMission({title:"🎯 SHOOTING RANGE",text:"Knock down 6 targets at the Patna range",type:"targets",count:6,at:function(){return{x:pc.x-20,z:pc.z+62}},reward:2000,isActivity:true});
   }else if(kind==="bihar"){
     var tour=["Patna","Hajipur","Muzaffarpur","Darbhanga","Purnia","Bhagalpur","Munger","Begusarai","Nalanda","Rajgir","Gaya","Ara","Chhapra","Patna"];
     var pts2=tour.map(function(n){var c=cityByName[n];return{x:c.x,z:c.z}});
-    setMission({title:"🧡 BIHAR TOUR",text:"Bihar ke sheher ghoomo: Patna → Hajipur → Muzaffarpur → Darbhanga → Purnia → Bhagalpur → Gaya → Patna",type:"checkpoints",points:pts2,reward:8000,isActivity:true});
-    toast("Bihar Tour shuru! Pehla checkpoint Patna hai.",2800);
+    setMission({title:"🧡 BIHAR TOUR",text:"Tour the cities of Bihar: Patna → Hajipur → Muzaffarpur → Darbhanga → Purnia → Bhagalpur → Gaya → Patna",type:"checkpoints",points:pts2,reward:8000,isActivity:true});
+    toast("Bihar Tour started! First checkpoint: Patna.",2800);
   }else if(kind==="taxi"){
     var dest3=pick(CITIES.filter(function(c){return c.state==="Bihar"&&c.name!==near.name}));
-    setMission({title:"🚕 TAXI RIDE",text:"Sawari ko "+dest3.name+" pahunchao (gaadi zaroori hai)",type:"reachCar",at:function(){return{x:dest3.x,z:dest3.z}},reward:1800,isActivity:true});
+    setMission({title:"🚕 TAXI RIDE",text:"Take your passenger to "+dest3.name+" (a vehicle is required)",type:"reachCar",at:function(){return{x:dest3.x,z:dest3.z}},reward:1800,isActivity:true});
   }
 }
 function teleportTo(city,announce){
@@ -2246,7 +2553,7 @@ function drawIndiaMap(cv,withLabels){
 function drawMinimap(){
   /* local street map: roads, footpaths, highways, cars, mission */
   var cv=$("minimap"),g=cv.getContext("2d"),S=cv.width;
-  var VIEW=135,sc=S/(VIEW*2),cx=S/2,cy=S/2;
+  var VIEW=195,sc=S/(VIEW*2),cx=S/2,cy=S/2;
   var mfx=Math.sin(G.heading),mfz=Math.cos(G.heading);
   var mrx=-Math.cos(G.heading),mrz=Math.sin(G.heading);
   function MX(x){return cx+((x-G.pos.x)*mrx)*sc}
@@ -2271,8 +2578,8 @@ function drawMinimap(){
   /* city ground + street grid */
   CITIES.forEach(function(c){
     if(Math.hypot(c.x-G.pos.x,c.z-G.pos.z)>VIEW+c.radius+30)return;
-    g.fillStyle="#a38a63";
-    var cc=MP(c.x,c.z);g.beginPath();g.arc(cc[0],cc[1],(c.radius+11)*sc,0,7);g.fill();
+    g.fillStyle="#7c9a55";
+    var cc=MP(c.x,c.z);g.beginPath();g.arc(cc[0],cc[1],(c.radius+18)*sc,0,7);g.fill();
     c.roadOffs.forEach(function(off){
       var w=off===0?c.mainW:c.secW,ext=c.roadExt;
       g.strokeStyle="#cfc7b4";g.lineWidth=(w+3.8)*sc;g.lineCap="butt";
@@ -2340,10 +2647,11 @@ function buildCityList(filter){
     };
     list.appendChild(btn);
   });
-  if(!list.children.length)list.innerHTML="<div style='color:#cfe3f5;padding:10px'>Koi sheher nahi mila.</div>";
+  if(!list.children.length)list.innerHTML="<div style='color:#cfe3f5;padding:10px'>No cities found.</div>";
 }
 /* ============ INPUT ============ */
 var keys={},joy={x:0,y:0,active:false},touchRun=false,touchAim=false,touchFire=false;
+var driveInput={accel:false,brake:false,left:false,right:false,handbrake:false};
 addEventListener("keydown",function(e){
   keys[e.code]=true;
   if(!G.playing)return;
@@ -2352,6 +2660,9 @@ addEventListener("keydown",function(e){
   if(e.code==="KeyR")startReload();
   if(e.code==="KeyC")cycleCam();
   if(e.code==="KeyH"&&G.inVehicle)sndHorn();
+  if(e.code==="KeyB")toggleRadio();
+  if(e.code==="KeyQ")toggleAim();
+  if(e.code==="Tab"){e.preventDefault();switchWeapon((G.weapon+1)%3)}
   if(e.code==="KeyM")openMap();
   if(e.code==="Digit1")switchWeapon(0);
   if(e.code==="Digit2")switchWeapon(1);
@@ -2374,7 +2685,7 @@ addEventListener("pointermove",function(e){
   if(!dragging||e.pointerType!=="mouse")return;
   var d=stageDelta(e.clientX-lastPX,e.clientY-lastPY);
   G.camYaw-=d.x*0.0052;
-  G.camPitch=clamp(G.camPitch+d.y*0.004,0.02,1.15);
+  G.camPitch=clamp(G.camPitch+d.y*0.004,0.02,(G.aiming||touchAim)?0.34:1.15);
   G.lastCamDrag=elapsed;
   lastPX=e.clientX;lastPY=e.clientY;
 });
@@ -2393,7 +2704,7 @@ renderer.domElement.addEventListener("touchmove",function(e){
     if(camTouch&&t.identifier===camTouch.id){
       var d=stageDelta(t.clientX-camTouch.x,t.clientY-camTouch.y);
       G.camYaw-=d.x*0.007;
-      G.camPitch=clamp(G.camPitch+d.y*0.005,0.02,1.15);
+      G.camPitch=clamp(G.camPitch+d.y*0.005,0.02,(G.aiming||touchAim)?0.34:1.15);
       G.lastCamDrag=elapsed;
       camTouch.x=t.clientX;camTouch.y=t.clientY;
     }}
@@ -2428,16 +2739,65 @@ function bindHold(id,on,off){
   el.addEventListener("mousedown",function(){unlockAudio(false);on()});
   el.addEventListener("mouseup",function(){if(off)off()});
 }
+function bindTap(id,fn){
+  var el=$(id),last=0;
+  function go(e){if(e)e.preventDefault();unlockAudio(false);
+    var now=Date.now();if(now-last<380)return;last=now;fn()}
+  el.addEventListener("touchstart",go,{passive:false});
+  el.addEventListener("mousedown",go);
+}
+function syncAimButton(){
+  var el=$("btnAim");
+  el.classList.toggle("active",touchAim);
+  el.setAttribute("aria-pressed",touchAim?"true":"false");
+  el.textContent=touchAim?"AIM ON":"AIM";
+}
+/* Tap AIM once: aim locks on and stays. Tap again: aim releases. */
+function toggleAim(){
+  if(G.inVehicle||!G.playing)return;
+  touchAim=!touchAim;syncAimButton();
+  if(touchAim){
+    G.heading=G.camYaw;G.camPitch=0.14; /* straight ahead, level */
+    toast("Aim locked forward — tap AIM again to release",1900);
+    beep(880,0.09,"sine",0.1);
+  }else{
+    toast("Aim released",1100);
+    beep(520,0.09,"sine",0.09);
+  }
+}
 bindHold("btnFire",function(){touchFire=true;if(!G.inVehicle)shoot()},function(){touchFire=false});
-bindHold("btnAim",function(){touchAim=true},function(){touchAim=false});
+bindTap("btnAim",toggleAim);
 bindHold("btnRun",function(){touchRun=true},function(){touchRun=false});
-bindHold("btnJump",function(){jump()});
-bindHold("btnEnter",function(){toggleVehicle()});
-bindHold("btnCam",function(){cycleCam()});
-bindHold("btnMap",function(){openMap()});
-bindHold("btnMenu",function(){openMenu()});
+bindTap("btnJump",function(){jump()});
+bindTap("btnEnter",function(){toggleVehicle()});
+bindTap("btnReload",function(){startReload()});
+bindTap("btnWeapon",function(){switchWeapon((G.weapon+1)%3)});
+bindTap("btnCam",function(){cycleCam()});
+bindTap("btnMap",function(){openMap()});
+bindTap("btnMenu",function(){openMenu()});
+/* driving controls */
+bindHold("btnSteerL",function(){driveInput.left=true},function(){driveInput.left=false});
+bindHold("btnSteerR",function(){driveInput.right=true},function(){driveInput.right=false});
+bindHold("btnAccel",function(){driveInput.accel=true},function(){driveInput.accel=false});
+bindHold("btnBrake",function(){driveInput.brake=true},function(){driveInput.brake=false});
+bindHold("btnHandbrake",function(){driveInput.handbrake=true},function(){driveInput.handbrake=false});
+bindTap("btnHorn",function(){if(G.inVehicle)sndHorn()});
+bindTap("btnMusic",function(){toggleRadio()});
+bindTap("btnExitCar",function(){toggleVehicle()});
+/* show on-foot controls on foot, driving controls in a vehicle */
+function syncControlMode(){
+  var driving=!!G.inVehicle;
+  $("footControls").classList.toggle("hidden",driving);
+  $("driveControls").classList.toggle("hidden",!driving);
+  $("speedo").classList.toggle("hidden",!driving);
+  $("radioPlate").classList.toggle("hidden",!driving);
+  $("weapon").classList.toggle("hidden",driving);
+  if(driving){touchAim=false;syncAimButton();joy.x=joy.y=0;joy.active=false}
+  else{driveInput.accel=driveInput.brake=driveInput.left=driveInput.right=driveInput.handbrake=false}
+  syncRadioButtons();
+}
 function jump(){if(G.playing&&!G.inVehicle&&G.onGround){G.velY=8.6;G.onGround=false;beep(300,0.12,"sine",0.08,160)}}
-function cycleCam(){G.camMode=(G.camMode+1)%4;toast(["Camera: Peeche se","Camera: Paas se","Camera: Upar se","Camera: First Person"][G.camMode],1500)}
+function cycleCam(){G.camMode=(G.camMode+1)%4;toast(["Camera: Chase","Camera: Close","Camera: Overhead","Camera: First Person"][G.camMode],1500)}
 function switchWeapon(i){G.weapon=i;G.reloadT=0;
   player.gunModels.forEach(function(m,mi){m.visible=mi===i});
   player.muzzle.position.z=[0.24,0.92,0.72][i];
@@ -2464,26 +2824,26 @@ function toggleVehicle(){
   if(!G.playing)return;
   if(G.inVehicle){exitVehicle(false);return}
   var v=nearestVehicle(9.5);
-  if(!v){toast("Paas mein koi gaadi nahi hai",1600);return}
+  if(!v){toast("No vehicle nearby",1600);return}
   G.inVehicle=v;v.occupied=true;v.traffic=false;v.speed=0;
   player.root.visible=v.type==="bike";
-  $("speedo").classList.remove("hidden");
   $("vehName").textContent=v.spec.name;
-  $("btnEnter").textContent="UTRO";
-  toast("🚗 "+v.spec.name+" — W/S ya joystick se chalao, H = horn",2600);
+  syncControlMode();
+  toast("🚗 "+v.spec.name+" — steer with ◀ ▶, ACCELERATE and BRAKE on the right"+(G.radio?", radio on ♪":""),3200);
   beep(180,0.3,"sawtooth",0.1,220);
+  unlockAudio(false);startRadio();
   if(G.mission&&G.mission.type==="enterCar")checkMission(0);
 }
 function exitVehicle(force){
   var v=G.inVehicle;if(!v)return;
-  if(Math.abs(v.speed)>16&&!force){toast("Pehle gaadi roko!",1500);return}
+  if(Math.abs(v.speed)>16&&!force){toast("Slow down before getting out!",1500);return}
   var side=new THREE.Vector3(Math.cos(v.heading),0,-Math.sin(v.heading));
   G.pos.set(v.root.position.x+side.x*2.6,0,v.root.position.z+side.z*2.6);
-  if(!inIndia(G.pos.x,G.pos.z))G.pos.set(v.root.position.x,v.root.position.y,v.root.position.z);
+  if(!playableArea(G.pos.x,G.pos.z))G.pos.set(v.root.position.x,v.root.position.y,v.root.position.z);
   v.occupied=false;v.speed=0;G.inVehicle=null;
   player.root.visible=true;
-  $("speedo").classList.add("hidden");
-  $("btnEnter").textContent="CAR";
+  stopRadio();
+  syncControlMode();
   if(engineGain)engineGain.gain.value=0;
 }
 /* ============ SHOOTING ============ */
@@ -2514,6 +2874,7 @@ function shoot(){
   for(var p=0;p<pellets;p++){
     var dir=new THREE.Vector3();
     camera.getWorldDirection(dir);
+    if(G.aiming||touchAim){dir.y=clamp(dir.y,-0.015,0.05);dir.normalize()} /* level, forward */
     dir.x+=rand(-w.spread,w.spread);dir.y+=rand(-w.spread,w.spread);dir.z+=rand(-w.spread,w.spread);
     dir.normalize();
     raycaster.set(camera.position,dir);raycaster.far=320;
@@ -2558,7 +2919,7 @@ function shoot(){
         if(g.hp<=0){g.active=false;G.kills++;addMoney(400);
           g.h.root.rotation.x=-Math.PI/2;g.h.root.position.y=0.35;
           setTimeout(function(){g.h.root.visible=false},2600);
-          toast("💥 Gang member gira! +₹400",2000);sndMission();
+          toast("💥 Gang member down! +₹400",2000);sndMission();
           if(G.mission&&G.mission.type==="gang")G.mission.progress=(G.mission.progress||0)+1;
         }else toast("Hit! Gang HP "+Math.max(0,Math.round(g.hp)),900);
       }else if(bestAction.kind==="npc"){
@@ -2570,14 +2931,14 @@ function shoot(){
         var t=bestAction.t;t.hp--;
         burst(hitPoint,0xffd23f,9,3.6);
         if(t.hp<=0){t.down=true;t.respawnT=7;t.grp.rotation.x=-1.25;addMoney(150);sndPickup();
-          toast("🎯 Target gira! +₹150",1600);
+          toast("🎯 Target down! +₹150",1600);
           if(G.mission&&G.mission.type==="targets")G.mission.progress=(G.mission.progress||0)+1;
-        }else toast("🎯 Nishana laga!",900);
+        }else toast("🎯 Hit!",900);
       }else if(bestAction.kind==="vehicle"){
         var v=bestAction.v;v.health-=w.dmg*0.8;burst(hitPoint,0xffb347,8,4);
         noiseBurst(0.08,0.14,3200);
         if(v.police)addWanted(1);
-        if(v.health<35)toast("🔥 Gaadi mein dhuaan uth raha hai!",1500);
+        if(v.health<35)toast("🔥 The vehicle is smoking!",1500);
       }
     }
     spawnTracer(origin,hitPoint);
@@ -2598,21 +2959,21 @@ function panicNPCs(){
 function interact(){
   if(!G.playing)return;
   var s=G.nearShop;
-  if(!s){toast("Paas mein shop / petrol pump / hospital nahi hai",1700);return}
-  if(s.kind.indexOf("SHOP")===0){
-    if(G.money<300){toast("Paise kam hain! Mission karke kamao",2000);return}
+  if(!s){toast("No shop, petrol pump or hospital nearby",1700);return}
+  if(s.kind.indexOf("GENERAL")===0){
+    if(G.money<300){toast("Not enough money! Complete missions to earn more",2000);return}
     addMoney(-300);G.armor=100;WEAPONS.forEach(function(w){w.ammo=w.mag});
     G.outfitIdx=(G.outfitIdx+1)%OUTFITS.length;applyOutfit();
-    toast("🛍 Shopping ho gayi: Armor full, ammo full, naya outfit! −₹300",3000);sndPickup();
+    toast("🛍 Shopping done: full armor, full ammo, new outfit! −₹300",3000);sndPickup();
   }else if(s.kind.indexOf("PETROL")===0){
     if(G.inVehicle){
-      if(G.money<250){toast("Paise kam hain!",1800);return}
+      if(G.money<250){toast("Not enough money!",1800);return}
       addMoney(-250);G.inVehicle.health=100;G.inVehicle.paint.color.setHex(pick(VEH_COLORS));
-      toast("⛽ Gaadi repair + naya rang! −₹250",2800);sndPickup();
-    }else toast("Gaadi lekar aao, repair + rang badal dunga (₹250)",2400);
+      toast("⛽ Vehicle repaired and repainted! −₹250",2800);sndPickup();
+    }else toast("Bring a vehicle here for repair and a new colour (₹250)",2400);
   }else{
-    if(G.money<200){toast("Paise kam hain!",1800);return}
-    addMoney(-200);G.hp=100;toast("❤ Ilaaj ho gaya, health full! −₹200",2600);sndPickup();
+    if(G.money<200){toast("Not enough money!",1800);return}
+    addMoney(-200);G.hp=100;toast("❤ Treatment complete — full health! −₹200",2600);sndPickup();
   }
   updateHUD();
 }
@@ -2655,7 +3016,7 @@ function requestGyroPermission(){
   try{
     if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
       DeviceOrientationEvent.requestPermission().then(function(r){
-        if(r==="granted")toast("🧭 Gyro on hai — phone ghumao, camera ghoomega!",2600);
+        if(r==="granted")toast("🧭 Gyro is on — turn your phone and the camera follows!",2600);
       }).catch(function(){});
     }
     if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
@@ -2691,7 +3052,7 @@ window.addEventListener("deviceorientation",function(e){
 });
 function toggleGyro(){
   G.gyro=!G.gyro;syncGyroButtons();gyroLast.alpha=null;gyroLast.tilt=null;
-  if(G.gyro){requestGyroPermission();toast("🧭 Gyro Aim ON — phone tilt/ghumao, camera saath ghoomega",3000)}
+  if(G.gyro){requestGyroPermission();toast("🧭 Gyro Aim ON — tilt or turn your phone to look around",3000)}
   else toast("🧭 Gyro Aim OFF",1600);
 }
 /* ============ SCREENS ============ */
@@ -2701,21 +3062,37 @@ function openMap(){
   $("mapScreen").classList.remove("hidden");
 }
 function openMenu(){$("menuScreen").classList.remove("hidden");G.paused=true}
+/* fade to black, run the change, fade back in */
+var __fading=false;
+function fadeTransition(fn){
+  var f=$("fadeBlack");
+  if(!f||__fading){fn();return}
+  __fading=true;
+  f.classList.remove("clear");
+  setTimeout(function(){
+    fn();
+    setTimeout(function(){f.classList.add("clear");__fading=false},90);
+  },520);
+}
 function startGame(city){
   unlockAudio(false);goFullscreenLandscape(false);
   if(ambGain&&AC)ambGain.gain.setTargetAtTime(0.065,AC.currentTime,0.9);
-  $("startScreen").classList.add("hidden");
-  $("mapScreen").classList.add("hidden");
-  $("hud").classList.remove("hidden");
-  $("touch").classList.remove("hidden");
-  if(city)teleportTo(city,false);
-  else{seedVehicles(G.pos);seedPickups(G.pos);seedNPCs()}
-  G.playing=true;G.paused=false;G.dead=false;
-  if(!G.mission)setMission(MISSIONS[G.missionIdx]||null);
-  updateHUD();
-  var c=nearestCity(G.pos.x,G.pos.z).city;
-  toast("📍 "+c.name+", "+c.state+" — saamne laal Scorpio khadi hai, CAR dabao aur chalao!",4200);
-  sndMission();
+  fadeTransition(function(){
+    $("startScreen").classList.add("hidden");
+    $("mapScreen").classList.add("hidden");
+    $("menuScreen").classList.add("hidden");
+    $("hud").classList.remove("hidden");
+    $("touch").classList.remove("hidden");
+    if(city)teleportTo(city,false);
+    else{seedVehicles(G.pos);seedPickups(G.pos);seedNPCs()}
+    G.playing=true;G.paused=false;G.dead=false;
+    if(!G.mission)setMission(MISSIONS[G.missionIdx]||null);
+    syncControlMode();
+    updateHUD();
+    var c=nearestCity(G.pos.x,G.pos.z).city;
+    toast("📍 "+c.name+", "+c.state+" — the red Scorpio is right ahead. Tap ENTER CAR and drive!",4200);
+    sndMission();
+  });
 }
 $("playPatna").onclick=function(){startGame(cityByName["Patna"])};
 document.querySelectorAll("[data-start]").forEach(function(btn){
@@ -2734,17 +3111,17 @@ $("actGang").onclick=function(){startActivity("gang")};
 $("actRange").onclick=function(){startActivity("range")};
 $("actBihar").onclick=function(){startActivity("bihar")};
 $("actTaxi").onclick=function(){startActivity("taxi")};
-$("setOutfit").onclick=function(){G.outfitIdx=(G.outfitIdx+1)%OUTFITS.length;applyOutfit();toast("👕 Naya outfit!",1600)};
-$("setSkin").onclick=function(){G.skinIdx=(G.skinIdx+1)%SKIN_TONES.length;applyOutfit();toast("🧑 Character look badla!",1600)};
+$("setOutfit").onclick=function(){G.outfitIdx=(G.outfitIdx+1)%OUTFITS.length;applyOutfit();toast("👕 New outfit!",1600)};
+$("setSkin").onclick=function(){G.skinIdx=(G.skinIdx+1)%SKIN_TONES.length;applyOutfit();toast("🧑 Character look changed!",1600)};
 $("setWeather").onclick=function(){
   G.weather=(G.weather+1)%3;
   rain.visible=G.weather===1;
-  scene.fog.near=G.weather===2?50:(QUALITY.tier===0?150:210);
-  scene.fog.far=G.weather===2?380:G.weather===1?Math.min(620,QUALITY.fogFar):QUALITY.fogFar;
-  this.textContent="🌦 Mausam: "+["Saaf","Baarish","Dhundh"][G.weather];
-  toast("Mausam: "+["Saaf","Baarish ho rahi hai!","Dhundh chha gayi"][G.weather],2000);
+  scene.fog.near=G.weather===2?60:(QUALITY.tier===0?180:270);
+  scene.fog.far=G.weather===2?460:G.weather===1?Math.min(780,QUALITY.fogFar):QUALITY.fogFar;
+  this.textContent="🌦 Weather: "+["Clear","Rain","Fog"][G.weather];
+  toast("Weather: "+["Clear skies","It is raining!","Fog has rolled in"][G.weather],2000);
 };
-$("setTime").onclick=function(){G.timeOfDay=(G.timeOfDay+0.5)%1;toast(G.timeOfDay>0.55?"🌙 Raat ho gayi — headlights on!":"☀ Din nikal aaya",2000)};
+$("setTime").onclick=function(){G.timeOfDay=(G.timeOfDay+0.5)%1;toast(G.timeOfDay>0.55?"🌙 Night has fallen — headlights on!":"☀ A new day has dawned",2000)};
 function syncSoundButtons(){
   ["setSound","menuSound"].forEach(function(id){var el=$(id);if(el)el.textContent="🔊 Sound: "+(G.sound?"On":"Off")});
 }
@@ -2752,7 +3129,7 @@ function toggleSound(){
   G.sound=!G.sound;syncSoundButtons();
   if(masterGain&&AC)masterGain.gain.setTargetAtTime(G.sound?0.95:0,AC.currentTime,0.05);
   if(engineGain&&!G.sound)engineGain.gain.value=0;
-  if(G.sound){unlockAudio(true);toast("🔊 Sound ON — jingle sunai diya?",2200)}
+  if(G.sound){unlockAudio(true);startRadio();toast("🔊 Sound ON",2200)}
   else toast("🔇 Sound OFF",1600);
 }
 $("setSound").onclick=toggleSound;
@@ -2760,54 +3137,85 @@ $("menuSound").onclick=toggleSound;
 function soundTest(){
   unlockAudio(true);sndHorn();
   setTimeout(function(){
-    if(AC&&AC.state==="running")toast("🎵 Sound chal raha hai! Horn + jingle suna?",3000);
-    else toast("Sound abhi band hai — phone ka volume badhao, silent mode off karo, phir dobara dabao",3600);
+    if(AC&&AC.state==="running")toast("🎵 Sound is working — horn and jingle played",3000);
+    else toast("Sound is still off — raise the volume, turn off silent mode, then tap again",3600);
   },350);
 }
 $("menuSoundTest").onclick=soundTest;
-$("menuFull").onclick=function(){unlockAudio(false);goFullscreenLandscape(true);toast("⛶ Fullscreen landscape — phone aada ghuma lo",2400)};
+$("menuFull").onclick=function(){unlockAudio(false);goFullscreenLandscape(true);toast("⛶ Fullscreen landscape — turn your phone sideways",2400)};
 $("setFull").onclick=function(){unlockAudio(false);goFullscreenLandscape(true)};
 function cycleGraphics(){
   var modes=["Auto","High","Balanced","Smooth"];
   QUALITY.mode=modes[(modes.indexOf(QUALITY.mode)+1)%modes.length];
   var tier=QUALITY.mode==="Auto"?QUALITY.cap:QUALITY.mode==="High"?2:QUALITY.mode==="Balanced"?1:0;
   applyQuality(tier);
-  if(QUALITY.mode==="High"&&__isMobile)toast("✨ Graphics High — purane phone par slow ho to Auto kar lena",2800);
+  if(QUALITY.mode==="High"&&__isMobile)toast("✨ Graphics: High — switch to Auto if an older phone slows down",2800);
 }
 $("menuGfx").onclick=cycleGraphics;
 $("menuGyro").onclick=function(){unlockAudio(false);toggleGyro()};
 $("setGyro").onclick=toggleGyro;
 $("setGfx").onclick=cycleGraphics;
-$("setHeal").onclick=function(){if(G.money>=200){addMoney(-200);G.hp=100;updateHUD();toast("❤ Health full!",1800)}else toast("Paise kam hain!",1600)};
-$("setArmor").onclick=function(){if(G.money>=300){addMoney(-300);G.armor=100;updateHUD();toast("🛡 Armor full!",1800)}else toast("Paise kam hain!",1600)};
-$("setAmmo").onclick=function(){if(G.money>=150){addMoney(-150);WEAPONS.forEach(function(w){w.ammo=w.mag});updateHUD();toast("🔫 Ammo full!",1800)}else toast("Paise kam hain!",1600)};
+/* customisable controls: layout, button size and opacity */
+var ctlSettings={layout:"Standard",size:"Medium",opacity:"High"};
+function applyControlSettings(){
+  document.body.classList.toggle("mirror",ctlSettings.layout==="Mirrored");
+  document.body.classList.remove("ctl-s","ctl-m","ctl-l","ctl-xl");
+  document.body.classList.add({Small:"ctl-s",Medium:"ctl-m",Large:"ctl-l","Extra Large":"ctl-xl"}[ctlSettings.size]);
+  document.body.style.setProperty("--ctlOpacity",{Low:0.55,Medium:0.78,High:0.94}[ctlSettings.opacity]);
+  $("setCtlLayout").textContent="🎮 Layout: "+ctlSettings.layout;
+  $("setCtlSize").textContent="🔘 Button Size: "+ctlSettings.size;
+  $("setCtlOpacity").textContent="◐ Button Opacity: "+ctlSettings.opacity;
+}
+$("setCtlLayout").onclick=function(){
+  ctlSettings.layout=ctlSettings.layout==="Standard"?"Mirrored":"Standard";
+  applyControlSettings();
+  toast("🎮 Control layout: "+ctlSettings.layout+(ctlSettings.layout==="Mirrored"?" (joystick on the right)":" (joystick on the left)"),2400);
+};
+$("setCtlSize").onclick=function(){
+  var sizes=["Small","Medium","Large","Extra Large"];
+  ctlSettings.size=sizes[(sizes.indexOf(ctlSettings.size)+1)%sizes.length];
+  applyControlSettings();toast("🔘 Button size: "+ctlSettings.size,1700);
+};
+$("setCtlOpacity").onclick=function(){
+  var levels=["Low","Medium","High"];
+  ctlSettings.opacity=levels[(levels.indexOf(ctlSettings.opacity)+1)%levels.length];
+  applyControlSettings();toast("◐ Button opacity: "+ctlSettings.opacity,1700);
+};
+$("setRadio").onclick=toggleRadio;
+$("menuRadio").onclick=function(){unlockAudio(false);toggleRadio()};
+applyControlSettings();
+$("setHeal").onclick=function(){if(G.money>=200){addMoney(-200);G.hp=100;updateHUD();toast("❤ Health full!",1800)}else toast("Not enough money!",1600)};
+$("setArmor").onclick=function(){if(G.money>=300){addMoney(-300);G.armor=100;updateHUD();toast("🛡 Armor full!",1800)}else toast("Not enough money!",1600)};
+$("setAmmo").onclick=function(){if(G.money>=150){addMoney(-150);WEAPONS.forEach(function(w){w.ammo=w.mag});updateHUD();toast("🔫 Ammo full!",1800)}else toast("Not enough money!",1600)};
 $("respawnBtn").onclick=function(){
+  fadeTransition(function(){
   $("endScreen").classList.add("hidden");
   G.hp=100;G.armor=40;G.dead=false;G.playing=true;G.wanted=0;G.bust=0;
   var near=nearestCity(G.pos.x,G.pos.z).city;
   teleportTo(near,false);
-  toast("📍 "+near.name+" hospital se discharge ho gaye",2600);
-  updateHUD();
+  toast("📍 Discharged from hospital in "+near.name,2600);
+  syncControlMode();updateHUD();
+  });
 };
 /* ============ MAIN LOOP ============ */
 var clock=new THREE.Clock(),elapsed=0,hudT=0,mapT=0,ambushT=55,crimeT=0,cullT=0;
 function cullStatic(){
   for(var i=0;i<staticGroups.length;i++){var sg=staticGroups[i];
-    sg.grp.visible=dist2(sg.x,sg.z,G.pos.x,G.pos.z)<102400} /* 320m */
+    sg.grp.visible=dist2(sg.x,sg.z,G.pos.x,G.pos.z)<302500} /* 550m */
   /* labels: nearest 8 cities + nearest 4 landmarks only */
   var sorted=cityLabels.slice().sort(function(a,b){
     return dist2(a.userData.wx||0,a.userData.wz||0,G.pos.x,G.pos.z)-dist2(b.userData.wx||0,b.userData.wz||0,G.pos.x,G.pos.z)});
   var cityShown=0,lmShown=0;
   sorted.forEach(function(sp){
     var d=Math.sqrt(dist2(sp.userData.wx||0,sp.userData.wz||0,G.pos.x,G.pos.z));
-    if(sp.userData.landmark){sp.visible=d<150&&lmShown<4;if(sp.visible)lmShown++}
-    else{sp.visible=d<(G.playing?340:150)&&cityShown<8;if(sp.visible)cityShown++}
+    if(sp.userData.landmark){sp.visible=d<240&&lmShown<4;if(sp.visible)lmShown++}
+    else{sp.visible=d<(G.playing?560:220)&&cityShown<8;if(sp.visible)cityShown++}
   });
   if(!G.playing)return;
   var nearC=null;
   vehicles.forEach(function(v){
     if(v.police||v===G.inVehicle||!v.root.visible)return;
-    if(dist2(v.root.position.x,v.root.position.z,G.pos.x,G.pos.z)>90000){
+    if(dist2(v.root.position.x,v.root.position.z,G.pos.x,G.pos.z)>193600){
       if(!nearC)nearC=nearestCity(G.pos.x,G.pos.z).city;
       placeOnRoad(v,nearC,!v.traffic);
     }
@@ -2839,10 +3247,10 @@ function updatePlayer(dt){
       var mx=fx*iz+rx*ix,mz=fz*iz+rz*ix;
       speed=maxSpeed*Math.min(1,len);
       var nx=G.pos.x+mx*speed*dt,nz=G.pos.z+mz*speed*dt;
-      if(inIndia(nx,nz)){G.pos.x=nx;G.pos.z=nz}
-      else if(inIndia(nx,G.pos.z))G.pos.x=nx;
-      else if(inIndia(G.pos.x,nz))G.pos.z=nz;
-      else if(elapsed%1<dt)toast("🌊 Samundar hai! Wapas kinare ki taraf jao",1500);
+      if(playableArea(nx,nz)){G.pos.x=nx;G.pos.z=nz}
+      else if(playableArea(nx,G.pos.z))G.pos.x=nx;
+      else if(playableArea(G.pos.x,nz))G.pos.z=nz;
+      else if(elapsed%1<dt)toast("🌊 The sea is ahead — head back towards land",1500);
       if(!aiming)G.heading=angleLerp(G.heading,Math.atan2(mx,mz),Math.min(1,dt*11));
       /* GTA/PUBG follow camera: smoothly swings behind the character
          as he turns, unless the player just dragged/tilted the camera */
@@ -2850,7 +3258,10 @@ function updatePlayer(dt){
         G.camYaw=angleLerp(G.camYaw,G.heading,Math.min(1,dt*(0.7+iz*1.7)));
       }
     }
-    if(aiming)G.heading=angleLerp(G.heading,G.camYaw,Math.min(1,dt*16));
+    if(aiming){
+      G.heading=angleLerp(G.heading,G.camYaw,Math.min(1,dt*18));
+      G.camPitch=lerp(G.camPitch,0.14,Math.min(1,dt*7)); /* aim stays level, forward */
+    }
     if(keys["Space"])jump();
     /* gravity */
     if(!G.onGround||G.pos.y>0){
@@ -2874,12 +3285,12 @@ function updatePlayer(dt){
 function updateDriving(dt){
   var v=G.inVehicle,spec=v.spec;
   var throttle=0,steerIn=0;
-  if(keys["KeyW"]||keys["ArrowUp"])throttle+=1;
-  if(keys["KeyS"]||keys["ArrowDown"])throttle-=1;
-  if(keys["KeyD"]||keys["ArrowRight"])steerIn+=1;
-  if(keys["KeyA"]||keys["ArrowLeft"])steerIn-=1;
-  if(joy.active){throttle+=-joy.y;steerIn+=joy.x}
-  if(keys["Space"])throttle=0; /* handbrake */
+  if(keys["KeyW"]||keys["ArrowUp"]||driveInput.accel)throttle+=1;
+  if(keys["KeyS"]||keys["ArrowDown"]||driveInput.brake)throttle-=1;
+  if(keys["KeyD"]||keys["ArrowRight"]||driveInput.right)steerIn+=1;
+  if(keys["KeyA"]||keys["ArrowLeft"]||driveInput.left)steerIn-=1;
+  var handbrake=keys["Space"]||driveInput.handbrake;
+  if(handbrake)throttle=0;
   var maxF=spec.top,maxR=-spec.top*0.38;
   if(throttle>0)v.speed+=spec.accel*throttle*dt*(1-Math.max(0,v.speed)/maxF*0.75);
   else if(throttle<0){
@@ -2887,7 +3298,7 @@ function updateDriving(dt){
     else v.speed+=spec.accel*0.62*throttle*dt;
   }
   v.speed-=v.speed*0.32*dt; /* drag */
-  if(keys["Space"])v.speed-=v.speed*2.4*dt;
+  if(handbrake)v.speed-=v.speed*2.4*dt;
   v.speed=clamp(v.speed,maxR,maxF);
   if(Math.abs(v.speed)<0.08&&throttle===0)v.speed=0;
   v.steer=lerp(v.steer,clamp(steerIn,-1,1),Math.min(1,dt*7));
@@ -2896,15 +3307,17 @@ function updateDriving(dt){
   var fx=Math.sin(v.heading),fz=Math.cos(v.heading);
   var oldX=v.root.position.x,oldZ=v.root.position.z,oldSpeed=v.speed;
   var nx=oldX+fx*v.speed*dt,nz=oldZ+fz*v.speed*dt;
-  if(inIndia(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}
-  else{v.speed*=-0.22;noiseBurst(0.16,0.2,700);G.shake=Math.min(0.5,G.shake+0.25);toast("🌊 Kinara aa gaya!",1300)}
+  if(playableArea(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}
+  else if(playableArea(nx,oldZ)){v.root.position.x=nx;v.speed*=0.72}
+  else if(playableArea(oldX,nz)){v.root.position.z=nz;v.speed*=0.72}
+  else{v.speed*=0.3;if(elapsed%1<dt)toast("🌊 You have reached the coast — turn back towards land",1700)}
   var before={x:v.root.position.x,z:v.root.position.z};
   collide(v.root.position,spec.wid*0.72);
   if(Math.hypot(v.root.position.x-before.x,v.root.position.z-before.z)>0.24&&Math.abs(oldSpeed)>9){
     v.speed*=0.32;v.health-=Math.abs(oldSpeed)*0.55;G.shake=Math.min(0.6,G.shake+0.34);
     noiseBurst(0.22,0.3,600);burst(v.root.position.clone().setY(1),0xffb347,12,5);
     if(Math.abs(oldSpeed)>24)damagePlayer(7);
-    toast("💥 Takkar! Gaadi damage: "+Math.max(0,Math.round(v.health))+"%",1700);
+    toast("💥 Crash! Vehicle condition: "+Math.max(0,Math.round(v.health))+"%",1700);
   }
   v.root.rotation.y=v.heading;
   v.root.rotation.z=v.type==="bike"?-v.steer*clamp(Math.abs(v.speed)/30,0,1)*0.42:-v.steer*clamp(Math.abs(v.speed)/60,0,1)*0.05;
@@ -2931,7 +3344,7 @@ function updateDriving(dt){
   if(v.health<42&&v.smokeT<=0){v.smokeT=0.14;
     burst(v.root.position.clone().add(new THREE.Vector3(fx*spec.len*0.4,1.3,fz*spec.len*0.4)),v.health<20?0x333333:0x999999,2,1.2)}
   if(v.health<=0&&!v.burnt){v.burnt=true;burst(v.root.position.clone().setY(1.4),0xff6a1e,34,7);
-    noiseBurst(0.7,0.42,500);damagePlayer(26);exitVehicle(true);toast("🔥 Gaadi phat gayi! Bhago!",3000)}
+    noiseBurst(0.7,0.42,500);damagePlayer(26);exitVehicle(true);toast("🔥 The vehicle exploded! Run!",3000)}
   /* run over NPCs / hit traffic */
   npcs.forEach(function(n){
     if(n.state!=="down"&&Math.abs(v.speed)>7&&dist2(n.pos.x,n.pos.z,G.pos.x,G.pos.z)<7){
@@ -2957,7 +3370,7 @@ function updateTraffic(dt){
   vehicles.forEach(function(v){
     if(!v.traffic||v===G.inVehicle||!v.root.visible)return;
     var d=Math.hypot(v.root.position.x-G.pos.x,v.root.position.z-G.pos.z);
-    if(d>340){var near=nearestCity(G.pos.x,G.pos.z).city;placeOnRoad(v,near,false);return}
+    if(d>540){var near=nearestCity(G.pos.x,G.pos.z).city;placeOnRoad(v,near,false);return}
     v.turnCd=Math.max(0,(v.turnCd||0)-dt);
     if(v.turnCd<=0){
       var tc=nearestCity(v.root.position.x,v.root.position.z);
@@ -2977,11 +3390,11 @@ function updateTraffic(dt){
     v.speed=lerp(v.speed,targetSpeed,Math.min(1,dt*1.6));
     var nx=v.root.position.x+Math.sin(v.heading)*v.speed*dt;
     var nz=v.root.position.z+Math.cos(v.heading)*v.speed*dt;
-    if(inIndia(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}else v.heading+=Math.PI;
+    if(playableArea(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}else v.heading+=Math.PI;
     collide(v.root.position,v.spec.wid*0.7);
     v.root.rotation.y=v.heading;
     v.wheels.forEach(function(w){w.rotation.x+=v.speed*dt/0.42});
-    if(!G.inVehicle&&d<3.4&&Math.abs(v.speed)>6){damagePlayer(12);G.pos.x+=Math.sin(v.heading)*5;G.pos.z+=Math.cos(v.heading)*5;toast("🚗 Gaadi ne takkar mari!",1800)}
+    if(!G.inVehicle&&d<3.4&&Math.abs(v.speed)>6){damagePlayer(12);G.pos.x+=Math.sin(v.heading)*5;G.pos.z+=Math.cos(v.heading)*5;toast("🚗 You were hit by a vehicle!",1800)}
   });
 }
 function updatePolice(dt){
@@ -2993,9 +3406,9 @@ function updatePolice(dt){
     if(!v.root.visible){
       var a=rand(0,Math.PI*2);
       v.root.position.set(G.pos.x+Math.cos(a)*58,0,G.pos.z+Math.sin(a)*58);
-      if(!inIndia(v.root.position.x,v.root.position.z))v.root.position.set(near.city.x+16,0,near.city.z+16);
+      if(!playableArea(v.root.position.x,v.root.position.z))v.root.position.set(near.city.x+16,0,near.city.z+16);
       v.root.visible=true;v.health=100;
-      if(G.wanted>0)toast("🚔 Police aa gayi!",1700);
+      if(G.wanted>0)toast("🚔 The police are here!",1700);
     }
     /* flashing lights */
     var flash=Math.sin(elapsed*11+i)>0;
@@ -3011,7 +3424,7 @@ function updatePolice(dt){
     v.speed=lerp(v.speed,clamp(targetSpeed,0,v.spec.top),Math.min(1,dt*1.8));
     var nx=v.root.position.x+Math.sin(v.heading)*v.speed*dt;
     var nz=v.root.position.z+Math.cos(v.heading)*v.speed*dt;
-    if(inIndia(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}
+    if(playableArea(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}
     collide(v.root.position,1.5);
     v.root.rotation.y=v.heading;
     v.wheels.forEach(function(w){w.rotation.x+=v.speed*dt/0.46});
@@ -3019,20 +3432,20 @@ function updatePolice(dt){
       var playerSpeed=G.inVehicle?Math.abs(G.inVehicle.speed):3;
       if(playerSpeed<7){
         G.bust+=dt;
-        toast("🚔 Police pakad rahi hai! Bhago! "+Math.max(0,(2.6-G.bust)).toFixed(1),400);
-        if(G.bust>2.6){G.bust=0;die("BUSTED","Police ne pakad liya. Jurmana bhar ke chhoote — ₹500 gaya.")}
+        toast("🚔 The police are closing in! Run! "+Math.max(0,(2.6-G.bust)).toFixed(1),400);
+        if(G.bust>2.6){G.bust=0;die("BUSTED","The police caught you. You paid a ₹500 fine and were released.")}
       }else G.bust=Math.max(0,G.bust-dt*1.4);
     }
   });
   if(!G.wanted)G.bust=0;
   /* wanted decay */
   if(G.wanted>0){G.wantedT+=dt;if(G.wantedT>42){G.wantedT=0;G.wanted--;updateHUD();
-    toast(G.wanted===0?"✓ Police peeche chhoot gayi!":"★ Wanted kam hua: "+G.wanted,2200)}}
+    toast(G.wanted===0?"✓ You lost the police!":"★ Wanted level reduced: "+G.wanted,2200)}}
 }
 function updateNPCs(dt){
   npcs.forEach(function(n){
     var d=Math.hypot(n.pos.x-G.pos.x,n.pos.z-G.pos.z);
-    if(d>245){var near=nearestCity(G.pos.x,G.pos.z).city;
+    if(d>380){var near=nearestCity(G.pos.x,G.pos.z).city;
       n.pos.set(near.x+rand(-near.roadExt+8,near.roadExt-8),0,near.z+(Math.random()<0.5?1:-1)*(near.mainW/2+1.0));n.heading=pick([0,Math.PI/2,Math.PI,-Math.PI/2]);
       n.hp=60;n.state="walk";n.h.root.rotation.x=0}
     if(n.state==="down"){
@@ -3048,7 +3461,7 @@ function updateNPCs(dt){
       if(n.t<=0)n.state="walk";
     }else if(n.t<=0){n.t=rand(2.5,6);n.heading=pick([0,Math.PI/2,Math.PI,-Math.PI/2]);if(Math.random()<0.25)speed=0}
     var nx=n.pos.x+Math.sin(n.heading)*speed*dt,nz=n.pos.z+Math.cos(n.heading)*speed*dt;
-    if(inIndia(nx,nz)){n.pos.x=nx;n.pos.z=nz}else n.heading+=Math.PI;
+    if(playableArea(nx,nz)){n.pos.x=nx;n.pos.z=nz}else n.heading+=Math.PI;
     collide(n.pos,0.5);
     n.h.root.position.copy(n.pos);
     n.h.root.rotation.y=n.heading;
@@ -3071,7 +3484,7 @@ function updateGangs(dt){
     }
     if(speed!==0&&d>=11||speed<0){
       var nx=g.pos.x+Math.sin(g.heading)*speed*dt,nz=g.pos.z+Math.cos(g.heading)*speed*dt;
-      if(inIndia(nx,nz)){g.pos.x=nx;g.pos.z=nz}
+      if(playableArea(nx,nz)){g.pos.x=nx;g.pos.z=nz}
     }
     collide(g.pos,0.55);
     g.h.root.position.copy(g.pos);
@@ -3098,7 +3511,7 @@ function updateGangs(dt){
       var anyGang=gangs.some(function(g){return g.active});
       if(!anyGang&&near.city.state==="Bihar"&&near.dist<near.city.radius&&Math.random()<0.72){
         spawnGangNear(G.pos.x,G.pos.z,3,near.city.name);
-        toast("💥 "+near.city.name+" mein gang ne hamla kiya! Ladho ya bhago!",3400);
+        toast("💥 A gang ambushed you in "+near.city.name+"! Fight or run!",3400);
         beep(196,0.4,"sawtooth",0.14,-60);
       }
     }
@@ -3168,9 +3581,9 @@ function updateEnvironment(dt){
   if(window.__stars){window.__stars.position.set(focus.x,0,focus.z);
     starMat.opacity=clamp((0.34-dayness)/0.3,0,1)*0.95}
   var sunDirX=Math.cos(sunA),sunDirY=Math.max(-0.12,elev);
-  sunGlow.position.set(focus.x+sunDirX*2250,sunDirY*2050+120,focus.z+1050);
+  sunGlow.position.set(focus.x+sunDirX*3100,sunDirY*2800+140,focus.z+1450);
   sunGlow.material.opacity=clamp(dayness*1.25,0,1);
-  moonGlow.position.set(focus.x-sunDirX*2250,Math.max(0.14,-elev)*1900+260,focus.z-900);
+  moonGlow.position.set(focus.x-sunDirX*3100,Math.max(0.14,-elev)*2600+300,focus.z-1250);
   moonGlow.material.opacity=clamp((0.4-dayness)/0.35,0,1)*0.95;
   /* drifting clouds, tinted by time of day */
   __tmpCol.setHSL(0.58,0.25,0.24+dayness*0.72).lerp(__tmpCol2.setHex(0xffb37a),dusk*0.5);
@@ -3178,13 +3591,14 @@ function updateEnvironment(dt){
   for(var ci=0;ci<clouds.length;ci++){var cl=clouds[ci];if(!cl.visible)continue;
     cl.position.x+=cl.userData.speed*dt;
     var cdx=cl.position.x-focus.x,cdz=cl.position.z-focus.z;
-    if(cdx>1500)cl.position.x-=3000;if(cdx<-1500)cl.position.x+=3000;
-    if(cdz>1500)cl.position.z-=3000;if(cdz<-1500)cl.position.z+=3000;
+    if(cdx>2100)cl.position.x-=4200;if(cdx<-2100)cl.position.x+=4200;
+    if(cdz>2100)cl.position.z-=4200;if(cdz<-2100)cl.position.z+=4200;
     cl.material.color.copy(__tmpCol);
   }
   /* night: windows glow, street lamps, headlights, player light */
   var night=clamp((0.46-dayness)/0.4,0,1);
   if(window.__bulbMat)window.__bulbMat.emissiveIntensity=0.25+night*2.4;
+  if(window.__bulbMat2)window.__bulbMat2.emissiveIntensity=0.25+night*2.4;
   if(window.__buildingMat)window.__buildingMat.emissiveIntensity=night*1.15;
   for(var hi=0;hi<headlightMats.length;hi++)headlightMats[hi].emissiveIntensity=0.5+night*2.6;
   for(var ti3=0;ti3<taillightMats.length;ti3++)taillightMats[ti3].emissiveIntensity=0.7+night*1.8;
@@ -3264,7 +3678,7 @@ function updateCamera(dt){
     camera.position.y+=rand(-1,1)*G.shake*0.32;
     G.shake=Math.max(0,G.shake-dt*1.7);
   }
-  var look=target.clone().add(new THREE.Vector3(fx*7,aiming?0.3:-0.55,fz*7));
+  var look=target.clone().add(new THREE.Vector3(fx*7,aiming?-0.08:-0.55,fz*7));
   if(G.camMode===2)look=target.clone();
   camera.lookAt(look);
 }
@@ -3275,7 +3689,7 @@ function updateHUDSlow(){
     $("locSub").textContent=c.state+(c.cap?" • ★ Capital":"")+(c.state==="Bihar"?" • 🧡":"");
   }else{
     $("locName").textContent="Highway";
-    $("locSub").textContent=c.name+", "+c.state+" ke paas • "+Math.round(near.dist)+" m";
+    $("locSub").textContent="Near "+c.name+", "+c.state+" • "+Math.round(near.dist)+" m";
   }
   var dirs=["S","SE","E","NE","N","NW","W","SW"];
   var deg=((G.heading*180/Math.PI)%360+360)%360;
@@ -3284,14 +3698,14 @@ function updateHUDSlow(){
   var prompt=$("prompt");promptAction=null;
   if(!G.inVehicle){
     var v=nearestVehicle(9.5);
-    if(v){prompt.textContent="🚗 "+v.spec.name+" — F / CAR dabao baithne ke liye";promptAction="car"}
+    if(v){prompt.textContent="🚗 "+v.spec.name+" — press F or tap ENTER CAR";promptAction="car"}
   }
   G.nearShop=null;var bd=144;
   shops.forEach(function(s){var d=dist2(s.x,s.z,G.pos.x,G.pos.z);if(d<bd){bd=d;G.nearShop=s}});
   if(G.nearShop&&!promptAction){
-    var label=G.nearShop.kind.indexOf("SHOP")===0?"🛍 Shop — E dabao: armor+ammo+outfit ₹300":
-      G.nearShop.kind.indexOf("PETROL")===0?"⛽ Petrol Pump — E dabao: gaadi repair+rang ₹250":
-      "🏥 Hospital — E dabao: ilaaj ₹200";
+    var label=G.nearShop.kind.indexOf("GENERAL")===0?"🛍 General Store — press E: armor + ammo + outfit ₹300":
+      G.nearShop.kind.indexOf("PETROL")===0?"⛽ Petrol Pump — press E: vehicle repair + repaint ₹250":
+      "🏥 Hospital — press E: treatment ₹200";
     prompt.textContent=label;promptAction="shop";
   }
   prompt.classList.toggle("hidden",!promptAction);
@@ -3309,7 +3723,7 @@ function animate(){
       var fps=fpsFrames/fpsTime;fpsFrames=0;fpsTime=0;
       if(fpsCooldown<=0){
         if(fps<27&&QUALITY.tier>0){applyQuality(QUALITY.tier-1,true);fpsCooldown=7;
-          toast("✨ Graphics auto-adjust: smooth mode",2000)}
+          toast("✨ Graphics auto-adjusted for smooth play",2000)}
         else if(fps>57&&QUALITY.tier<QUALITY.cap){applyQuality(QUALITY.tier+1,true);fpsCooldown=9}
       }
     }
@@ -3339,22 +3753,24 @@ function animate(){
 }
 /* ============ INIT ============ */
 seedVehicles(G.pos);seedPickups(G.pos);seedNPCs();
-setMission(MISSIONS[0]);updateHUD();drawMinimap();syncSoundButtons();syncGyroButtons();
+setMission(MISSIONS[0]);updateHUD();drawMinimap();syncSoundButtons();syncGyroButtons();syncRadioButtons();syncControlMode();
 applyQuality(QUALITY.tier,true);
 fitRenderer();
 animate();
 /* world is built: finish the loading bar and offer TAP TO START */
 window.__gameReady=true;
 $("bootFill").style.width="100%";
-$("bootStatus").textContent="Taiyaar hai! Sound aur fullscreen ke liye tap karo 👇";
+$("bootStatus").textContent="Ready! Tap to start with sound and fullscreen 👇";
 $("tapStart").classList.add("ready");
 $("tapStart").onclick=function(){
   unlockAudio(true);            /* sound ON, with jingle + menu music */
   requestGyroPermission();      /* gyro aim permission (iOS needs this tap) */
   goFullscreenLandscape(true);  /* fullscreen + landscape lock (best effort) */
-  $("bootScreen").style.display="none";
-  $("startScreen").classList.remove("hidden");
-  setTimeout(fitRenderer,150);
+  fadeTransition(function(){
+    $("bootScreen").style.display="none";
+    $("startScreen").classList.remove("hidden");
+    setTimeout(fitRenderer,150);
+  });
 };
 },380);
 </script>
