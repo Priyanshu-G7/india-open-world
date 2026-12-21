@@ -291,6 +291,25 @@ body.compact #missionText{font-size:11px}
 body.compact #weapon{top:72px;right:8px}
 body.compact #stats{min-width:92px}
 body.compact #locName{font-size:13.5px}
+/* ---------- score / level / daily / share moments ---------- */
+#levelPlate{position:absolute;top:8px;left:50%;transform:translateX(-50%);text-align:center;min-width:168px;pointer-events:none}
+#levelLine{font-size:14px;font-weight:900;letter-spacing:.6px;text-shadow:0 1px 5px #000,0 0 14px rgba(0,0,0,.55);white-space:nowrap}
+#levelLine .lv{color:#ffd23f}
+#xpBar{height:6px;background:rgba(0,0,0,.45);border-radius:4px;margin-top:4px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+#xpFill{display:block;height:100%;width:0%;border-radius:4px;background:linear-gradient(90deg,#ff9933,#ffd23f,#3ddc68);transition:width .35s}
+#dailyText{font-size:11px;font-weight:800;color:#ffd27a;margin-top:3px;text-shadow:0 1px 5px #000,0 0 12px rgba(0,0,0,.6);line-height:1.3}
+#moment{position:absolute;left:50%;top:19%;transform:translate(-50%,-50%) scale(.9);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:8;width:max-content;max-width:92vw}
+#moment.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#momentTitle{font-size:clamp(26px,6vw,46px);font-weight:900;letter-spacing:1px;color:#ffd23f;text-shadow:0 3px 0 rgba(120,60,0,.85),0 6px 26px rgba(0,0,0,.75)}
+#momentSub{font-size:clamp(13px,2.6vw,17px);font-weight:800;color:#fff;text-shadow:0 2px 10px #000;margin-top:2px}
+#joyBase.sprint{border-color:#ffb347;box-shadow:0 0 0 4px rgba(255,153,51,.45),0 8px 24px rgba(0,0,0,.4)}
+#menuStats{font-size:14px;font-weight:800;color:#ffd27a;margin-top:8px;line-height:1.5}
+#bustWrap{top:112px}
+body.compact #levelPlate{top:5px;min-width:138px}
+body.compact #levelLine{font-size:12px}
+body.compact #bustWrap{top:92px}
+body.compact #dailyText{font-size:10px}
+@media (prefers-reduced-motion:reduce){#moment{transition:none}}
 @media (prefers-reduced-motion:reduce){#bootScreen .chakra,#tapStart,#bootScreen,#bootKicker,#bootTitle,#bootSub,#bootBar,#bootStatus,#bootCredit{animation:none}#fadeBlack{transition:none}}
 </style>
 </head>
@@ -311,7 +330,9 @@ body.compact #locName{font-size:13.5px}
       <div class="barLbl"><span>ARMOR</span><span id="arNum">60</span></div><div class="bar"><i id="arFill"></i></div>
     </div>
   </div>
-  <div id="mission" class="plate"><div id="missionTitle">MISSION</div><div id="missionText">Explore India</div><div id="missionDist"></div></div>
+  <div id="levelPlate" class="plate"><div id="levelLine"><span class="lv">LV 1</span> &nbsp;⭐ 0</div><div id="xpBar"><i id="xpFill"></i></div></div>
+  <div id="mission" class="plate"><div id="missionTitle">MISSION</div><div id="missionText">Explore India</div><div id="missionDist"></div><div id="dailyText"></div></div>
+  <div id="moment"><div id="momentTitle"></div><div id="momentSub"></div></div>
   <div id="weapon" class="plate"><div id="weaponName">PISTOL</div><div id="ammo">12 / ∞</div></div>
   <div id="minimapWrap" role="button" aria-label="Open full map" title="Tap for full map"><canvas id="minimap" width="296" height="296"></canvas><span id="minimapLbl">MAP</span></div>
   <div id="radioPlate" class="plate hidden">♪ RETRO RADIO</div>
@@ -379,9 +400,9 @@ body.compact #locName{font-size:13.5px}
       <button class="chip" id="openMapBtn">🗺 All Cities / Map</button>
     </div>
     <div class="keys">
-      <b>W A S D</b> move &nbsp;<b>Shift</b> run &nbsp;<b>Space</b> jump &nbsp;<b>F</b> enter / exit vehicle &nbsp;<b>Mouse drag</b> camera<br/>
-      <b>AIM</b> tap once to lock aim, tap again to release &nbsp;<b>FIRE</b> shoot &nbsp;<b>R</b> reload &nbsp;<b>1 2 3</b> weapon &nbsp;<b>M</b> map &nbsp;<b>C</b> camera &nbsp;<b>H</b> horn &nbsp;<b>B</b> car radio &nbsp;<b>E</b> shop / repair<br/>
-      On a phone, use the joystick and on-screen controls. Driving shows its own steering and pedal controls. The game always plays in landscape — turn your phone sideways.
+      <b>W A S D / ↑←↓→</b> move &nbsp;<b>Shift</b> run &nbsp;<b>Space</b> jump / handbrake &nbsp;<b>Enter</b> or <b>C</b> enter / exit car &nbsp;<b>F</b> fire &nbsp;<b>Mouse drag</b> camera, <b>click</b> shoot<br/>
+      <b>R</b> reload &nbsp;<b>Q</b> aim &nbsp;<b>1 2 3 / Tab</b> weapon &nbsp;<b>M</b> map &nbsp;<b>Esc / P</b> pause &nbsp;<b>V</b> camera &nbsp;<b>H</b> horn &nbsp;<b>B</b> car radio &nbsp;<b>E</b> shop / repair<br/>
+      On a phone: push the joystick a little to walk, push it fully to run. Tap <b>RUN</b> to sprint — touching the joystick again turns RUN off. Peaceful start: police come only if you commit a crime.
     </div>
     </div>
     </div>
@@ -403,7 +424,8 @@ body.compact #locName{font-size:13.5px}
   <div class="card panel">
     <button class="closeX" data-close="menuScreen">✕</button>
     <h2>Activities &amp; Settings</h2>
-    <div class="sub">Choose an activity — highway race, delivery job, gang fight, Bihar tour and more.</div>
+    <div id="menuStats"></div>
+    <div class="sub">Choose an activity — highway race, delivery job, gang fight, Bihar tour and more. Complete missions, drive and escape the police to earn score, XP and levels.</div>
     <div class="row">
       <button class="chip" id="actRace">🏁 Highway Race</button>
       <button class="chip" id="actDelivery">📦 Delivery Job</button>
@@ -411,6 +433,7 @@ body.compact #locName{font-size:13.5px}
       <button class="chip" id="actRange">🎯 Shooting Range</button>
       <button class="chip bihar" id="actBihar">🧡 Bihar Tour</button>
       <button class="chip" id="actTaxi">🚕 Taxi Ride</button>
+      <button class="chip" id="actEscape">🚔 Police Escape</button>
     </div>
     <div class="row">
       <button class="chip" id="setOutfit">👕 Change Outfit</button>
@@ -437,7 +460,10 @@ body.compact #locName{font-size:13.5px}
       <button class="chip" id="setCtlOpacity">◐ Button Opacity: High</button>
       <button class="chip" id="setRadio">♪ Music: On</button>
     </div>
-    <div class="keys">Your current mission is shown on the left. Follow the yellow marker. Shooting or running people over raises your ★ wanted level — the police will chase you, but arrest takes time: run, drive away or fight back to break the arrest meter. Tap AIM once to lock your aim forward; tap it again to release.</div>
+    <div class="keys">
+      <b>Laptop:</b> <b>W A S D / arrows</b> move &nbsp;<b>Shift</b> run &nbsp;<b>Space</b> jump / handbrake &nbsp;<b>Enter / C</b> enter-exit car &nbsp;<b>F</b> fire &nbsp;<b>R</b> reload &nbsp;<b>Q</b> aim &nbsp;<b>1 2 3</b> weapon &nbsp;<b>M</b> map &nbsp;<b>Esc / P</b> pause &nbsp;<b>V</b> camera &nbsp;<b>H</b> horn &nbsp;<b>B</b> radio &nbsp;<b>E</b> shop<br/>
+      <b>Phone:</b> joystick a little = walk, joystick fully pushed = run. Tap RUN to sprint; touching the joystick again turns RUN off. Follow the yellow mission marker. Police chase you only after a crime (hitting people, officers or a hard crash) — escape far enough and they give up, earning big score.
+    </div>
   </div>
 </div>
 
@@ -810,12 +836,20 @@ function signBoard(text,w,h,bg,fg){var __k=text+"|"+(bg||"");if(__signCache[__k]
 /* colliders: spatial hash */
 var colliders={},CELL=44;
 function addCollider(x,z,r){var k=Math.floor(x/CELL)+","+Math.floor(z/CELL);(colliders[k]=colliders[k]||[]).push({x:x,z:z,r:r})}
+function addBoxCollider(x,z,hw,hd,rot){
+  var k=Math.floor(x/CELL)+","+Math.floor(z/CELL);
+  (colliders[k]=colliders[k]||[]).push({x:x,z:z,hw:hw,hd:hd,rot:rot||0,box:true,r:Math.hypot(hw,hd)});
+}
 function pointInCollider(x,z,pad){
   var cx=Math.floor(x/CELL),cz=Math.floor(z/CELL);
   for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++){
     var list=colliders[(cx+i)+","+(cz+j)];if(!list)continue;
     for(var n=0;n<list.length;n++){var c=list[n];
-      if(dist2(x,z,c.x,c.z)<(c.r+pad)*(c.r+pad))return true}
+      if(c.box){
+        var dx=x-c.x,dz=z-c.z,cs=Math.cos(c.rot),sn=Math.sin(c.rot);
+        var lx=dx*cs-dz*sn,lz=dx*sn+dz*cs;
+        if(Math.abs(lx)<c.hw+pad&&Math.abs(lz)<c.hd+pad)return true;
+      }else if(dist2(x,z,c.x,c.z)<(c.r+pad)*(c.r+pad))return true}
   }
   return false;
 }
@@ -823,8 +857,73 @@ function collide(pos,rad){
   var cx=Math.floor(pos.x/CELL),cz=Math.floor(pos.z/CELL);
   for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++){
     var list=colliders[(cx+i)+","+(cz+j)];if(!list)continue;
-    for(var n=0;n<list.length;n++){var c=list[n],dx=pos.x-c.x,dz=pos.z-c.z,rr=c.r+rad,d2=dx*dx+dz*dz;
-      if(d2<rr*rr&&d2>0.0001){var d=Math.sqrt(d2);pos.x=c.x+dx/d*rr;pos.z=c.z+dz/d*rr}}
+    for(var n=0;n<list.length;n++){var c=list[n],dx=pos.x-c.x,dz=pos.z-c.z;
+      if(c.box){
+        /* true rectangle: only pushes when actually touching the walls */
+        var cs=Math.cos(c.rot),sn=Math.sin(c.rot);
+        var lx=dx*cs-dz*sn,lz=dx*sn+dz*cs;
+        var qx=clamp(lx,-c.hw,c.hw),qz=clamp(lz,-c.hd,c.hd);
+        var ex=lx-qx,ez=lz-qz,d2=ex*ex+ez*ez;
+        if(d2>0.000001){
+          if(d2<rad*rad){var d=Math.sqrt(d2),push=(rad-d)/d;
+            var wx=ex*cs+ez*sn,wz=-ex*sn+ez*cs;
+            pos.x+=wx*push;pos.z+=wz*push}
+        }else{
+          var px=c.hw+rad-Math.abs(lx),pz=c.hd+rad-Math.abs(lz);
+          var nlx=lx,nlz=lz;
+          if(px<pz)nlx=(lx<0?-1:1)*(c.hw+rad);else nlz=(lz<0?-1:1)*(c.hd+rad);
+          pos.x=c.x+nlx*cs+nlz*sn;pos.z=c.z-nlx*sn+nlz*cs;
+        }
+      }else{
+        var rr=c.r+rad,dd2=dx*dx+dz*dz;
+        if(dd2<rr*rr&&dd2>0.0001){var dd=Math.sqrt(dd2);pos.x=c.x+dx/dd*rr;pos.z=c.z+dz/dd*rr}
+      }}
+  }
+}
+/* ---- accurate oriented-box (OBB) vehicle collision ----
+   Cars collide only when their real rectangles overlap — passing in the
+   next lane or parking nearby never triggers a crash. */
+function obbOverlap(ax,az,aHead,aLen,aWid,bx,bz,bHead,bLen,bWid){
+  var aFx=Math.sin(aHead),aFz=Math.cos(aHead),aRx=Math.cos(aHead),aRz=-Math.sin(aHead);
+  var bFx=Math.sin(bHead),bFz=Math.cos(bHead),bRx=Math.cos(bHead),bRz=-Math.sin(bHead);
+  var dx=bx-ax,dz=bz-az,ahl=aLen*0.485,ahw=aWid*0.485,bhl=bLen*0.485,bhw=bWid*0.485;
+  var axes=[[aFx,aFz],[aRx,aRz],[bFx,bFz],[bRx,bRz]],minPen=1e9,minAx=0,minAz=0;
+  for(var i=0;i<4;i++){
+    var ux=axes[i][0],uz=axes[i][1];
+    var ra=ahl*Math.abs(ux*aFx+uz*aFz)+ahw*Math.abs(ux*aRx+uz*aRz);
+    var rb=bhl*Math.abs(ux*bFx+uz*bFz)+bhw*Math.abs(ux*bRx+uz*bRz);
+    var dist=dx*ux+dz*uz,pen=ra+rb-Math.abs(dist);
+    if(pen<=0)return null; /* separated on this axis: no touch */
+    if(pen<minPen){minPen=pen;var sgn=dist<0?-1:1;minAx=ux*sgn;minAz=uz*sgn}
+  }
+  return {pen:minPen,nx:minAx,nz:minAz};
+}
+function pointInVehicle(x,z,v,pad){
+  var dx=x-v.root.position.x,dz=z-v.root.position.z;
+  var fx=Math.sin(v.heading),fz=Math.cos(v.heading),rx=Math.cos(v.heading),rz=-Math.sin(v.heading);
+  var lf=dx*fx+dz*fz,lr=dx*rx+dz*rz;
+  return Math.abs(lf)<v.spec.len/2+(pad||0)&&Math.abs(lr)<v.spec.wid/2+(pad||0);
+}
+/* push a point (player on foot) out of a vehicle rectangle */
+function pushOutOfVehicle(pos,v,pad){
+  var dx=pos.x-v.root.position.x,dz=pos.z-v.root.position.z;
+  var fx=Math.sin(v.heading),fz=Math.cos(v.heading),rx=Math.cos(v.heading),rz=-Math.sin(v.heading);
+  var lf=dx*fx+dz*fz,lr=dx*rx+dz*rz,hl=v.spec.len/2+pad,hw=v.spec.wid/2+pad;
+  if(Math.abs(lf)>=hl||Math.abs(lr)>=hw)return;
+  var pf=hl-Math.abs(lf),pr=hw-Math.abs(lr);
+  if(pf<pr)lf=(lf<0?-hl:hl);else lr=(lr<0?-hw:hw);
+  pos.x=v.root.position.x+fx*lf+rx*lr;
+  pos.z=v.root.position.z+fz*lf+rz*lr;
+}
+/* vehicle vs buildings: sample front/centre/rear so the nose and tail
+   respect walls, while the sides can pass close without invisible hits */
+function collideVehicle(v){
+  var fx=Math.sin(v.heading),fz=Math.cos(v.heading),rad=v.spec.wid/2;
+  var offs=[v.spec.len*0.34,0,-v.spec.len*0.34];
+  for(var i=0;i<3;i++){
+    var tp={x:v.root.position.x+fx*offs[i],z:v.root.position.z+fz*offs[i]};
+    var ox=tp.x,oz=tp.z;collide(tp,rad);
+    v.root.position.x+=tp.x-ox;v.root.position.z+=tp.z-oz;
   }
 }
 /* ============ TERRAIN: full India ============ */
@@ -1124,7 +1223,7 @@ function windowTexture(){
         dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);dummy.updateMatrix();tankInst.setMatrixAt(tankN++,dummy.matrix)}
       if(Math.random()<0.45){dummy.position.set(bx+rand(-bw/3,bw/3),bh+1.3,bz+rand(-bd/3,bd/3));
         dummy.scale.set(1,1,1);dummy.rotation.set(0,rand(0,3),0);dummy.updateMatrix();acInst.setMatrixAt(acN++,dummy.matrix)}
-      addCollider(bx,bz,Math.max(bw,bd)*0.6);
+      addBoxCollider(bx,bz,bw/2,bd/2,rot);
       placedPts.push([bx,bz,Math.max(bw,bd)]);
       idx++;placed++;
     }
@@ -1664,7 +1763,7 @@ function templeShikhara(parent,x,z,h,color){
       wh.rotation.z=Math.PI/2;wh.position.set(wx,0.34,0.55);wh.castShadow=true;grp.add(wh);
       var leg=box(0.08,0.5,0.08,mat(0x444c55,0.6,0.5));leg.position.set(wx,0.25,-0.55);grp.add(leg)});
     var board=signBoard(label,2.2,0.5,"#c0392b","#fff");board.position.set(0,1.05,0.72);grp.add(board);
-    addCollider(parent.position.x+x,parent.position.z+z,1.7);
+    addBoxCollider(parent.position.x+x,parent.position.z+z,1.3,0.75,ry);
   }
   function kirana(parent,x,z,ry,name){
     var grp=new THREE.Group();grp.position.set(x,0,z);grp.rotation.y=ry;parent.add(grp);
@@ -1680,7 +1779,7 @@ function templeShikhara(parent,x,z,h,color){
     for(var hp=0;hp<6;hp++){var hang=box(0.34,0.46,0.08,mat(pick(goodsCols),0.65));
       hang.position.set(-2.1+hp*0.84,2.32,2.95);grp.add(hang)}
     var board=signBoard(name,4.8,0.85,"#14532d","#fff");board.position.set(0,3.95,1.4);grp.add(board);
-    addCollider(parent.position.x+x,parent.position.z+z,3.4);
+    addBoxCollider(parent.position.x+x,parent.position.z+z,2.7,1.9,ry);
   }
   function busStop(parent,x,z,ry){
     var grp=new THREE.Group();grp.position.set(x,0,z);grp.rotation.y=ry;parent.add(grp);
@@ -1691,7 +1790,7 @@ function templeShikhara(parent,x,z,h,color){
     for(var sl=0;sl<3;sl++){var slat=box(4.6,0.09,0.34,mat(0x8a5a34,0.8));
       slat.position.set(0,0.62,-0.45+sl*0.38);grp.add(slat)}
     var board=signBoard("BUS STOP",2.1,0.52,"#1456c8","#fff");board.position.set(0,2.45,0.95);grp.add(board);
-    addCollider(parent.position.x+x,parent.position.z+z,2.6);
+    addBoxCollider(parent.position.x+x,parent.position.z+z,2.9,1.15,ry);
   }
   function roadSign(parent,x,z,ry,tex){
     var grp=new THREE.Group();grp.position.set(x,0,z);grp.rotation.y=ry;parent.add(grp);
@@ -1719,7 +1818,7 @@ function templeShikhara(parent,x,z,h,color){
         blk.position.set(dx,0.29,0);grp.add(blk);
         var refl=box(0.3,0.16,0.76,new THREE.MeshStandardMaterial({color:0xffa02a,emissive:0xcc6a00,emissiveIntensity:0.7}));
         refl.position.set(dx,0.66,0);grp.add(refl);
-        addCollider(c.x+dx,c.z,1.5);
+        addBoxCollider(c.x+dx,c.z,1.25,0.4,0);
       }
     }
     var carts=full?[[-30,-1,0xd92a2a,"CHAT • चाट"],[-19,1,0xf2c81e,"LITTI CHOKHA"],[21,-1,0x1e7a46,"TEA • चाय"],[33,1,0xe8762c,"MOMOS • मोमोज़"],[44,-1,0x2456a8,"JUICE • जूस"]]
@@ -2264,7 +2363,8 @@ var G={
   pos:new THREE.Vector3(),velY:0,onGround:true,heading:0,camYaw:0,camPitch:0.52,camMode:0,
   inVehicle:null,aiming:false,firing:false,weapon:0,reloadT:0,fireT:0,
   outfitIdx:0,skinIdx:0,timeOfDay:0.36,weather:0,sound:true,dead:false,
-  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,escapeT:0,shake:0,nearShop:null,gyro:true,radio:true,lastCamDrag:-9
+  missionIdx:0,mission:null,activity:null,kills:0,coins:0,bust:0,escapeT:0,shake:0,nearShop:null,gyro:true,radio:true,lastCamDrag:-9,
+  score:0,xp:0,level:1,bestScore:0,driveMile:0,speedMoment:false,daily:null
 };
 var WEAPONS=[
  {name:"PISTOL",dmg:26,rate:0.32,mag:12,ammo:12,spread:0.012,auto:false,sound:520},
@@ -2332,7 +2432,8 @@ function clearTransientState(){
     if(typeof syncAimButton==="function")syncAimButton();
     if(typeof syncRunButton==="function")syncRunButton()}
   if(typeof driveInput!=="undefined")driveInput.accel=driveInput.brake=driveInput.left=driveInput.right=driveInput.handbrake=false;
-  if(typeof joy!=="undefined"){joy.x=joy.y=0;joy.active=false}
+  if(typeof joy!=="undefined"){joy.x=joy.y=0;joy.active=false;joy.mag=0;joySprint=false;
+    var jb=$("joyBase");if(jb)jb.classList.remove("sprint")}
 }
 function placeOnRoad(v,c,parked){
   var horiz=Math.random()<0.5;
@@ -2744,12 +2845,73 @@ function die(title,text){
   G.dead=true;G.playing=false;clearPoliceState();
   var bw2=$("bustWrap");if(bw2)bw2.classList.add("hidden");
   if(G.inVehicle)exitVehicle(true);
-  $("endTitle").textContent=title;$("endText").textContent=text;
+  $("endTitle").textContent=title;
+  $("endText").textContent=text+"  Score ⭐ "+G.score.toLocaleString("en-IN")+"  •  Level "+G.level+"  •  Best ⭐ "+G.bestScore.toLocaleString("en-IN");
   $("endScreen").classList.remove("hidden");
   addMoney(-500);
 }
+/* ============ SCORE, XP, LEVELS, DAILY MISSION ============ */
+var momentT=null;
+function showMoment(title,sub,ms){
+  var m=$("moment");if(!m)return;
+  $("momentTitle").textContent=title;$("momentSub").textContent=sub||"";
+  m.classList.add("show");clearTimeout(momentT);
+  momentT=setTimeout(function(){m.classList.remove("show")},ms||2600);
+}
+function xpNextFor(level){return 80+level*40}
+function addScore(pts,xp){
+  G.score=Math.max(0,G.score+(pts||0));
+  if(G.score>G.bestScore)G.bestScore=G.score;
+  G.xp+=(xp||0);
+  var leveled=false;
+  while(G.xp>=xpNextFor(G.level)){
+    G.xp-=xpNextFor(G.level);G.level++;leveled=true;
+    var reward=400*G.level;G.money+=reward;
+    showMoment("🎉 LEVEL "+G.level+"!","Level up reward +"+fmt(reward)+"  •  Score ⭐ "+G.score.toLocaleString("en-IN"),3200);
+  }
+  if(leveled)sndMission();
+  updateHUD();
+}
+var DAILY_POOL=[
+  {type:"coins",target:5,label:"Collect 5 coins"},
+  {type:"drive",target:2000,label:"Drive 2 km"},
+  {type:"targets",target:6,label:"Knock down 6 shooting targets"},
+  {type:"mission",target:1,label:"Complete 1 mission"},
+  {type:"checkpoints",target:6,label:"Clear 6 race checkpoints"},
+  {type:"escape",target:1,label:"Escape the police once"}
+];
+function initDaily(){
+  var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+  var base=DAILY_POOL[seed%DAILY_POOL.length];
+  G.daily={type:base.type,target:base.target,label:base.label,progress:0,done:false};
+}
+function dailyProgress(type,n){
+  var d=G.daily;if(!d||d.done||d.type!==type)return;
+  d.progress+=(n||1);
+  if(d.progress>=d.target){
+    d.done=true;G.money+=2000;
+    showMoment("🏆 DAILY MISSION COMPLETE!",d.label+"  •  +"+fmt(2000)+"  •  +1,000 pts",3600);
+    sndMission();addScore(1000,80);
+  }else updateHUD();
+}
+function awardEscape(stars,fullChase){
+  if(fullChase){
+    var pts=400*stars;
+    addScore(pts,45*stars);
+    showMoment("🏆 POLICE ESCAPE!","You lost the "+stars+"★ chase  •  +"+pts.toLocaleString("en-IN")+" pts  •  Score ⭐ "+G.score.toLocaleString("en-IN"),3400);
+  }else addScore(150,15);
+  dailyProgress("escape",1);
+}
+initDaily();
 function updateHUD(){
   $("money").textContent=fmt(G.money);
+  var ll=$("levelLine");
+  if(ll)ll.innerHTML='<span class="lv">LV '+G.level+'</span> &nbsp;⭐ '+G.score.toLocaleString("en-IN");
+  var xf=$("xpFill");
+  if(xf)xf.style.width=clamp(G.xp/xpNextFor(G.level)*100,0,100)+"%";
+  var dtEl=$("dailyText");
+  if(dtEl&&G.daily)dtEl.textContent=G.daily.done?"🏆 Daily done: "+G.daily.label:
+    "📅 Daily: "+G.daily.label+" ("+Math.min(Math.floor(G.daily.progress),G.daily.target)+"/"+G.daily.target+")";
   $("hpFill").style.width=clamp(G.hp,0,100)+"%";$("hpNum").textContent=Math.round(G.hp);
   $("arFill").style.width=clamp(G.armor,0,100)+"%";$("arNum").textContent=Math.round(G.armor);
   var stars=$("wanted").children;
@@ -2762,7 +2924,7 @@ function updateHUD(){
 function cityPos(name){var c=cityByName[name];return {x:c.x,z:c.z,city:c}}
 var MISSIONS=[
  {title:"MISSION 1 • PATNA",text:"Reach the Golghar — follow the yellow marker",type:"reach",at:function(){var c=cityByName["Patna"];return{x:c.x-16,z:c.z-6}},reward:500},
- {title:"MISSION 2 • FIND A VEHICLE",text:"Find a vehicle and get in (F / ENTER CAR button)",type:"enterCar",reward:500},
+ {title:"MISSION 2 • FIND A VEHICLE",text:"Find a vehicle and get in (Enter / C key, or tap CAR)",type:"enterCar",reward:500},
  {title:"MISSION 3 • DRIVE",text:"Drive to Hajipur — cross the Gandhi Setu bridge!",type:"reachCar",at:function(){return cityPos("Hajipur")},reward:1200},
  {title:"MISSION 4 • MARKSMAN",text:"Knock down 4 targets at the Patna shooting range (AIM + FIRE)",type:"targets",count:4,at:function(){var c=cityByName["Patna"];return{x:c.x-20,z:c.z+60}},reward:1500},
  {title:"MISSION 5 • BIHAR ACTION",text:"Face the gang in Muzaffarpur — defeat 3 of them!",type:"gang",city:"Muzaffarpur",count:3,reward:3000},
@@ -2788,7 +2950,10 @@ function setMission(m){
 function completeMission(){
   var m=G.mission;if(!m)return;
   sndMission();addMoney(m.reward);
-  toast("✓ Mission Complete! +"+fmt(m.reward),3400);
+  var pts=250+Math.round(m.reward/2);
+  toast("✓ Mission Complete! +"+fmt(m.reward)+"  •  +"+pts.toLocaleString("en-IN")+" pts",3400);
+  addScore(pts,Math.max(20,Math.round(m.reward/25)));
+  dailyProgress("mission",1);
   G.activity=null;
   if(m.isActivity){setMission(MISSIONS[G.missionIdx]||null);return}
   G.missionIdx++;
@@ -2801,20 +2966,21 @@ function checkMission(dt){
   __missionUiT-=dt;
   if(__missionUiT<=0){__missionUiT=0.25;
     $("missionDist").textContent=m.atPos?("📍 "+(d>1000?(d/100).toFixed(1)+" km":Math.round(d)+" m")+(m.count?("  •  "+(m.progress||0)+"/"+m.count):"")):""}
-  if(m.type==="reach"&&d<9)completeMission();
+  if(m.type==="escape"&&m.started&&G.wanted===0)completeMission();
+  else if(m.type==="reach"&&d<9)completeMission();
   else if(m.type==="reachCar"&&d<13&&G.inVehicle)completeMission();
   else if(m.type==="enterCar"&&G.inVehicle)completeMission();
   else if(m.type==="targets"&&(m.progress||0)>=m.count)completeMission();
   else if(m.type==="gang"){
     if(!m.started&&d<85){m.started=true;spawnGangNear(m.atPos.x,m.atPos.z,m.count+2,m.city);
-      toast("💥 The gang is here! Tap AIM, then FIRE!",2800);addWanted(1)}
+      toast("💥 The gang is here! Tap AIM, then FIRE!",2800)}
     if((m.progress||0)>=m.count)completeMission();
   }
   else if(m.type==="checkpoints"){
     var cp=m.points[m.progress||0];
     if(cp){marker.position.set(cp.x,0,cp.z);marker.visible=true;
       $("missionDist").textContent="🏁 Checkpoint "+((m.progress||0)+1)+"/"+m.points.length+"  •  "+Math.round(Math.hypot(G.pos.x-cp.x,G.pos.z-cp.z))+" m";
-      if(Math.hypot(G.pos.x-cp.x,G.pos.z-cp.z)<11){m.progress++;sndPickup();toast("Checkpoint! "+m.progress+"/"+m.points.length,1400);
+      if(Math.hypot(G.pos.x-cp.x,G.pos.z-cp.z)<11){m.progress++;sndPickup();toast("Checkpoint! "+m.progress+"/"+m.points.length+"  •  +50 pts",1400);addScore(50,5);dailyProgress("checkpoints",1);
         if(m.progress>=m.points.length)completeMission()}}
   }
 }
@@ -2845,6 +3011,10 @@ function startActivity(kind){
     var pts2=tour.map(function(n){var c=cityByName[n];return{x:c.x,z:c.z}});
     setMission({title:"🧡 BIHAR TOUR",text:"Tour the cities of Bihar: Patna → Hajipur → Muzaffarpur → Darbhanga → Purnia → Bhagalpur → Gaya → Patna",type:"checkpoints",points:pts2,reward:8000,isActivity:true});
     toast("Bihar Tour started! First checkpoint: Patna.",2800);
+  }else if(kind==="escape"){
+    setMission({title:"🚔 POLICE ESCAPE",text:"The police are after you — drive far away until they give up!",type:"escape",reward:3000,isActivity:true});
+    G.mission.started=true;addWanted(2);
+    toast("🚔 Police chase started — get in a car and escape!",3000);
   }else if(kind==="taxi"){
     var dest3=pick(CITIES.filter(function(c){return c.state==="Bihar"&&c.name!==near.name}));
     setMission({title:"🚕 TAXI RIDE",text:"Take your passenger to "+dest3.name+" (a vehicle is required)",type:"reachCar",at:function(){return{x:dest3.x,z:dest3.z}},reward:1800,isActivity:true});
@@ -3052,24 +3222,51 @@ function buildCityList(filter){
   if(!list.children.length)list.innerHTML="<div style='color:#cfe3f5;padding:10px'>No cities found.</div>";
 }
 /* ============ INPUT ============ */
-var keys={},joy={x:0,y:0,active:false},touchRun=false,touchAim=false,touchFire=false;
+var keys={},joy={x:0,y:0,active:false,mag:0},touchRun=false,touchAim=false,touchFire=false,joySprint=false;
 var driveInput={accel:false,brake:false,left:false,right:false,handbrake:false};
+/* Laptop shortcuts: WASD/arrows move, Shift run, Space jump,
+   Enter or C = enter/exit car, F fire, R reload, Q aim, M map,
+   Esc/P pause, V camera, H horn, B radio, E shop, 1/2/3 weapons. */
 addEventListener("keydown",function(e){
+  if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")){
+    if(e.code==="Escape")e.target.blur();
+    return;
+  }
   keys[e.code]=true;
-  if(!G.playing)return;
-  if(e.code==="KeyF")toggleVehicle();
-  if(e.code==="KeyE")interact();
-  if(e.code==="KeyR")startReload();
-  if(e.code==="KeyC")cycleCam();
-  if(e.code==="KeyH"&&G.inVehicle)sndHorn();
-  if(e.code==="KeyB")toggleRadio();
-  if(e.code==="KeyQ")toggleAim();
-  if(e.code==="Tab"){e.preventDefault();switchWeapon((G.weapon+1)%3)}
-  if(e.code==="KeyM")openMap();
-  if(e.code==="Digit1")switchWeapon(0);
-  if(e.code==="Digit2")switchWeapon(1);
-  if(e.code==="Digit3")switchWeapon(2);
-  if(e.code==="Space")e.preventDefault();
+  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Tab"].indexOf(e.code)>=0)e.preventDefault();
+  if(e.repeat)return;
+  if(!G.playing){
+    if(e.code==="Enter"){
+      if($("bootScreen").style.display!=="none"&&$("tapStart").classList.contains("ready"))$("tapStart").click();
+      else if(!$("endScreen").classList.contains("hidden"))$("respawnBtn").click();
+      else if(!$("startScreen").classList.contains("hidden"))$("playPatna").click();
+    }
+    return;
+  }
+  if(e.code==="Escape"||e.code==="KeyP"){
+    if(!$("mapScreen").classList.contains("hidden")){$("mapScreen").classList.add("hidden");G.paused=false}
+    else if(!$("menuScreen").classList.contains("hidden")){$("menuScreen").classList.add("hidden");G.paused=false}
+    else openMenu();
+    return;
+  }
+  if(e.code==="KeyM"&&!$("mapScreen").classList.contains("hidden")){
+    $("mapScreen").classList.add("hidden");G.paused=false;return;
+  }
+  if(G.paused)return;
+  if(e.code==="Enter"||e.code==="KeyC")toggleVehicle();
+  else if(e.code==="KeyF"){if(!G.inVehicle)shoot()}
+  else if(e.code==="KeyE")interact();
+  else if(e.code==="KeyR")startReload();
+  else if(e.code==="KeyV")cycleCam();
+  else if(e.code==="KeyH"&&G.inVehicle)sndHorn();
+  else if(e.code==="KeyB")toggleRadio();
+  else if(e.code==="KeyQ")toggleAim();
+  else if(e.code==="Tab")switchWeapon((G.weapon+1)%3);
+  else if(e.code==="KeyM")openMap();
+  else if(e.code==="Digit1")switchWeapon(0);
+  else if(e.code==="Digit2")switchWeapon(1);
+  else if(e.code==="Digit3")switchWeapon(2);
+  else if(e.code==="Space"&&!G.inVehicle)jump();
 });
 addEventListener("keyup",function(e){keys[e.code]=false});
 var dragging=false,lastPX=0,lastPY=0;
@@ -3119,19 +3316,26 @@ renderer.domElement.addEventListener("touchend",function(e){
 (function(){
   var base=$("joyBase"),knob=$("joyKnob"),joyId=null;
   function setKnob(dx,dy){knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))"}
-  base.addEventListener("touchstart",function(e){e.preventDefault();unlockAudio(false);joyId=e.changedTouches[0].identifier;move(e.changedTouches[0])},{passive:false});
+  function joyTouchStart(){
+    /* touching the joystick again turns the RUN button off automatically */
+    if(touchRun){touchRun=false;syncRunButton()}
+  }
+  base.addEventListener("touchstart",function(e){e.preventDefault();unlockAudio(false);joyTouchStart();joyId=e.changedTouches[0].identifier;move(e.changedTouches[0])},{passive:false});
   base.addEventListener("touchmove",function(e){e.preventDefault();for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===joyId)move(e.changedTouches[i])},{passive:false});
-  function end(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===joyId){joyId=null;joy.x=joy.y=0;joy.active=false;setKnob(0,0)}}
+  function end(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===joyId){joyId=null;joy.x=joy.y=0;joy.active=false;joy.mag=0;joySprint=false;base.classList.remove("sprint");syncRunButton();setKnob(0,0)}}
   base.addEventListener("touchend",end);base.addEventListener("touchcancel",end);
-  base.addEventListener("mousedown",function(e){joyId="mouse";move(e)});
+  base.addEventListener("mousedown",function(e){joyTouchStart();joyId="mouse";move(e)});
   addEventListener("mousemove",function(e){if(joyId==="mouse")move(e)});
-  addEventListener("mouseup",function(){if(joyId==="mouse"){joyId=null;joy.x=joy.y=0;joy.active=false;setKnob(0,0)}});
+  addEventListener("mouseup",function(){if(joyId==="mouse"){joyId=null;joy.x=joy.y=0;joy.active=false;joy.mag=0;joySprint=false;base.classList.remove("sprint");syncRunButton();setKnob(0,0)}});
   function move(t){
     var r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
     var sd=stageDelta(t.clientX-cx,t.clientY-cy);
     var dx=sd.x,dy=sd.y,len=Math.hypot(dx,dy),max=r.width/2-8;
     if(len>max){dx=dx/len*max;dy=dy/len*max}
-    setKnob(dx,dy);joy.x=dx/max;joy.y=dy/max;joy.active=Math.hypot(joy.x,joy.y)>0.14;
+    setKnob(dx,dy);joy.x=dx/max;joy.y=dy/max;joy.mag=Math.hypot(joy.x,joy.y);joy.active=joy.mag>0.14;
+    /* push the joystick fully (far up / any direction) = automatic run */
+    var sprintNow=joy.mag>0.82&&!G.inVehicle;
+    if(sprintNow!==joySprint){joySprint=sprintNow;base.classList.toggle("sprint",sprintNow);syncRunButton()}
   }
 })();
 function bindHold(id,on,off){
@@ -3171,15 +3375,16 @@ bindHold("btnFire",function(){touchFire=true;if(!G.inVehicle)shoot()},function()
 bindTap("btnAim",toggleAim);
 function syncRunButton(){
   var el=$("btnRun");if(!el)return;
-  el.classList.toggle("active",touchRun);
-  el.setAttribute("aria-pressed",touchRun?"true":"false");
-  el.textContent=touchRun?"RUN!":"RUN";
+  var on=touchRun||joySprint;
+  el.classList.toggle("active",on);
+  el.setAttribute("aria-pressed",on?"true":"false");
+  el.textContent=on?"RUN!":"RUN";
 }
 function toggleRun(){
   if(G.inVehicle||!G.playing)return;
   touchRun=!touchRun;syncRunButton();
   beep(touchRun?760:520,0.08,"sine",0.07);
-  toast(touchRun?"🏃 Running — tap RUN again to stop":"Walking",1300);
+  toast(touchRun?"🏃 Running — tap RUN or touch the joystick to stop":"Walking",1600);
 }
 bindTap("btnRun",toggleRun);
 bindTap("btnJump",function(){jump()});
@@ -3209,7 +3414,8 @@ function syncControlMode(){
   $("speedo").classList.toggle("hidden",!driving);
   $("radioPlate").classList.toggle("hidden",!driving);
   $("weapon").classList.toggle("hidden",driving);
-  if(driving){touchAim=false;syncAimButton();touchRun=false;syncRunButton();joy.x=joy.y=0;joy.active=false}
+  if(driving){touchAim=false;syncAimButton();touchRun=false;joySprint=false;syncRunButton();joy.x=joy.y=0;joy.active=false;joy.mag=0;
+    var jb2=$("joyBase");if(jb2)jb2.classList.remove("sprint")}
   else{driveInput.accel=driveInput.brake=driveInput.left=driveInput.right=driveInput.handbrake=false}
   syncRadioButtons();
 }
@@ -3245,8 +3451,9 @@ function toggleVehicle(){
   G.inVehicle=v;v.occupied=true;v.traffic=false;v.speed=0;
   player.root.visible=v.type==="bike";
   $("vehName").textContent=v.spec.name;
-  syncControlMode();
-  toast("🚗 "+v.spec.name,1600);
+  syncControlMode();G.speedMoment=false;
+  toast("🚗 "+v.spec.name+"  •  Enter / C to get out",1800);
+  addScore(25,3);
   beep(180,0.3,"sawtooth",0.1,220);
   unlockAudio(false);startRadio();
   if(G.mission&&G.mission.type==="enterCar")checkMission(0);
@@ -3344,7 +3551,7 @@ function shoot(){
         if(g.hp<=0){g.active=false;G.kills++;addMoney(400);
           g.h.root.rotation.x=-Math.PI/2;g.h.root.position.y=0.35;
           setTimeout(function(){g.h.root.visible=false},2600);
-          toast("💥 Gang member down! +₹400",2000);sndMission();
+          toast("💥 Gang member down! +₹400  •  +300 pts",2000);sndMission();addScore(300,30);
           if(G.mission&&G.mission.type==="gang")G.mission.progress=(G.mission.progress||0)+1;
         }else toast("Hit! Gang HP "+Math.max(0,Math.round(g.hp)),900);
       }else if(bestAction.kind==="npc"){
@@ -3356,14 +3563,14 @@ function shoot(){
         var t=bestAction.t;t.hp--;
         burst(hitPoint,0xffd23f,9,3.6);
         if(t.hp<=0){t.down=true;t.respawnT=7;t.grp.rotation.x=-1.25;addMoney(150);sndPickup();
-          toast("🎯 Target down! +₹150",1600);
+          toast("🎯 Target down! +₹150  •  +150 pts",1600);addScore(150,15);dailyProgress("targets",1);
           if(G.mission&&G.mission.type==="targets")G.mission.progress=(G.mission.progress||0)+1;
         }else toast("🎯 Hit!",900);
       }else if(bestAction.kind==="officer"){
         var ov=bestAction.v,off=ov.officer;off.hp-=w.dmg;off.stun=0.7;
         burst(hitPoint,0xd92a2a,8,3.4);addWanted(1);
         if(off.hp<=0){off.state="down";off.t=14;off.h.root.rotation.x=-Math.PI/2;off.h.root.position.y=0.35;
-          toast("💥 Officer down — run!",2200);sndMission()}
+          toast("💥 Officer down — run!",2200);sndMission();addScore(200,20)}
         else toast("Officer hit!",900);
       }else if(bestAction.kind==="vehicle"){
         var v=bestAction.v;v.health-=w.dmg*0.8;burst(hitPoint,0xffb347,8,4);
@@ -3375,9 +3582,6 @@ function shoot(){
     spawnTracer(origin,hitPoint);
   }
   if(w.ammo===0)setTimeout(startReload,320);
-  /* shooting in a city draws police attention */
-  var near=nearestCity(G.pos.x,G.pos.z);
-  if(near.dist<near.city.radius&&Math.random()<0.16&&G.wanted<2)addWanted(1);
   panicNPCs();
 }
 function panicNPCs(){
@@ -3500,7 +3704,13 @@ function openMap(){
   try{drawIndiaMap($("bigMap"),true)}catch(e){}
   try{buildCityList(($("citySearch").value||"").toLowerCase())}catch(e){}
 }
-function openMenu(){$("menuScreen").classList.remove("hidden");G.paused=true}
+function openMenu(){
+  var ms=$("menuStats");
+  if(ms)ms.innerHTML="⭐ Score "+G.score.toLocaleString("en-IN")+" &nbsp;•&nbsp; Level "+G.level+
+    " &nbsp;•&nbsp; XP "+Math.floor(G.xp)+"/"+xpNextFor(G.level)+
+    (G.daily?"<br/>📅 Daily: "+G.daily.label+" — "+(G.daily.done?"done 🏆":Math.min(Math.floor(G.daily.progress),G.daily.target)+"/"+G.daily.target):"");
+  $("menuScreen").classList.remove("hidden");G.paused=true;
+}
 /* fade to black, run the change, fade back in */
 var __fading=false;
 function fadeTransition(fn){
@@ -3529,7 +3739,10 @@ function startGame(city){
     syncControlMode();
     updateHUD();
     var c=nearestCity(G.pos.x,G.pos.z).city;
-    toast("📍 "+c.name+" — red Scorpio ahead 🚗",2600);
+    /* peaceful start: explore freely, police only after a crime */
+    showMoment("📍 "+c.name.toUpperCase(),(G.mission?G.mission.text:"Explore India")+
+      (G.daily?"  •  📅 Daily: "+G.daily.label:""),3400);
+    toast("Red Scorpio ahead 🚗 — Enter / C or tap CAR to drive",3000);
     sndMission();
   });
 }
@@ -3550,6 +3763,7 @@ $("actGang").onclick=function(){startActivity("gang")};
 $("actRange").onclick=function(){startActivity("range")};
 $("actBihar").onclick=function(){startActivity("bihar")};
 $("actTaxi").onclick=function(){startActivity("taxi")};
+$("actEscape").onclick=function(){startActivity("escape")};
 $("setOutfit").onclick=function(){G.outfitIdx=(G.outfitIdx+1)%OUTFITS.length;applyOutfit();toast("👕 New outfit!",1600)};
 $("setSkin").onclick=function(){G.skinIdx=(G.skinIdx+1)%SKIN_TONES.length;applyOutfit();toast("🧑 Character look changed!",1600)};
 $("setWeather").onclick=function(){
@@ -3659,6 +3873,7 @@ function freshRestart(){
     if(G.inVehicle)exitVehicle(true);
     G.money=5000;G.hp=100;G.armor=60;G.dead=false;G.playing=true;G.paused=false;
     G.missionIdx=0;G.activity=null;G.kills=0;G.coins=0;G.velY=0;G.onGround=true;
+    G.score=0;G.xp=0;G.level=1;G.driveMile=0;G.speedMoment=false;initDaily();
     G.outfitIdx=0;G.skinIdx=0;G.camMode=0;G.weapon=0;
     WEAPONS.forEach(function(w){w.ammo=w.mag});
     player.gunModels.forEach(function(m,mi){m.visible=mi===0});
@@ -3676,6 +3891,7 @@ function freshRestart(){
     setMission(MISSIONS[0]);
     if(typeof ambushT!=="undefined")ambushT=55;
     syncControlMode();updateHUD();drawMinimap();
+    showMoment("📍 PATNA","Mission 1: Reach the Golghar  •  📅 Daily: "+(G.daily?G.daily.label:""),3400);
     toast("↻ Fresh start — Patna, Bihar. Red Scorpio ahead 🚗",3000);
     sndMission();
   });
@@ -3712,26 +3928,36 @@ function updatePlayer(dt){
   var aiming=(G.aiming||touchAim)&&!G.inVehicle;
   if(window.__aimShown!==aiming){window.__aimShown=aiming;$("crosshair").classList.toggle("hidden",!aiming)}
   player.gun.visible=true;
-  var run=keys["ShiftLeft"]||keys["ShiftRight"]||touchRun;
+  var joyMag=(joy.active&&!G.inVehicle)?Math.min(1,joy.mag||Math.hypot(joy.x,joy.y)):0;
+  var shiftRun=keys["ShiftLeft"]||keys["ShiftRight"];
+  /* joystick pushed fully = automatic sprint; pushed a little = walk */
+  var run=shiftRun||touchRun||joyMag>0.82;
   var ix=0,iz=0;
   if(keys["KeyW"]||keys["ArrowUp"])iz+=1;
   if(keys["KeyS"]||keys["ArrowDown"])iz-=1;
   if(keys["KeyD"]||keys["ArrowRight"])ix+=1;
   if(keys["KeyA"]||keys["ArrowLeft"])ix-=1;
   if(joy.active&&!G.inVehicle){ix+=joy.x;iz+=-joy.y}
-  /* RUN toggled on with no direction held: run straight ahead */
+  /* RUN tapped with no direction held: sprint straight ahead.
+     Touching the joystick turns RUN off, so it never runs forever. */
   if(touchRun&&!aiming&&!G.inVehicle&&Math.hypot(ix,iz)<=0.12)iz=1;
+  var rawIz=iz,inputMag=Math.min(1,Math.hypot(ix,iz));
   var moving=Math.hypot(ix,iz)>0.12;
-  G.sprinting=!!(run&&moving&&!aiming&&!G.inVehicle);
+  G.sprinting=false;
   var speed=0;
   if(!G.inVehicle){
-    var maxSpeed=aiming?4.2:(run?12.8:6.2);
     if(moving){
-      var len=Math.hypot(ix,iz);ix/=Math.max(1,len);iz/=Math.max(1,len);
+      var len=Math.hypot(ix,iz);ix/=len;iz/=len; /* pure direction; speed below is analog */
       var fx=Math.sin(G.camYaw),fz=Math.cos(G.camYaw);
       var rx=-Math.cos(G.camYaw),rz=Math.sin(G.camYaw);
       var mx=fx*iz+rx*ix,mz=fz*iz+rz*ix;
-      speed=maxSpeed*Math.min(1,len);
+      if(aiming)speed=4.2*Math.max(inputMag,0.35);
+      else if(joy.active&&!shiftRun&&!touchRun){
+        /* analog joystick: small push = slow walk, full push = sprint */
+        speed=joyMag<=0.68?6.4*(joyMag/0.68):6.4+6.4*((joyMag-0.68)/0.32);
+      }
+      else speed=(run?12.8:6.2)*(run?Math.max(inputMag,0.85):inputMag);
+      G.sprinting=speed>8.6&&!aiming;
       var nx=G.pos.x+mx*speed*dt,nz=G.pos.z+mz*speed*dt;
       if(playableArea(nx,nz)){G.pos.x=nx;G.pos.z=nz}
       else if(playableArea(nx,G.pos.z))G.pos.x=nx;
@@ -3740,8 +3966,8 @@ function updatePlayer(dt){
       if(!aiming)G.heading=angleLerp(G.heading,Math.atan2(mx,mz),Math.min(1,dt*11));
       /* GTA/PUBG follow camera: smoothly swings behind the character
          as he turns, unless the player just dragged/tilted the camera */
-      if(!aiming&&!dragging&&!camTouch&&elapsed-G.lastCamDrag>1.1&&iz>0.3){
-        G.camYaw=angleLerp(G.camYaw,G.heading,Math.min(1,dt*(0.7+iz*1.7)));
+      if(!aiming&&!dragging&&!camTouch&&elapsed-G.lastCamDrag>1.1&&rawIz>0.25){
+        G.camYaw=angleLerp(G.camYaw,G.heading,Math.min(1,dt*(0.7+Math.min(1,rawIz)*1.7)));
       }
     }
     if(aiming){
@@ -3755,12 +3981,17 @@ function updatePlayer(dt){
       if(G.pos.y<=0){G.pos.y=0;G.velY=0;G.onGround=true;burst(new THREE.Vector3(G.pos.x,0.2,G.pos.z),0xcbb59a,6,2)}
     }
     collide(G.pos,0.55);
+    for(var pvI=0;pvI<vehicles.length;pvI++){
+      var pvV=vehicles[pvI];
+      if(pvV.root.visible&&dist2(G.pos.x,G.pos.z,pvV.root.position.x,pvV.root.position.z)<64)
+        pushOutOfVehicle(G.pos,pvV,0.32);
+    }
     player.root.position.copy(G.pos);
     player.root.rotation.y=G.heading;
     animateHuman(player,moving?speed:0,dt,aiming,false,G.reloadT>0?1-G.reloadT/1.15:-1);
     if(!moving&&!aiming){player.armL.sh.rotation.x=Math.sin(elapsed*1.6)*0.05;player.armR.sh.rotation.x=-Math.sin(elapsed*1.6)*0.05}
     /* auto fire */
-    if((touchFire||G.aiming)&&WEAPONS[G.weapon].auto)shoot();
+    if((touchFire||G.aiming||keys["KeyF"])&&WEAPONS[G.weapon].auto)shoot();
   }else{
     updateDriving(dt);
   }
@@ -3799,7 +4030,7 @@ function updateDriving(dt){
   else if(playableArea(oldX,nz)){v.root.position.z=nz;v.speed*=0.72}
   else{v.speed*=0.3;if(elapsed%1<dt)toast("🌊 You have reached the coast — turn back towards land",1700)}
   var before={x:v.root.position.x,z:v.root.position.z};
-  collide(v.root.position,spec.wid*0.72);
+  collideVehicle(v);
   if(Math.hypot(v.root.position.x-before.x,v.root.position.z-before.z)>0.24&&Math.abs(oldSpeed)>9){
     v.speed*=0.32;v.health-=Math.abs(oldSpeed)*0.55;G.shake=Math.min(0.6,G.shake+0.34);
     noiseBurst(0.22,0.3,600);burst(v.root.position.clone().setY(1),0xffb347,12,5);
@@ -3811,6 +4042,13 @@ function updateDriving(dt){
   v.wheels.forEach(function(w){w.rotation.x+=v.speed*dt/0.42});
   v.steerWheels.forEach(function(w){w.rotation.y=-v.steer*0.48});
   G.pos.copy(v.root.position);G.heading=v.heading;
+  /* driving score: every 500 m, plus a 100 km/h moment */
+  G.driveMile+=Math.abs(v.speed)*dt;
+  if(G.driveMile>=500){G.driveMile-=500;addScore(50,5);dailyProgress("drive",500)}
+  if(!G.speedMoment&&Math.abs(v.speed)*3.1>=100){
+    G.speedMoment=true;addScore(200,20);
+    showMoment("⚡ 100 KM/H!","Full speed on Indian roads  •  +200 pts",2400);
+  }
   if(v.type==="bike"){
     player.root.position.set(v.root.position.x,0.52,v.root.position.z);
     player.root.rotation.y=v.heading;player.root.rotation.z=v.root.rotation.z;
@@ -3834,20 +4072,39 @@ function updateDriving(dt){
     noiseBurst(0.7,0.42,500);damagePlayer(26);exitVehicle(true);toast("🔥 The vehicle exploded! Run!",3000)}
   /* run over NPCs / hit traffic */
   npcs.forEach(function(n){
-    if(n.state!=="down"&&Math.abs(v.speed)>7&&dist2(n.pos.x,n.pos.z,G.pos.x,G.pos.z)<7){
+    if(n.state!=="down"&&Math.abs(v.speed)>7&&pointInVehicle(n.pos.x,n.pos.z,v,0.25)){
       n.state="down";n.fallT=7;n.h.root.rotation.x=-Math.PI/2;n.h.root.position.y=0.35;
       addWanted(1);G.shake+=0.2;noiseBurst(0.18,0.24,700);panicNPCs();
     }
   });
   vehicles.forEach(function(o){
+    o.hitCd=Math.max(0,(o.hitCd||0)-dt);
     if(o===v||!o.root.visible)return;
-    var rr=(spec.len+o.spec.len)*0.34;
-    if(dist2(o.root.position.x,o.root.position.z,G.pos.x,G.pos.z)<rr*rr&&Math.abs(v.speed)>5){
-      o.health-=Math.abs(v.speed)*0.7;v.health-=Math.abs(v.speed)*0.4;
-      o.root.position.x+=fx*1.6;o.root.position.z+=fz*1.6;o.heading+=rand(-0.5,0.5);
-      v.speed*=0.45;G.shake=Math.min(0.6,G.shake+0.3);noiseBurst(0.2,0.3,650);
+    /* broad check, then exact oriented-box overlap: nearby cars in the
+       next lane or parked close by NEVER count as a collision */
+    var broad=(spec.len+o.spec.len)*0.62;
+    if(dist2(o.root.position.x,o.root.position.z,G.pos.x,G.pos.z)>broad*broad)return;
+    var hit=obbOverlap(v.root.position.x,v.root.position.z,v.heading,spec.len,spec.wid,
+                       o.root.position.x,o.root.position.z,o.heading,o.spec.len,o.spec.wid);
+    if(!hit)return; /* rectangles are not touching: no crash */
+    var impact=Math.abs(v.speed);
+    /* separate the rectangles so they rest touching, not overlapping */
+    v.root.position.x-=hit.nx*hit.pen*0.65;v.root.position.z-=hit.nz*hit.pen*0.65;
+    o.root.position.x+=hit.nx*hit.pen*0.35;o.root.position.z+=hit.nz*hit.pen*0.35;
+    G.pos.copy(v.root.position);
+    if(impact>4&&o.hitCd<=0){
+      o.hitCd=0.9;
+      o.health-=impact*0.7;v.health-=impact*0.4;
+      o.heading+=rand(-0.22,0.22)*(impact/30);
+      v.speed*=impact>16?0.42:0.68;
+      G.shake=Math.min(0.6,G.shake+0.14+impact*0.008);noiseBurst(0.2,0.3,650);
       burst(G.pos.clone().setY(1),0xffd98a,10,5);
-      if(o.police)addWanted(1);else if(Math.random()<0.4)addWanted(1);
+      /* police only for a real crime: smashing a police car, or a
+         reckless high-speed crash. A gentle touch is just a touch. */
+      if(o.police&&impact>9)addWanted(1);
+      else if(impact>24&&Math.random()<0.5)addWanted(1);
+    }else if(impact<=4){
+      v.speed*=0.82; /* soft contact: slow a little, no damage, no police */
     }
   });
   /* camera follows behind vehicle (unless player dragged recently) */
@@ -3878,10 +4135,10 @@ function updateTraffic(dt){
     var nx=v.root.position.x+Math.sin(v.heading)*v.speed*dt;
     var nz=v.root.position.z+Math.cos(v.heading)*v.speed*dt;
     if(playableArea(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}else v.heading+=Math.PI;
-    collide(v.root.position,v.spec.wid*0.7);
+    collideVehicle(v);
     v.root.rotation.y=v.heading;
     v.wheels.forEach(function(w){w.rotation.x+=v.speed*dt/0.42});
-    if(!G.inVehicle&&d<3.4&&Math.abs(v.speed)>6){damagePlayer(12);G.pos.x+=Math.sin(v.heading)*5;G.pos.z+=Math.cos(v.heading)*5;toast("🚗 You were hit by a vehicle!",1800)}
+    if(!G.inVehicle&&Math.abs(v.speed)>6&&pointInVehicle(G.pos.x,G.pos.z,v,0.3)){damagePlayer(12);G.pos.x+=Math.sin(v.heading)*5;G.pos.z+=Math.cos(v.heading)*5;toast("🚗 You were hit by a vehicle!",1800)}
   });
 }
 function exitOfficer(v){
@@ -3935,9 +4192,9 @@ function updateOfficer(v,dt){
 function updatePolice(dt){
   var nearestOfficer=1e9,nearestCar=1e9,nearestThreat=1e9;
   var near=nearestCity(G.pos.x,G.pos.z);
-  var patrol=!G.wanted&&near.city.state==="Bihar"&&near.dist<near.city.radius+14;
-  /* 1 star = 1 car, 2-3 stars = 2 cars; a crowd only for big trouble */
-  var carCount=G.wanted>0?[0,1,2,2,3,4][G.wanted]:(patrol?1:0);
+  /* peaceful world: no police at all until the player commits a crime.
+     1 star = 1 car, 2-3 stars = 2 cars; a crowd only for big trouble */
+  var carCount=G.wanted>0?[0,1,2,2,3,4][G.wanted]:0;
   policeCars.forEach(function(v,i){
     var shouldShow=i<carCount;
     if(!shouldShow){
@@ -4003,7 +4260,7 @@ function updatePolice(dt){
     var nx=v.root.position.x+Math.sin(v.heading)*v.speed*dt;
     var nz=v.root.position.z+Math.cos(v.heading)*v.speed*dt;
     if(playableArea(nx,nz)){v.root.position.x=nx;v.root.position.z=nz}
-    collide(v.root.position,1.5);
+    collideVehicle(v);
     v.root.rotation.y=v.heading;
     v.wheels.forEach(function(w){w.rotation.x+=v.speed*dt/0.46});
     /* stopped near you on foot -> officer steps out and chases */
@@ -4046,7 +4303,9 @@ function updatePolice(dt){
       if(G.escapeT===0)toast("🏃 You are losing the police — keep going!",2200);
       G.escapeT+=dt;
       if(G.escapeT>=escapeNeed){
-        clearPoliceState("✓ You escaped — the police gave up the chase!");
+        var starsEscaped=G.wanted;
+        clearPoliceState();
+        awardEscape(starsEscaped,true);
         return;
       }
       bw.classList.remove("hidden");
@@ -4060,7 +4319,7 @@ function updatePolice(dt){
       var bf3=$("bustFill");if(bf3)bf3.style.background="";
     }
     G.wantedT+=dt;if(G.wantedT>42){G.wantedT=0;G.wanted--;updateHUD();
-      if(G.wanted===0)clearPoliceState("✓ You lost the police!");
+      if(G.wanted===0){clearPoliceState();toast("✓ You lost the police! +150 pts",2600);awardEscape(1,false)}
       else toast("★ Wanted: "+G.wanted,2000)}
   }else G.escapeT=0;
 }
@@ -4130,7 +4389,7 @@ function updateGangs(dt){
       ambushT=rand(65,105);
       var near=nearestCity(G.pos.x,G.pos.z);
       var anyGang=gangs.some(function(g){return g.active});
-      if(!anyGang&&near.city.state==="Bihar"&&near.dist<near.city.radius&&Math.random()<0.72){
+      if(!anyGang&&G.wanted>=2&&near.city.state==="Bihar"&&near.dist<near.city.radius&&Math.random()<0.72){
         spawnGangNear(G.pos.x,G.pos.z,3,near.city.name);
         toast("💥 A gang ambushed you in "+near.city.name+"! Fight or run!",3400);
         beep(196,0.4,"sawtooth",0.14,-60);
@@ -4147,9 +4406,9 @@ function updatePickups(dt){
     if(dist2(p.grp.position.x,p.grp.position.z,G.pos.x,G.pos.z)<rr){
       p.taken=true;p.grp.visible=false;sndPickup();
       burst(p.grp.position.clone(),p.kind==="coin"?0xffc81e:p.kind==="hp"?0xe02a2a:0x2a7ae0,10,3.4);
-      if(p.kind==="coin"){addMoney(250);G.coins++;toast("🪙 +₹250  (Coins: "+G.coins+")",1500)}
-      else if(p.kind==="hp"){G.hp=clamp(G.hp+45,0,100);toast("❤ Health +45",1500)}
-      else{G.armor=clamp(G.armor+50,0,100);toast("🛡 Armor +50",1500)}
+      if(p.kind==="coin"){addMoney(250);G.coins++;toast("🪙 +₹250  •  +100 pts  (Coins: "+G.coins+")",1500);addScore(100,10);dailyProgress("coins",1)}
+      else if(p.kind==="hp"){G.hp=clamp(G.hp+45,0,100);toast("❤ Health +45",1500);addScore(25,3)}
+      else{G.armor=clamp(G.armor+50,0,100);toast("🛡 Armor +50",1500);addScore(25,3)}
       updateHUD();
       setTimeout(function(){
         var c=nearestCity(G.pos.x,G.pos.z).city;
@@ -4327,7 +4586,7 @@ function updateHUDSlow(){
   var prompt=$("prompt");promptAction=null;
   if(!G.inVehicle){
     var v=nearestVehicle(9.5);
-    if(v){prompt.textContent="🚗 "+v.spec.name+" — tap CAR";promptAction="car"}
+    if(v){prompt.textContent="🚗 "+v.spec.name+" — Enter / C or tap CAR";promptAction="car"}
   }
   G.nearShop=null;var bd=144;
   shops.forEach(function(s){var d=dist2(s.x,s.z,G.pos.x,G.pos.z);if(d<bd){bd=d;G.nearShop=s}});
